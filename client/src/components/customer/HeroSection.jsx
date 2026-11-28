@@ -1,19 +1,76 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Car,
-  ShieldCheck,
   Star,
   Search,
   ArrowRight,
   Compass,
-  ChevronRight,
-  Sparkles
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import CarSearchWidget from './CarSearchWidget';
+import { FEATURED_NEPAL_CITIES } from '../../constants/cityShowcaseData';
+
+const HERO_CARS = [
+  {
+    name: 'Hyundai Creta 4WD',
+    tag: 'SUV • Self Drive / Chauffeur',
+    price: 'From NPR 7,000/day',
+    image: '/cars/creta.png',
+  },
+  {
+    name: 'Toyota Fortuner 4x4',
+    tag: 'Premium Mountain SUV',
+    price: 'From NPR 14,500/day',
+    image: '/cars/fortuner.jpg',
+  },
+  {
+    name: 'BYD Atto 3 EV',
+    tag: 'Electric • Zero Emission',
+    price: 'From NPR 8,500/day',
+    image: '/cars/ev.jpg',
+  },
+  {
+    name: 'Mahindra Scorpio 4x4',
+    tag: 'Rugged Trail SUV',
+    price: 'From NPR 9,000/day',
+    image: '/cars/scorpio.jpg',
+  },
+  {
+    name: 'Suzuki Swift',
+    tag: 'City Hatchback',
+    price: 'From NPR 4,500/day',
+    image: '/cars/swift.jpg',
+  },
+  {
+    name: 'Toyota Hiace',
+    tag: 'Group Tour Van',
+    price: 'From NPR 12,000/day',
+    image: '/cars/hiace.jpg',
+  },
+];
 
 export default function HeroSection() {
   const navigate = useNavigate();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_CARS.length);
+    }, 3800);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
+  const prevSlide = () => {
+    setActiveSlide((prev) => (prev - 1 + HERO_CARS.length) % HERO_CARS.length);
+  };
+
+  const nextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % HERO_CARS.length);
+  };
 
   const scrollToSearch = () => {
     const el = document.getElementById('search-widget-section');
@@ -24,22 +81,56 @@ export default function HeroSection() {
     }
   };
 
+  const currentCar = HERO_CARS[activeSlide];
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#10243A] via-[#0E1F33] to-[#F5F8FC] pt-4 pb-12 sm:pt-8 sm:pb-20 lg:pt-14 lg:pb-28">
-      {/* Background Mountain Panorama Backdrop with subtle gradient overlay */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-20 mix-blend-overlay">
-        <img
-          src="/landscapes/annapurna.jpg"
-          alt="Annapurna Range Nepal"
-          className="w-full h-full object-cover object-center"
-          onError={(e) => {
-            e.target.src = 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1920&q=80';
-          }}
-        />
+    <section
+      className="relative overflow-hidden bg-[#0E1F33] pt-8 pb-12 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      {/* Full-Bleed Sliding Car Background */}
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+        <div
+          className="flex h-full w-full transition-transform duration-700 ease-out"
+          style={{ transform: `translateX(-${activeSlide * 100}%)` }}
+        >
+          {HERO_CARS.map((car) => (
+            <div key={car.name} className="relative w-full h-full shrink-0">
+              <img
+                src={car.image}
+                alt={car.name}
+                className="w-full h-full object-cover object-center"
+                onError={(e) => {
+                  e.target.src = '/cars/fortuner.jpg';
+                }}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Contrast & Bottom Fade Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#091627]/80 via-[#0E1F33]/60 to-[#F5F8FC]" />
+        <div className="absolute inset-0 bg-radial from-transparent via-[#091627]/20 to-[#091627]/65" />
       </div>
 
-      {/* Decorative Glow Elements */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-full max-w-[480px] h-[260px] bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      {/* Left / Right Full-Hero Slide Controls */}
+      <button
+        type="button"
+        onClick={prevSlide}
+        aria-label="Previous car"
+        className="hidden sm:flex absolute left-4 lg:left-6 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-950/50 hover:bg-slate-950/80 text-white border border-white/20 items-center justify-center backdrop-blur-md transition-all cursor-pointer"
+      >
+        <ChevronLeft className="w-5 h-5" />
+      </button>
+      <button
+        type="button"
+        onClick={nextSlide}
+        aria-label="Next car"
+        className="hidden sm:flex absolute right-4 lg:right-6 top-1/3 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-950/50 hover:bg-slate-950/80 text-white border border-white/20 items-center justify-center backdrop-blur-md transition-all cursor-pointer"
+      >
+        <ChevronRight className="w-5 h-5" />
+      </button>
 
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 relative z-10 w-full">
         
@@ -97,33 +188,64 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* 4. Luxury Vehicle Showcase (Consistent Aspect Ratio, Rounded Corners & Object-fit) */}
-        <div className="relative max-w-xs xs:max-w-sm sm:max-w-md mx-auto my-3 sm:my-5 px-1">
-          <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 shadow-2xl bg-slate-900/60 backdrop-blur-md group">
-            <div className="aspect-[16/9] w-full overflow-hidden relative">
-              <img
-                src="/cars/creta.png"
-                alt="Nepal Car Rental Premium Fleet SUV"
-                className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                onError={(e) => {
-                  e.target.src = '/cars/fortuner.jpg';
-                }}
-              />
-              {/* Luxury dark gradient overlay at bottom */}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none"></div>
+        {/* 4. Active Background Vehicle Pill & Slide Indicators */}
+        <div className="flex flex-col items-center justify-center gap-2.5 my-4 sm:my-6">
+          <button
+            type="button"
+            onClick={() => navigate('/cars')}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-950/70 hover:bg-slate-950/85 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs shadow-lg transition-all cursor-pointer"
+          >
+            <Car className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+            <span className="font-bold">{currentCar.name}</span>
+            <span className="text-white/30">•</span>
+            <span className="font-black text-amber-300">{currentCar.price}</span>
+          </button>
 
-              {/* Vehicle Badge Overlay */}
-              <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[11px] text-white select-none">
-                <span className="font-bold bg-slate-900/85 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/10 flex items-center gap-1.5 shadow-xs">
-                  <Car className="w-3.5 h-3.5 text-sky-400" />
-                  <span>Hyundai Creta 4WD</span>
-                </span>
-                <span className="font-black text-amber-300 bg-slate-900/85 backdrop-blur-xs px-2 py-1 rounded-lg border border-white/10 text-[10px] shadow-xs">
-                  From NPR 7,000/day
-                </span>
-              </div>
-            </div>
+          <div className="flex items-center justify-center gap-1.5">
+            {HERO_CARS.map((car, index) => (
+              <button
+                key={car.name}
+                type="button"
+                onClick={() => setActiveSlide(index)}
+                aria-label={`Show ${car.name}`}
+                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  index === activeSlide
+                    ? 'w-7 bg-sky-400 shadow-sm'
+                    : 'w-2 bg-white/45 hover:bg-white/75'
+                }`}
+              />
+            ))}
           </div>
+        </div>
+
+        {/* 4b. Pinned Hanging City Photo Gallery */}
+        <div className="flex items-center justify-start sm:justify-center gap-3 sm:gap-4 overflow-x-auto no-scrollbar py-3 px-2 mb-2 sm:mb-4">
+          {FEATURED_NEPAL_CITIES.map((city) => (
+            <button
+              key={city.slug}
+              type="button"
+              onClick={() => navigate(`/car-rental-${city.slug}`)}
+              title={`Car Rental in ${city.name}`}
+              className={`group relative shrink-0 bg-white p-1.5 pb-2.5 rounded-xl shadow-xl border border-white/80 transform ${city.tilt} hover:rotate-0 hover:scale-110 hover:z-30 transition-all duration-300 cursor-pointer`}
+            >
+              {/* Pushpin at top center */}
+              <span
+                aria-hidden="true"
+                className={`absolute -top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full ${city.pinColor} ring-2 ring-white shadow-md z-10`}
+              />
+              <div className="w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden bg-slate-200">
+                <img
+                  src={city.image}
+                  alt={city.name}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <span className="block mt-1 text-[10px] font-black text-slate-800 tracking-tight text-center truncate max-w-[68px] sm:max-w-[80px]">
+                {city.name}
+              </span>
+            </button>
+          ))}
         </div>
 
         {/* 5. Car Search Widget Mounted Prominently */}
@@ -143,7 +265,7 @@ export default function HeroSection() {
           </div>
           <div className="bg-white/80 backdrop-blur-sm p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">
             <span className="block text-base sm:text-lg font-black text-[#0755C9]">Self Drive</span>
-            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">& Chauffeur</span>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">& With Driver</span>
           </div>
           <div className="bg-white/80 backdrop-blur-sm p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">
             <span className="block text-base sm:text-lg font-black text-amber-600">24/7</span>

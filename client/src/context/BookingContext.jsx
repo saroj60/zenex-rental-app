@@ -2,12 +2,18 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const BookingContext = createContext();
 
+const getOffsetDate = (days) => {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString().split('T')[0];
+};
+
 export const BookingProvider = ({ children }) => {
   const [rentalType, setRentalType] = useState('with_driver'); // 'with_driver' or 'self_drive'
   const [pickupLocation, setPickupLocation] = useState('Kathmandu');
   const [dropoffLocation, setDropoffLocation] = useState('Pokhara');
-  const [startDate, setStartDate] = useState('2026-11-05');
-  const [endDate, setEndDate] = useState('2026-11-07');
+  const [startDate, setStartDate] = useState(() => getOffsetDate(1));
+  const [endDate, setEndDate] = useState(() => getOffsetDate(3));
   const [pickupTime, setPickupTime] = useState('09:00 AM');
   const [returnTime, setReturnTime] = useState('06:00 PM');
   const [selectedCategory, setSelectedCategory] = useState('All');

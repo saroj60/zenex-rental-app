@@ -18,7 +18,7 @@ const NepalLogo = ({ variant = 'default', size = 'md' }) => {
       </div>
       <div className="flex flex-col leading-tight min-w-0">
         <span className={`font-extrabold tracking-tight truncate ${size === 'lg' ? 'text-xl sm:text-2xl' : 'text-sm sm:text-lg'} ${isWhite ? 'text-white' : 'text-[#0E1726]'}`}>
-          Nepal <span className="text-[#0755C9]">Car Rental</span>
+          Zenex <span className="text-[#0755C9]">Car</span>
         </span>
         <span className={`text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase truncate ${isWhite ? 'text-blue-100' : 'text-slate-500'}`}>
           Himalayan Fleet Services

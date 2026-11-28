@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import WhatsAppIcon from './components/common/WhatsAppIcon';
 import { AuthProvider } from './context/AuthContext';
 import { BookingProvider } from './context/BookingContext';
 import Header from './components/layout/Header';
@@ -12,10 +13,10 @@ import HomeScreen from './pages/HomeScreen';
 import AvailableCarsScreen from './pages/AvailableCarsScreen';
 import VehicleDetailsScreen from './pages/VehicleDetailsScreen';
 import BookingConfirmationScreen from './pages/BookingConfirmationScreen';
-import CustomerProfileScreen from './pages/CustomerProfileScreen';
-import LoginScreen from './pages/LoginScreen';
-import RegisterScreen from './pages/RegisterScreen';
 import CheckoutScreen from './pages/CheckoutScreen';
+import CityRentalPage from './pages/CityRentalPage';
+import OccasionBlogPage from './pages/OccasionBlogPage';
+import { SEO_CITY_SLUGS } from './constants/nepalCities';
 import AdminDashboard from './pages/AdminDashboard';
 import {
   AboutUsPage,
@@ -30,6 +31,10 @@ import {
 function AppContent() {
   const location = useLocation();
   const [isMobileView, setIsMobileView] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [location.pathname]);
 
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isShowcase = location.pathname === '/showcase';
@@ -104,17 +109,26 @@ function AppContent() {
               <Route path="/cars" element={<AvailableCarsScreen />} />
               <Route path="/explore-cars" element={<AvailableCarsScreen />} />
               <Route path="/cars/:id" element={<VehicleDetailsScreen />} />
+              <Route path="/occasions/:occasionId" element={<OccasionBlogPage />} />
+              <Route path="/car-rental/:citySlug" element={<CityRentalPage />} />
+              {Object.keys(SEO_CITY_SLUGS).map((slug) => (
+                <Route
+                  key={slug}
+                  path={`/car-rental-${slug}`}
+                  element={<CityRentalPage />}
+                />
+              ))}
               <Route path="/checkout" element={<CheckoutScreen />} />
               <Route path="/checkout/:id" element={<CheckoutScreen />} />
               <Route path="/booking-confirmation/:id" element={<BookingConfirmationScreen />} />
-              <Route path="/login" element={<LoginScreen />} />
-              <Route path="/register" element={<RegisterScreen />} />
-              <Route path="/profile" element={<CustomerProfileScreen />} />
-              <Route path="/bookings" element={<CustomerProfileScreen />} />
-              <Route path="/dashboard" element={<CustomerProfileScreen />} />
-              <Route path="/customer" element={<CustomerProfileScreen />} />
-              <Route path="/customer/dashboard" element={<CustomerProfileScreen />} />
-              <Route path="/favorites" element={<CustomerProfileScreen />} />
+              <Route path="/login" element={<Navigate to="/" replace />} />
+              <Route path="/register" element={<Navigate to="/" replace />} />
+              <Route path="/profile" element={<Navigate to="/" replace />} />
+              <Route path="/bookings" element={<Navigate to="/" replace />} />
+              <Route path="/dashboard" element={<Navigate to="/" replace />} />
+              <Route path="/customer" element={<Navigate to="/" replace />} />
+              <Route path="/customer/dashboard" element={<Navigate to="/" replace />} />
+              <Route path="/favorites" element={<Navigate to="/cars" replace />} />
               <Route path="/about" element={<AboutUsPage />} />
               <Route path="/how-it-works" element={<HowItWorksPage />} />
               <Route path="/contact" element={<ContactPage />} />
@@ -132,6 +146,20 @@ function AppContent() {
             <div className="md:hidden sticky bottom-0 z-40">
               <BottomNavigation />
             </div>
+          )}
+
+          {/* Floating WhatsApp Contact Button */}
+          {!isCheckoutRoute && (
+            <a
+              href="https://wa.me/9779815769007?text=Hello%20Zenex%20Car%2C%20I%20would%20like%20to%20inquire%20about%20renting%20a%20car."
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-xl shadow-emerald-600/30 hover:scale-105 active:scale-95 transition-all"
+            >
+              <WhatsAppIcon className="w-5 h-5" />
+              <span className="hidden sm:inline">Chat on WhatsApp</span>
+            </a>
           )}
         </div>
       )}

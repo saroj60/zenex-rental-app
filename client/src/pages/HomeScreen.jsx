@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import HeroSection from '../components/customer/HeroSection';
 import PopularVehiclesSection from '../components/customer/PopularVehiclesSection';
+import IntercityRoutesSection from '../components/customer/IntercityRoutesSection';
+import CityGallerySection from '../components/customer/CityGallerySection';
 import OccasionsSection from '../components/customer/OccasionsSection';
 import WhyChooseUsSection from '../components/customer/WhyChooseUsSection';
 import ExploreNepalSection from '../components/customer/ExploreNepalSection';
@@ -23,6 +25,12 @@ export default function HomeScreen() {
 
       {/* 2. Popular Vehicles Grid (Filtered from DB) */}
       <PopularVehiclesSection />
+
+      {/* 3. Popular Intercity Routes */}
+      <IntercityRoutesSection />
+
+      {/* 4. Explore Nepal City by City */}
+      <CityGallerySection />
 
       {/* 3. A Car for Every Occasion */}
       <OccasionsSection />

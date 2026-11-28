@@ -177,7 +177,7 @@ const DriverTableView = ({
                   <div className="flex items-center gap-1.5">
                     <span className="text-slate-400">Licence:</span>
                     <span className="font-mono font-bold text-slate-800">
-                      {isUnmasked ? d.licenseNumber : maskLicence(d.licenseNumber)}
+                      {isUnmasked ? d.licenseNumber : maskLicense(d.licenseNumber)}
                     </span>
                     <button
                       type="button"

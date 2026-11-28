@@ -411,7 +411,7 @@ export default function AvailableCarsScreen() {
 
             {/* 4. Vehicle Cards Grid (1 col on mobile, 2 on tablet, 3 on desktop) */}
             {loading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {[...Array(6)].map((_, i) => (
                   <VehicleSkeletonCard key={i} />
                 ))}
@@ -443,7 +443,7 @@ export default function AvailableCarsScreen() {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {vehicles.map((v) => (
                   <VehicleCard key={v._id} vehicle={v} onBookNow={handleBookNow} />
                 ))}

@@ -23,7 +23,7 @@ export default function NewsletterContactSection() {
   const businessInfo = {
     phone: '+977 1-4428900',
     mobile: '+977 9841892011',
-    whatsapp: '+977 9841892011',
+    whatsapp: '+977 9815769007',
     email: 'support@nepalcarrental.com.np',
     address: 'Ward No. 3, Lazimpat (Opposite Radisson), Kathmandu, Nepal',
     hours: '24 Hours Fleet Service & Dispatch',
@@ -219,7 +219,7 @@ export default function NewsletterContactSection() {
                     ) : (
                       <>
                         <Send className="w-4 h-4 text-[#0755C9]" />
-                        <span>Subscribe to Nepal Car Rental</span>
+                        <span>Subscribe to Zenex Car</span>
                       </>
                     )}
                   </button>

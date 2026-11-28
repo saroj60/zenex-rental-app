@@ -29,7 +29,7 @@ export default function CustomerFooter() {
             </Link>
 
             <p className="text-xs sm:text-sm text-slate-400 font-medium leading-relaxed max-w-sm">
-              Nepal Car Rental is the premier vehicle rental service provider in Nepal. We offer insured self-drive cars, licensed chauffeurs, airport shuttles, and custom overland travel solutions for Kathmandu, Pokhara, Chitwan, and beyond.
+              Zenex Car is the premier vehicle rental service provider in Nepal. We offer insured self-drive cars, licensed chauffeurs, airport shuttles, and custom overland travel solutions for Kathmandu, Pokhara, Chitwan, and beyond.
             </p>
 
             <div className="space-y-1.5 text-xs text-slate-400 pt-2 font-mono">
@@ -67,7 +67,7 @@ export default function CustomerFooter() {
                 <TikTokIcon className="w-4 h-4" />
               </a>
               <a
-                href="https://wa.me/9779841892011"
+                href="https://wa.me/9779815769007"
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors shadow-xs"
@@ -135,13 +135,28 @@ export default function CustomerFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/cars" className="hover:text-white transition-colors">
-                  Long-Term Corporate Fleet Rental
+                <Link to="/car-rental-kathmandu" className="hover:text-white transition-colors">
+                  Car Rental in Kathmandu
                 </Link>
               </li>
               <li>
-                <Link to="/cars" className="hover:text-white transition-colors">
-                  4x4 Off-Road Mustang Tours
+                <Link to="/car-rental-pokhara" className="hover:text-white transition-colors">
+                  Car Rental in Pokhara
+                </Link>
+              </li>
+              <li>
+                <Link to="/car-rental-chitwan" className="hover:text-white transition-colors">
+                  Car Rental in Chitwan
+                </Link>
+              </li>
+              <li>
+                <Link to="/car-rental-lumbini" className="hover:text-white transition-colors">
+                  Car Rental in Lumbini
+                </Link>
+              </li>
+              <li>
+                <Link to="/car-rental-mustang" className="hover:text-white transition-colors">
+                  4x4 Mustang Car Hire
                 </Link>
               </li>
             </ul>
@@ -188,7 +203,7 @@ export default function CustomerFooter() {
 
         {/* Bottom Bar: Copyright & Payment Badges */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
-          <p>© {currentYear} Nepal Car Rental Services Pvt. Ltd. All rights reserved.</p>
+          <p>© {currentYear} Zenex Car. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3">
             <span className="text-[11px] font-bold text-slate-400">Payment Partners:</span>

@@ -18,6 +18,8 @@ import {
 } from 'lucide-react';
 import { useBooking } from '../../context/BookingContext';
 import api from '../../services/api';
+import WhatsAppIcon from '../common/WhatsAppIcon';
+import { WHATSAPP_NUMBER } from '../../utils/whatsappBooking';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Fleet' },
@@ -145,7 +147,7 @@ export default function PopularVehiclesSection() {
             <p className="text-xs text-slate-500 mt-1">Try switching categories or view our full fleet.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7">
             {vehicles.map((v) => {
               const carImage = v.images?.[0] || '/cars/creta.png';
               const priceWithDriver = v.pricing?.dailyWithDriver || 8500;
@@ -156,17 +158,18 @@ export default function PopularVehiclesSection() {
               return (
                 <div
                   key={v._id}
-                  className="bg-white rounded-3xl border border-slate-100 shadow-soft hover:shadow-xl hover:border-blue-100 transition-all duration-300 flex flex-col overflow-hidden group"
+                  onClick={() => handleViewDetails(v)}
+                  className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 shadow-soft hover:shadow-elevated hover:border-blue-200 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden group cursor-pointer"
                 >
                   {/* Image & Badges Container */}
-                  <div className="relative h-52 bg-gradient-to-b from-slate-50 to-slate-100/60 p-4 flex items-center justify-center overflow-hidden">
+                  <div className="relative h-36 sm:h-52 bg-slate-900 overflow-hidden">
                     {/* Top Tag Badges */}
-                    <div className="absolute top-3.5 left-3.5 flex items-center gap-1.5 z-10">
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/90 backdrop-blur-xs text-[#0755C9] border border-blue-200 shadow-2xs">
+                    <div className="absolute top-2 left-2 sm:top-3.5 sm:left-3.5 flex items-center gap-1 z-10">
+                      <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#0755C9] shadow-xs">
                         {v.category}
                       </span>
                       {v.isFeatured && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white shadow-2xs">
+                        <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white shadow-xs">
                           Featured
                         </span>
                       )}
@@ -175,11 +178,14 @@ export default function PopularVehiclesSection() {
                     {/* Favorite Button */}
                     <button
                       type="button"
-                      onClick={() => toggleFavorite(v._id)}
-                      className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-slate-200/80 flex items-center justify-center text-slate-400 hover:text-rose-500 shadow-2xs transition-colors z-10 cursor-pointer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleFavorite(v._id);
+                      }}
+                      className="absolute top-2 right-2 sm:top-3.5 sm:right-3.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center text-slate-500 hover:text-rose-500 shadow-xs transition-colors z-10 cursor-pointer"
                     >
                       <Heart
-                        className={`w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : ''}`}
+                        className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isFav ? 'fill-rose-500 text-rose-500' : ''}`}
                       />
                     </button>
 
@@ -188,19 +194,20 @@ export default function PopularVehiclesSection() {
                       src={carImage}
                       alt={v.name}
                       loading="lazy"
-                      className="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
                       onError={(e) => {
                         e.target.src = '/cars/creta.png';
                       }}
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
 
                     {/* Status Pill */}
-                    <div className="absolute bottom-3 left-3.5">
+                    <div className="hidden sm:block absolute bottom-3 left-3.5 z-10">
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 ${
+                        className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 backdrop-blur-md ${
                           v.status === 'rented'
-                            ? 'bg-amber-100 text-amber-800'
-                            : 'bg-emerald-100 text-emerald-800'
+                            ? 'bg-amber-100/95 text-amber-800'
+                            : 'bg-emerald-100/95 text-emerald-800'
                         }`}
                       >
                         <span className={`w-1.5 h-1.5 rounded-full ${v.status === 'rented' ? 'bg-amber-500' : 'bg-emerald-500'}`}></span>
@@ -209,52 +216,52 @@ export default function PopularVehiclesSection() {
                     </div>
 
                     {/* Rating Pill */}
-                    <div className="absolute bottom-3 right-3.5 flex items-center gap-1 bg-white/90 backdrop-blur-xs px-2 py-0.5 rounded-full text-[11px] font-bold text-slate-700 shadow-2xs">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                    <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3.5 z-10 flex items-center gap-0.5 sm:gap-1 bg-white/95 backdrop-blur-md px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold text-slate-800 shadow-xs">
+                      <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-400 text-amber-400" />
                       <span>{v.rating || 4.8}</span>
-                      <span className="text-slate-400 text-[10px]">({v.reviewCount || 120})</span>
+                      <span className="hidden sm:inline text-slate-400 text-[10px]">({v.reviewCount || 120})</span>
                     </div>
                   </div>
 
                   {/* Body Content */}
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-4">
                     {/* Title & Brand */}
                     <div>
-                      <div className="flex items-baseline justify-between">
-                        <h3 className="text-base font-black text-slate-900 group-hover:text-[#0755C9] transition-colors">
+                      <div className="flex items-baseline justify-between gap-1">
+                        <h3 className="text-xs sm:text-base font-black text-slate-900 group-hover:text-[#0755C9] transition-colors truncate">
                           {v.name}
                         </h3>
-                        <span className="text-xs font-semibold text-slate-400">
+                        <span className="hidden sm:inline text-xs font-semibold text-slate-400 shrink-0">
                           {v.modelYear || 2024}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-500 font-medium">
-                        {v.brand} • <span className="text-slate-400 font-mono text-[11px]">{v.registrationNumber}</span>
+                      <p className="text-[10px] sm:text-xs text-slate-500 font-medium truncate">
+                        {v.brand} <span className="hidden sm:inline">• <span className="text-slate-400 font-mono text-[11px]">{v.registrationNumber}</span></span>
                       </p>
                     </div>
 
                     {/* Specification Badges */}
-                    <div className="grid grid-cols-4 gap-2 py-3 border-y border-slate-100 text-[11px] text-slate-600 font-semibold">
-                      <div className="flex flex-col items-center justify-center p-1.5 bg-slate-50 rounded-xl">
-                        <Users className="w-3.5 h-3.5 text-slate-400 mb-1" />
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2 py-2 sm:py-3 border-y border-slate-100 text-[10px] sm:text-[11px] text-slate-600 font-semibold">
+                      <div className="flex flex-col items-center justify-center p-1 sm:p-1.5 bg-slate-50 rounded-lg sm:rounded-xl">
+                        <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 mb-0.5 sm:mb-1" />
                         <span>{v.seats} Seats</span>
                       </div>
-                      <div className="flex flex-col items-center justify-center p-1.5 bg-slate-50 rounded-xl">
-                        <TransmissionIcon className="w-3.5 h-3.5 text-slate-400 mb-1" />
-                        <span className="truncate">{v.transmission || 'Manual'}</span>
+                      <div className="flex flex-col items-center justify-center p-1 sm:p-1.5 bg-slate-50 rounded-lg sm:rounded-xl">
+                        <TransmissionIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 mb-0.5 sm:mb-1" />
+                        <span className="truncate max-w-full">{v.transmission || 'Manual'}</span>
                       </div>
-                      <div className="flex flex-col items-center justify-center p-1.5 bg-slate-50 rounded-xl">
+                      <div className="hidden sm:flex flex-col items-center justify-center p-1.5 bg-slate-50 rounded-xl">
                         <Fuel className="w-3.5 h-3.5 text-slate-400 mb-1" />
                         <span className="truncate">{v.fuelType || 'Petrol'}</span>
                       </div>
-                      <div className="flex flex-col items-center justify-center p-1.5 bg-slate-50 rounded-xl">
+                      <div className="hidden sm:flex flex-col items-center justify-center p-1.5 bg-slate-50 rounded-xl">
                         <Snowflake className="w-3.5 h-3.5 text-[#0755C9] mb-1" />
                         <span>{v.hasAC !== false ? 'AC' : 'Non-AC'}</span>
                       </div>
                     </div>
 
                     {/* Rental Mode Support */}
-                    <div className="flex items-center gap-2 text-[11px] font-bold text-slate-500">
+                    <div className="hidden sm:flex items-center gap-2 text-[11px] font-bold text-slate-500">
                       <span className="text-slate-400 font-medium">Options:</span>
                       <span className="flex items-center gap-1 text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
                         <CheckCircle className="w-3 h-3" /> With Driver
@@ -265,36 +272,44 @@ export default function PopularVehiclesSection() {
                     </div>
 
                     {/* Price & Action Buttons */}
-                    <div className="pt-2 flex items-center justify-between border-t border-slate-100">
+                    <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-slate-100">
                       <div>
-                        <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
+                        <span className="hidden sm:block text-[10px] font-black uppercase tracking-wider text-slate-400">
                           Daily Rate (NPR)
                         </span>
                         <div className="flex items-baseline gap-1">
-                          <span className="text-lg font-black text-slate-900">
+                          <span className="text-xs sm:text-lg font-black text-slate-900">
                             NPR {activePrice.toLocaleString()}
                           </span>
-                          <span className="text-[11px] text-slate-500 font-medium">/ day</span>
+                          <span className="text-[10px] sm:text-[11px] text-slate-500 font-medium">/ day</span>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleViewDetails(v)}
-                          className="p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors"
-                          title="View Details"
+                      <div className="flex items-center gap-1.5 sm:gap-2">
+                        <a
+                          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                            `Hello Zenex Car, I'd like to inquire about ${v.name} (NPR ${activePrice.toLocaleString()}/day).`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          title="Inquire on WhatsApp"
+                          className="shrink-0 p-2 sm:p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white transition-colors"
                         >
-                          <Eye className="w-4 h-4" />
-                        </button>
+                          <WhatsAppIcon className="w-4 h-4" />
+                        </a>
 
                         <button
                           type="button"
-                          onClick={() => handleBookVehicle(v)}
-                          className="px-4 py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-black shadow-md shadow-blue-600/20 flex items-center gap-1.5 transition-all cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleBookVehicle(v);
+                          }}
+                          className="flex-1 sm:flex-none px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-[11px] sm:text-xs font-black shadow-md shadow-blue-600/20 flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer"
                         >
-                          <span>Book Now</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          <span>Book</span>
+                          <span className="hidden sm:inline">Now</span>
+                          <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                         </button>
                       </div>
                     </div>

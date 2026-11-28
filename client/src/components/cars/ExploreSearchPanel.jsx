@@ -13,20 +13,9 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { useBooking } from '../../context/BookingContext';
+import { NEPAL_CITIES } from '../../constants/nepalCities';
 
-const NEPAL_LOCATIONS = [
-  'Kathmandu Central Depot',
-  'Tribhuvan Intl Airport (KTM)',
-  'Lalitpur (Patan)',
-  'Bhaktapur Durbar Square',
-  'Pokhara Lakeside Hub',
-  'Chitwan (Sauraha)',
-  'Lumbini Peace Park',
-  'Janakpur City Center',
-  'Mustang (Jomsom Depot)',
-  'Nagarkot Hill Station',
-  'Biratnagar Airport Hub',
-];
+const NEPAL_LOCATIONS = NEPAL_CITIES;
 
 const TIME_OPTIONS = [
   '06:00 AM', '07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM',

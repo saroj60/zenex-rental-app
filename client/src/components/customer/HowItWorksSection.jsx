@@ -55,7 +55,7 @@ export default function HowItWorksSection() {
             <span>Simple 4-Step Process</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-[#10243A] tracking-tight">
-            How Nepal Car Rental Works
+            How Zenex Car Works
           </h2>
           <p className="text-slate-500 text-sm sm:text-base font-medium">
             Renting a car in Nepal has never been simpler. Book online in minutes and hit the highway with complete peace of mind.

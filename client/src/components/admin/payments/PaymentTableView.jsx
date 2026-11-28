@@ -82,6 +82,19 @@ const STATUS_CONFIG = {
   },
 };
 
+const formatDateTime = (dateStr) => {
+  if (!dateStr) return 'N/A';
+  const d = new Date(dateStr);
+  if (Number.isNaN(d.getTime())) return 'N/A';
+  return d.toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+};
+
 const PaymentTableView = ({
   payments = [],
   loading = false,

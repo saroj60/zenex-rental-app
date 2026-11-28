@@ -42,6 +42,7 @@ import QuickActionsBar from '../components/admin/QuickActionsBar';
 import BookingManagement from '../components/admin/bookings/BookingManagement';
 import DriverManagement from '../components/admin/drivers/DriverManagement';
 import PaymentManagement from '../components/admin/payments/PaymentManagement';
+import AdminExtraModules from '../components/admin/AdminExtraModules';
 import {
   AddVehicleModal,
   AddDriverModal,
@@ -177,8 +178,8 @@ const AdminDashboard = () => {
   const fetchAdminData = async () => {
     setLoading(true);
     try {
-      // Ensure admin token is used
-      if (user && user.role !== 'admin' && user.role !== 'staff') {
+      // Ensure admin token is active before calling protected /api/admin/* routes
+      if (!user || (user.role !== 'admin' && user.role !== 'staff')) {
         await switchUser('admin');
       }
 
@@ -252,6 +253,47 @@ const AdminDashboard = () => {
       }
     } catch (err) {
       console.error('Failed to update booking status:', err);
+    }
+  };
+
+  // Vehicle Status & Delete Handlers
+  const handleVehicleStatusChange = async (vehicleId, newStatus) => {
+    try {
+      await api.put(`/vehicles/${vehicleId}`, { status: newStatus });
+      setVehicles((prev) =>
+        prev.map((v) => (v._id === vehicleId ? { ...v, status: newStatus } : v))
+      );
+    } catch (err) {
+      console.error('Failed to update vehicle status:', err);
+    }
+  };
+
+  const handleDeleteVehicle = async (vehicleId) => {
+    try {
+      await api.delete(`/vehicles/${vehicleId}`);
+      setVehicles((prev) => prev.filter((v) => v._id !== vehicleId));
+    } catch (err) {
+      console.error('Failed to delete vehicle:', err);
+    }
+  };
+
+  const [newMaint, setNewMaint] = useState({ vehicleId: '', title: '', description: '' });
+  const handleAddMaintenance = async (e) => {
+    e.preventDefault();
+    if (!newMaint.title.trim()) return;
+    try {
+      const res = await api.post('/admin/maintenance', {
+        vehicle: newMaint.vehicleId || vehicles[0]?._id,
+        title: newMaint.title,
+        description: newMaint.description || newMaint.title,
+        status: 'scheduled',
+      });
+      if (res.data?.data) {
+        setMaintenanceLogs((prev) => [res.data.data, ...prev]);
+      }
+      setNewMaint({ vehicleId: '', title: '', description: '' });
+    } catch (err) {
+      console.error('Failed to log maintenance:', err);
     }
   };
 
@@ -492,15 +534,15 @@ const AdminDashboard = () => {
           {/* ======================= TAB: VEHICLES ======================= */}
           {activeTab === 'vehicles' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="text-lg font-black text-slate-900">Vehicle Fleet ({vehicles.length})</h2>
-                  <p className="text-xs text-slate-500">Manage rates, availability status, and specifications</p>
+                  <p className="text-xs text-slate-500">Manage rates, availability status, and fleet inventory</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowAddVehicleModal(true)}
-                  className="px-4 py-2 bg-[#0755C9] text-white rounded-xl text-xs font-black shadow-md flex items-center gap-1.5 hover:bg-[#053e94] transition-colors"
+                  className="px-4 py-2 bg-[#0755C9] text-white rounded-xl text-xs font-black shadow-md flex items-center gap-1.5 hover:bg-[#053e94] transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Vehicle</span>
@@ -508,22 +550,37 @@ const AdminDashboard = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {vehicles.map((v) => (
+                {vehicles
+                  .filter((v) =>
+                    !searchQuery.trim() ||
+                    v.name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    v.category?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    v.registrationNumber?.toLowerCase().includes(searchQuery.toLowerCase())
+                  )
+                  .map((v) => (
                   <div key={v._id} className="bg-white rounded-2xl p-4 border border-slate-100 shadow-soft space-y-3">
-                    <div className="h-36 bg-slate-50 rounded-xl overflow-hidden flex items-center justify-center p-2 border border-slate-100">
+                    <div className="h-36 bg-slate-50 rounded-xl overflow-hidden flex items-center justify-center border border-slate-100 relative">
                       <img
                         src={v.images?.[0] || '/cars/creta.png'}
                         alt={v.name}
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-cover"
                         onError={(e) => {
                           e.target.src = '/cars/creta.png';
                         }}
                       />
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteVehicle(v._id)}
+                        title="Delete Vehicle"
+                        className="absolute top-2 right-2 p-1.5 rounded-lg bg-white/90 hover:bg-rose-50 text-slate-500 hover:text-rose-600 shadow-xs transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                     <div>
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-extrabold text-sm text-slate-900">{v.name}</h3>
-                        <span className="text-[10px] font-black uppercase text-[#0755C9] bg-blue-50 px-2 py-0.5 rounded-full">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-extrabold text-sm text-slate-900 truncate">{v.name}</h3>
+                        <span className="text-[10px] font-black uppercase text-[#0755C9] bg-blue-50 px-2 py-0.5 rounded-full shrink-0">
                           {v.category}
                         </span>
                       </div>
@@ -546,14 +603,20 @@ const AdminDashboard = () => {
                         </div>
                       )}
                     </div>
-                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
                       <div>
                         <span className="text-slate-400">With Driver: </span>
                         <span className="font-black text-slate-900">NPR {v.pricing?.dailyWithDriver?.toLocaleString()}</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">
-                        {v.status || 'Available'}
-                      </span>
+                      <select
+                        value={v.status || 'available'}
+                        onChange={(e) => handleVehicleStatusChange(v._id, e.target.value)}
+                        className="px-2 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 outline-none cursor-pointer"
+                      >
+                        <option value="available">Available</option>
+                        <option value="rented">Rented</option>
+                        <option value="maintenance">Maintenance</option>
+                      </select>
                     </div>
                   </div>
                 ))}
@@ -678,31 +741,58 @@ const AdminDashboard = () => {
           {/* ======================= TAB: MAINTENANCE ======================= */}
           {activeTab === 'maintenance' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-lg font-black text-slate-900">Maintenance & Inspection Logs</h2>
-                  <p className="text-xs text-slate-500">Service schedules, bluebook renewal, and insurance tracking</p>
-                </div>
+              <div>
+                <h2 className="text-lg font-black text-slate-900">Maintenance &amp; Inspection Logs ({maintenanceLogs.length})</h2>
+                <p className="text-xs text-slate-500">Service schedules, bluebook renewal, and insurance tracking</p>
               </div>
 
-              <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-soft space-y-3">
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-50 border border-amber-100 text-amber-800 text-xs">
-                  <Wrench className="w-5 h-5 flex-shrink-0" />
-                  <div>
-                    <span className="font-black">Routine 40,000 km Service Due:</span> Toyota Hiace (BA 04 KHA 1099) scheduled for brake inspection tomorrow.
-                  </div>
+              <form onSubmit={handleAddMaintenance} className="bg-white rounded-2xl p-4 border border-slate-100 shadow-soft flex flex-col sm:flex-row gap-3 items-end">
+                <div className="flex-1 w-full">
+                  <label className="text-[10px] font-black uppercase text-slate-500 block mb-1">Vehicle</label>
+                  <select
+                    value={newMaint.vehicleId}
+                    onChange={(e) => setNewMaint((m) => ({ ...m, vehicleId: e.target.value }))}
+                    className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none"
+                  >
+                    {vehicles.map((v) => (
+                      <option key={v._id} value={v._id}>{v.name} ({v.registrationNumber})</option>
+                    ))}
+                  </select>
                 </div>
-                <div className="flex items-center gap-3 p-3 rounded-xl bg-blue-50 border border-blue-100 text-blue-800 text-xs">
-                  <ShieldCheck className="w-5 h-5 flex-shrink-0" />
-                  <div>
-                    <span className="font-black">All 42 Fleet Vehicles Insured:</span> Comprehensive commercial insurance valid until Dec 2027.
-                  </div>
+                <div className="flex-1 w-full">
+                  <label className="text-[10px] font-black uppercase text-slate-500 block mb-1">Service / Inspection Note</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 40,000 km brake & oil service"
+                    value={newMaint.title}
+                    onChange={(e) => setNewMaint((m) => ({ ...m, title: e.target.value }))}
+                    className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none"
+                  />
                 </div>
+                <button type="submit" className="px-4 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shrink-0">
+                  <Plus className="w-4 h-4" /> Log Service
+                </button>
+              </form>
+
+              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-soft space-y-3">
+                {maintenanceLogs.length === 0 ? (
+                  <p className="text-xs text-slate-500">No maintenance logs recorded yet.</p>
+                ) : (
+                  maintenanceLogs.map((log, idx) => (
+                    <div key={log._id || idx} className="flex items-center gap-3 p-3 rounded-xl bg-amber-50 border border-amber-100 text-amber-900 text-xs">
+                      <Wrench className="w-4 h-4 shrink-0" />
+                      <div>
+                        <span className="font-black">{log.title || log.type || 'Service'}:</span>{' '}
+                        {log.description || 'Scheduled inspection'}
+                      </div>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
           )}
 
-          {/* ======================= TAB: SETTINGS & OTHER TABS ======================= */}
+          {/* ======================= EXTRA FUNCTIONAL MODULES ======================= */}
           {(activeTab === 'settings' ||
             activeTab === 'pricing' ||
             activeTab === 'coupons' ||
@@ -711,54 +801,14 @@ const AdminDashboard = () => {
             activeTab === 'categories' ||
             activeTab === 'partners' ||
             activeTab === 'notifications') && (
-            <div className="bg-white rounded-2xl p-6 border border-slate-100 shadow-soft space-y-4">
-              <div className="flex items-center gap-2">
-                <SettingsIcon className="w-5 h-5 text-[#0755C9]" />
-                <h2 className="text-base font-black text-slate-900">{TAB_TITLES[activeTab]}</h2>
-              </div>
-              <p className="text-xs text-slate-600">
-                Configure rental parameters, tax/VAT rates, eSewa merchant keys, notification webhooks, and driver allowances.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs">
-                <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                  <label className="font-bold text-slate-700 block mb-1">Currency Code</label>
-                  <input
-                    type="text"
-                    readOnly
-                    value="NPR (Nepalese Rupee - रु)"
-                    className="w-full bg-white border border-slate-200 rounded-lg p-2 font-bold text-slate-900"
-                  />
-                </div>
-                <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                  <label className="font-bold text-slate-700 block mb-1">eSewa Merchant Code</label>
-                  <input
-                    type="text"
-                    readOnly
-                    value="EPAYTEST"
-                    className="w-full bg-white border border-slate-200 rounded-lg p-2 font-mono text-slate-900"
-                  />
-                </div>
-                <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                  <label className="font-bold text-slate-700 block mb-1">Standard Driver Allowance</label>
-                  <input
-                    type="text"
-                    readOnly
-                    value="NPR 1,500 / day"
-                    className="w-full bg-white border border-slate-200 rounded-lg p-2 font-bold text-slate-900"
-                  />
-                </div>
-                <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
-                  <label className="font-bold text-slate-700 block mb-1">Kathmandu 24/7 Helpline</label>
-                  <input
-                    type="text"
-                    readOnly
-                    value="+977 1 4428901 / 9841892011"
-                    className="w-full bg-white border border-slate-200 rounded-lg p-2 font-bold text-slate-900"
-                  />
-                </div>
-              </div>
-            </div>
+            <AdminExtraModules
+              activeTab={activeTab}
+              vehicles={vehicles}
+              bookings={bookings}
+              dashboardData={dashboardData}
+              maintenanceLogs={maintenanceLogs}
+              onSelectVehiclesTab={() => setActiveTab('vehicles')}
+            />
           )}
         </main>
       </div>

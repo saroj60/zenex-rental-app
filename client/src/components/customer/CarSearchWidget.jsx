@@ -15,26 +15,17 @@ import {
   ShieldCheck,
   Sparkles,
   X,
-  Edit3
+  Edit3,
+  LocateFixed
 } from 'lucide-react';
 import { useBooking } from '../../context/BookingContext';
+import { NEPAL_CITIES } from '../../constants/nepalCities';
+import { detectCurrentLocation } from '../../utils/locationHelper';
+import { WHATSAPP_NUMBER, getRoutePricing } from '../../utils/whatsappBooking';
+import WhatsAppIcon from '../common/WhatsAppIcon';
 import api from '../../services/api';
 
-const NEPAL_LOCATIONS = [
-  'Kathmandu Central Depot',
-  'Tribhuvan Intl Airport (KTM)',
-  'Thamel Hub (Kathmandu)',
-  'Lalitpur (Patan Durbar Square)',
-  'Bhaktapur Durbar Square',
-  'Pokhara Lakeside Hub',
-  'Pokhara Domestic Airport',
-  'Chitwan (Sauraha Depot)',
-  'Lumbini Peace Park',
-  'Janakpur City Center',
-  'Mustang (Jomsom Depot)',
-  'Nagarkot Hill Station',
-  'Biratnagar Airport Hub',
-];
+const NEPAL_LOCATIONS = NEPAL_CITIES;
 
 const TIME_OPTIONS = [
   '06:00 AM', '07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM',
@@ -67,15 +58,18 @@ export default function CarSearchWidget({ className = '' }) {
     return today.toISOString().split('T')[0];
   };
 
-  const [sameDropoff, setSameDropoff] = useState(true);
+  const [sameDropoff, setSameDropoff] = useState(false);
+  const [tripType, setTripType] = useState('intercity'); // 'round_trip' | 'intercity'
   const [availableCount, setAvailableCount] = useState(null);
   const [checkingAvailability, setCheckingAvailability] = useState(false);
   const [dateError, setDateError] = useState('');
 
   // Editable Location States & Menus
-  const [pickupInput, setPickupInput] = useState(pickupLocation || 'Kathmandu Central Depot');
+  const [pickupInput, setPickupInput] = useState(pickupLocation || 'Kathmandu');
   const [showPickupMenu, setShowPickupMenu] = useState(false);
-  const [dropoffInput, setDropoffInput] = useState(dropoffLocation || 'Kathmandu Central Depot');
+  const [detectingLocation, setDetectingLocation] = useState(false);
+  const [locationError, setLocationError] = useState('');
+  const [dropoffInput, setDropoffInput] = useState(dropoffLocation || 'Pokhara');
   const [showDropoffMenu, setShowDropoffMenu] = useState(false);
 
   const pickupRef = useRef(null);
@@ -181,6 +175,26 @@ export default function CarSearchWidget({ className = '' }) {
     setPickupInput(loc);
     setPickupLocation(loc);
     setShowPickupMenu(false);
+    setLocationError('');
+  };
+
+  const handleDetectLocation = async () => {
+    setDetectingLocation(true);
+    setLocationError('');
+    try {
+      const detected = await detectCurrentLocation();
+      setPickupInput(detected);
+      setPickupLocation(detected);
+      if (tripType === 'round_trip') {
+        setDropoffInput(detected);
+        setDropoffLocation(detected);
+      }
+      setShowPickupMenu(false);
+    } catch (err) {
+      setLocationError(err.message || 'Unable to detect location.');
+    } finally {
+      setDetectingLocation(false);
+    }
   };
 
   const handleDropoffChange = (e) => {
@@ -196,10 +210,47 @@ export default function CarSearchWidget({ className = '' }) {
     setShowDropoffMenu(false);
   };
 
+  const handleTripTypeChange = (type) => {
+    setTripType(type);
+    if (type === 'round_trip') {
+      setSameDropoff(true);
+      setDropoffInput(pickupInput);
+      setDropoffLocation(pickupInput);
+    } else {
+      setSameDropoff(false);
+      if (!dropoffInput || dropoffInput === pickupInput) {
+        const defaultDrop = pickupInput.toLowerCase().includes('pokhara')
+          ? 'Kathmandu'
+          : 'Pokhara';
+        setDropoffInput(defaultDrop);
+        setDropoffLocation(defaultDrop);
+      }
+    }
+  };
+
   const handleSearch = (e) => {
     e.preventDefault();
     if (dateError) return;
-    navigate('/cars');
+    navigate(tripType === 'intercity' ? '/cars?trip=intercity' : '/cars');
+  };
+
+  const handleQuickWhatsAppInquiry = () => {
+    const modeLabel = rentalType === 'self_drive' ? 'Self Drive' : 'With Driver';
+    const tripLabel = tripType === 'intercity' ? 'Intercity' : 'Round Trip';
+    const route = getRoutePricing(pickupInput || pickupLocation, dropoffInput || dropoffLocation);
+    const lines = [
+      'Hello Zenex Car, I would like to inquire/book:',
+      '',
+      `Mode: ${modeLabel} (${tripLabel})`,
+      `Pickup: ${pickupInput || pickupLocation} on ${startDate} at ${pickupTime}`,
+      `Drop-off: ${dropoffInput || dropoffLocation} on ${endDate} at ${returnTime}`,
+      ...(route.fee > 0 ? [`${route.label}: NPR ${route.fee.toLocaleString()}`] : []),
+    ];
+    window.open(
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   // Filter suggestion lists
@@ -215,38 +266,70 @@ export default function CarSearchWidget({ className = '' }) {
     <div
       className={`bg-white rounded-3xl shadow-2xl shadow-slate-900/10 border border-slate-100 p-3.5 xs:p-4 sm:p-6 lg:p-7 relative transition-all w-full max-w-full overflow-visible z-20 ${className}`}
     >
-      {/* 1. Integrated Rental Mode Segmented Switcher & Availability Badge */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-4 pb-3 sm:pb-4 border-b border-slate-100">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 shrink-0">
-            Mode:
-          </span>
-          <div className="inline-flex w-full xs:w-auto p-1 bg-slate-100/90 rounded-xl border border-slate-200/80">
-            <button
-              type="button"
-              onClick={() => setRentalType('self_drive')}
-              className={`flex-1 xs:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-black transition-all cursor-pointer ${
-                rentalType === 'self_drive'
-                  ? 'bg-[#0755C9] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Car className="w-3.5 h-3.5 shrink-0" />
-              <span>Self Drive</span>
-            </button>
+      {/* 1. Integrated Rental Mode & Intercity Trip Switcher */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3 mb-4 pb-3 sm:pb-4 border-b border-slate-100">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 shrink-0">
+              Mode:
+            </span>
+            <div className="inline-flex p-1 bg-slate-100/90 rounded-xl border border-slate-200/80">
+              <button
+                type="button"
+                onClick={() => setRentalType('self_drive')}
+                className={`flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-black transition-all cursor-pointer ${
+                  rentalType === 'self_drive'
+                    ? 'bg-[#0755C9] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <Car className="w-3.5 h-3.5 shrink-0" />
+                <span>Self Drive</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={() => setRentalType('with_driver')}
-              className={`flex-1 xs:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-black transition-all cursor-pointer ${
-                rentalType === 'with_driver'
-                  ? 'bg-[#0755C9] text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <UserCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>With Chauffeur</span>
-            </button>
+              <button
+                type="button"
+                onClick={() => setRentalType('with_driver')}
+                className={`flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-black transition-all cursor-pointer ${
+                  rentalType === 'with_driver'
+                    ? 'bg-[#0755C9] text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                <UserCheck className="w-3.5 h-3.5 shrink-0" />
+                <span>With Driver</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 shrink-0">
+              Trip:
+            </span>
+            <div className="inline-flex p-1 bg-slate-100/90 rounded-xl border border-slate-200/80">
+              <button
+                type="button"
+                onClick={() => handleTripTypeChange('intercity')}
+                className={`px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-black transition-all cursor-pointer ${
+                  tripType === 'intercity'
+                    ? 'bg-emerald-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Intercity
+              </button>
+              <button
+                type="button"
+                onClick={() => handleTripTypeChange('round_trip')}
+                className={`px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-black transition-all cursor-pointer ${
+                  tripType === 'round_trip'
+                    ? 'bg-slate-900 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Round Trip
+              </button>
+            </div>
           </div>
         </div>
 
@@ -287,8 +370,23 @@ export default function CarSearchWidget({ className = '' }) {
               <span className="flex items-center gap-1.5 text-slate-700">
                 <MapPin className="w-3.5 h-3.5 text-[#0755C9]" /> Pickup Location
               </span>
-              <span className="text-[10px] text-blue-600 font-bold lowercase">type any address</span>
+              <button
+                type="button"
+                onClick={handleDetectLocation}
+                disabled={detectingLocation}
+                className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#0755C9] hover:text-blue-700 disabled:opacity-50 cursor-pointer normal-case"
+              >
+                {detectingLocation ? (
+                  <Loader2 className="w-3 h-3 animate-spin" />
+                ) : (
+                  <LocateFixed className="w-3 h-3" />
+                )}
+                <span>{detectingLocation ? 'Detecting...' : 'Use Current Location'}</span>
+              </button>
             </div>
+            {locationError && (
+              <p className="text-[10px] font-bold text-rose-600">{locationError}</p>
+            )}
             
             <div className="relative">
               <input
@@ -543,17 +641,29 @@ export default function CarSearchWidget({ className = '' }) {
           </div>
         </div>
 
-        {/* Row 3: Prominent Full-Width Search Available Cars Button */}
+        {/* Row 3: Search Cars + 1-Tap Quick WhatsApp Inquiry */}
         <div className="pt-2 sm:pt-3 space-y-2.5">
-          <button
-            type="submit"
-            disabled={!!dateError || checkingAvailability}
-            className="w-full py-3.5 sm:py-4 px-6 min-h-[48px] bg-gradient-to-r from-[#0755C9] via-blue-600 to-[#0755C9] hover:from-blue-600 hover:to-[#0755C9] active:scale-[0.99] text-white font-black text-sm sm:text-base rounded-2xl shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            <Search className="w-4 h-4 stroke-[2.5]" />
-            <span>Search Available Cars</span>
-            <ArrowRight className="w-4 h-4 ml-0.5" />
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <button
+              type="submit"
+              disabled={!!dateError || checkingAvailability}
+              className="sm:col-span-7 py-3.5 sm:py-4 px-6 min-h-[48px] bg-gradient-to-r from-[#0755C9] via-blue-600 to-[#0755C9] hover:from-blue-600 hover:to-[#0755C9] active:scale-[0.99] text-white font-black text-sm sm:text-base rounded-2xl shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <Search className="w-4 h-4 stroke-[2.5]" />
+              <span>Search Available Cars</span>
+              <ArrowRight className="w-4 h-4 ml-0.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleQuickWhatsAppInquiry}
+              disabled={!!dateError}
+              className="sm:col-span-5 py-3.5 sm:py-4 px-5 min-h-[48px] bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-black text-sm sm:text-base rounded-2xl shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <WhatsAppIcon className="w-5 h-5 shrink-0" />
+              <span>Quick WhatsApp Inquiry</span>
+            </button>
+          </div>
 
           {/* Micro Trust Tags */}
           <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-500 font-medium pt-0.5">

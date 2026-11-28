@@ -1,18 +1,18 @@
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, Car, CalendarDays, Heart, User } from 'lucide-react';
-import { useBooking } from '../../context/BookingContext';
+import { Home, Car, Phone } from 'lucide-react';
+import WhatsAppIcon from '../common/WhatsAppIcon';
+
+const WHATSAPP_URL =
+  'https://wa.me/9779815769007?text=Hello%20Zenex%20Car%2C%20I%20would%20like%20to%20inquire%20about%20renting%20a%20car.';
 
 const BottomNavigation = () => {
-  const { favorites } = useBooking();
   const location = useLocation();
 
   const navItems = [
     { to: '/', label: 'Home', icon: Home },
     { to: '/cars', label: 'Cars', icon: Car },
-    { to: '/bookings', label: 'Bookings', icon: CalendarDays },
-    { to: '/favorites', label: 'Favorites', icon: Heart, badge: favorites.length },
-    { to: '/profile', label: 'Profile', icon: User },
+    { to: '/contact', label: 'Contact', icon: Phone },
   ];
 
   return (
@@ -48,6 +48,16 @@ const BottomNavigation = () => {
             </NavLink>
           );
         })}
+
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-emerald-600 hover:text-emerald-700 transition-all"
+        >
+          <WhatsAppIcon className="w-5 h-5" />
+          <span className="text-[11px] mt-1 font-bold">WhatsApp</span>
+        </a>
       </div>
     </div>
   );

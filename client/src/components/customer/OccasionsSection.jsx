@@ -21,6 +21,16 @@ import {
 } from 'lucide-react';
 import { useBooking } from '../../context/BookingContext';
 import api from '../../services/api';
+import WhatsAppIcon from '../common/WhatsAppIcon';
+import { WHATSAPP_NUMBER } from '../../utils/whatsappBooking';
+import { OCCASION_IMAGES } from '../../constants/occasionBlogsData';
+
+const OCCASION_FILTERS = [
+  { id: 'all', label: 'All Occasions' },
+  { id: 'celebrations', label: 'Celebrations & Events', ids: ['wedding', 'special-celebration', 'festivals', 'events', 'photoshoot'] },
+  { id: 'travel', label: 'Travel & Tours', ids: ['family-trip', 'tourism', 'pilgrimage', 'group-travel'] },
+  { id: 'business', label: 'Airport & Business', ids: ['airport-transfer', 'corporate', 'medical-travel'] },
+];
 
 const OCCASIONS_FALLBACK = [
   {
@@ -165,6 +175,7 @@ export default function OccasionsSection() {
   const { pickupLocation, dropoffLocation, startDate, endDate, rentalType } = useBooking();
 
   const [occasions, setOccasions] = useState(OCCASIONS_FALLBACK);
+  const [activeFilter, setActiveFilter] = useState('all');
   const [loading, setLoading] = useState(true);
 
   // Fetch occasions with real vehicle counts from MongoDB
@@ -191,18 +202,18 @@ export default function OccasionsSection() {
     };
   }, [startDate, endDate]);
 
-  // Navigate to Explore Cars with the selected occasion, preserving active booking filters
+  // Navigate to the SEO Occasion Blog & Vehicle Guide page
   const handleSelectOccasion = (occasionId) => {
-    const params = new URLSearchParams();
-    params.set('occasion', occasionId);
-    if (pickupLocation) params.set('pickupLocation', pickupLocation);
-    if (dropoffLocation) params.set('dropoffLocation', dropoffLocation);
-    if (startDate) params.set('startDate', startDate);
-    if (endDate) params.set('endDate', endDate);
-    if (rentalType) params.set('rentalType', rentalType);
-
-    navigate(`/cars?${params.toString()}`);
+    navigate(`/occasions/${occasionId}`);
   };
+
+  const filteredOccasions =
+    activeFilter === 'all'
+      ? occasions
+      : occasions.filter((occ) => {
+          const group = OCCASION_FILTERS.find((f) => f.id === activeFilter);
+          return group?.ids?.includes(occ.id);
+        });
 
   return (
     <section
@@ -216,7 +227,7 @@ export default function OccasionsSection() {
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-14">
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/70 text-[#0755C9] text-xs font-black uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Tailored Rental Solutions</span>
@@ -231,10 +242,34 @@ export default function OccasionsSection() {
           </p>
         </div>
 
-        {/* 12 Occasion Cards Grid: 4 cols on desktop, 3 on md, 2 on mobile/tablet */}
-        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
-          {occasions.map((occ) => {
+        {/* Interactive Occasion Filter Tabs */}
+        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-7 sm:mb-10">
+          {OCCASION_FILTERS.map((tab) => {
+            const active = activeFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveFilter(tab.id)}
+                className={`px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer ${
+                  active
+                    ? 'bg-[#0755C9] text-white shadow-md shadow-blue-600/20'
+                    : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Occasion Cards Grid: 4 cols on desktop, 3 on md, 2 on mobile */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
+          {filteredOccasions.map((occ) => {
             const IconComponent = OCCASION_ICONS[occ.id] || Car;
+            const waOccasionUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+              `Hello Zenex Car, I need a vehicle for ${occ.title}.`
+            )}`;
             return (
               <div
                 key={occ.id}
@@ -244,34 +279,34 @@ export default function OccasionsSection() {
                 {/* Image Container with Consistent Aspect Ratio & Smooth Zoom */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
                   <img
-                    src={occ.image}
+                    src={OCCASION_IMAGES[occ.id] || occ.image}
                     alt={occ.title}
                     loading="lazy"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-108 transition-transform duration-700 ease-out"
+                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
                     onError={(e) => {
-                      e.target.src = 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80';
+                      e.target.src = '/landscapes/annapurna.jpg';
                     }}
                   />
                   {/* Subtle Dark Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent pointer-events-none"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
 
                   {/* Occasion Badge */}
-                  <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/15 text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-sm">
+                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-white/15 text-white text-[9px] sm:text-[11px] font-black uppercase tracking-wider shadow-sm">
                     <IconComponent className="w-3 h-3 text-sky-400 shrink-0" />
-                    <span>{occ.badge || 'Verified'}</span>
+                    <span className="truncate max-w-[90px] sm:max-w-none">{occ.badge || 'Verified'}</span>
                   </div>
 
                   {/* Real-Time Vehicle Count Badge */}
-                  <div className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 px-2 py-0.5 rounded-lg bg-emerald-500/90 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-black shadow-xs flex items-center gap-1">
+                  <div className="hidden sm:flex absolute bottom-3 right-3 px-2 py-0.5 rounded-lg bg-emerald-500/90 backdrop-blur-xs text-white text-[11px] font-black shadow-xs items-center gap-1">
                     <Car className="w-3 h-3" />
                     <span>{occ.vehicleCount || 3} Vehicles</span>
                   </div>
                 </div>
 
                 {/* Card Content Body */}
-                <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between">
-                  <div className="space-y-1.5 sm:space-y-2">
-                    <h3 className="text-sm sm:text-base font-black text-[#10243A] group-hover:text-[#0755C9] transition-colors leading-tight line-clamp-1">
+                <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between">
+                  <div className="space-y-1 sm:space-y-2">
+                    <h3 className="text-xs sm:text-base font-black text-[#10243A] group-hover:text-[#0755C9] transition-colors leading-tight line-clamp-1">
                       {occ.title}
                     </h3>
 
@@ -280,7 +315,7 @@ export default function OccasionsSection() {
                     </p>
 
                     {/* Bullet Highlights (2 tags) */}
-                    <div className="pt-1 flex flex-wrap gap-1 sm:gap-1.5">
+                    <div className="hidden sm:flex pt-1 flex-wrap gap-1.5">
                       {(occ.highlights || []).slice(0, 2).map((hl, i) => (
                         <span
                           key={i}
@@ -292,14 +327,22 @@ export default function OccasionsSection() {
                     </div>
                   </div>
 
-                  {/* Action Link / Button at Bottom */}
-                  <div className="pt-3.5 mt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0755C9] group-hover:text-blue-700">
-                    <span className="flex items-center gap-1">
-                      <span>Explore Vehicles</span>
+                  {/* Action Link & Quick WhatsApp at Bottom */}
+                  <div className="pt-2.5 sm:pt-3.5 mt-2.5 sm:mt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-[#0755C9] group-hover:text-blue-700">
+                    <span className="flex items-center gap-1 truncate">
+                      <span>Read Guide &amp; Cars</span>
+                      <ChevronRight className="w-3.5 h-3.5 shrink-0" />
                     </span>
-                    <div className="w-6 h-6 rounded-full bg-blue-50 group-hover:bg-[#0755C9] group-hover:text-white flex items-center justify-center transition-colors">
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </div>
+                    <a
+                      href={waOccasionUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      title={`Inquire on WhatsApp about ${occ.title}`}
+                      className="w-7 h-7 rounded-full bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white flex items-center justify-center transition-colors shrink-0"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
               </div>
@@ -308,8 +351,8 @@ export default function OccasionsSection() {
         </div>
 
         {/* Bottom Banner with Quick CTA */}
-        <div className="mt-12 sm:mt-16 p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-[#10243A] via-[#0E2A4F] to-[#0755C9] text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl shadow-blue-950/10">
-          <div className="space-y-1 text-center sm:text-left">
+        <div className="mt-12 sm:mt-16 p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-[#10243A] via-[#0E2A4F] to-[#0755C9] text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl shadow-blue-950/10">
+          <div className="space-y-1 text-center md:text-left">
             <h4 className="text-base sm:text-lg font-black text-white">
               Planning a Custom Route or Event?
             </h4>
@@ -318,14 +361,28 @@ export default function OccasionsSection() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => navigate('/cars')}
-            className="w-full sm:w-auto px-6 py-3 min-h-[44px] rounded-xl bg-white text-[#0755C9] hover:bg-blue-50 active:scale-[0.98] font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer shrink-0"
-          >
-            <span>Browse Complete Fleet</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="flex flex-col xs:flex-row items-center gap-2.5 w-full md:w-auto shrink-0">
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                'Hello Zenex Car, I am planning a custom route or event and need a quote.'
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full xs:w-auto px-5 py-3 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all"
+            >
+              <WhatsAppIcon className="w-4 h-4" />
+              <span>Chat on WhatsApp</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => navigate('/cars')}
+              className="w-full xs:w-auto px-6 py-3 min-h-[44px] rounded-xl bg-white text-[#0755C9] hover:bg-blue-50 active:scale-[0.98] font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
+            >
+              <span>Browse Complete Fleet</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
       </div>
