@@ -32,11 +32,11 @@ const MENU_GROUPS = [
   {
     label: 'FLEET & BOOKINGS',
     items: [
-      { id: 'bookings', label: 'Bookings', icon: CalendarCheck, badge: '12' },
-      { id: 'vehicles', label: 'Vehicles', icon: Car, badge: '42' },
+      { id: 'bookings', label: 'Bookings', icon: CalendarCheck, badge: '0' },
+      { id: 'vehicles', label: 'Vehicles', icon: Car, badge: '0' },
       { id: 'categories', label: 'Categories', icon: Layers },
       { id: 'partners', label: 'Rental Partners', icon: Building2 },
-      { id: 'drivers', label: 'Drivers', icon: UserCheck, badge: '18' },
+      { id: 'drivers', label: 'Drivers', icon: UserCheck, badge: '0' },
     ],
   },
   {
@@ -45,7 +45,7 @@ const MENU_GROUPS = [
       { id: 'customers', label: 'Customers', icon: Users },
       { id: 'payments', label: 'Payments', icon: CreditCard },
       { id: 'pricing', label: 'Pricing', icon: Percent },
-      { id: 'maintenance', label: 'Maintenance', icon: Wrench, badge: '1', badgeColor: 'bg-amber-500' },
+      { id: 'maintenance', label: 'Maintenance', icon: Wrench },
     ],
   },
   {
@@ -53,7 +53,7 @@ const MENU_GROUPS = [
     items: [
       { id: 'reviews', label: 'Reviews', icon: Star },
       { id: 'coupons', label: 'Coupons', icon: Tag },
-      { id: 'notifications', label: 'Notifications', icon: Bell, badge: '3', badgeColor: 'bg-rose-500' },
+      { id: 'notifications', label: 'Notifications', icon: Bell },
       { id: 'reports', label: 'Reports', icon: BarChart3 },
       { id: 'settings', label: 'Settings', icon: Settings },
     ],
@@ -69,9 +69,9 @@ const AdminSidebar = ({
   setMobileOpen,
   onLogout,
   onSwitchToCustomer,
-  vehiclesCount = 6,
-  bookingsCount = 12,
-  driversCount = 18,
+  vehiclesCount = 0,
+  bookingsCount = 0,
+  driversCount = 0,
 }) => {
   const getBadgeValue = (item) => {
     if (item.id === 'vehicles') return String(vehiclesCount);

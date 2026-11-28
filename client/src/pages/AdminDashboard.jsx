@@ -49,87 +49,23 @@ import {
   BookingDetailModal,
 } from '../components/admin/AdminModals';
 
-// Fallback Mock Data Layer in case backend is offline or loading
+// Empty Zero-State Fallback Layer when backend has no records yet
 const MOCK_FALLBACK_DATA = {
   stats: {
-    totalVehicles: 42,
-    availableVehicles: 34,
-    rentedVehicles: 8,
-    totalBookings: 189,
-    todayBookings: 12,
-    totalCustomers: 1249,
-    totalDrivers: 18,
-    totalRevenue: 1504000,
+    totalVehicles: 0,
+    availableVehicles: 0,
+    rentedVehicles: 0,
+    totalBookings: 0,
+    todayBookings: 0,
+    totalCustomers: 0,
+    totalDrivers: 0,
+    totalRevenue: 0,
   },
-  monthlyRevenue: [
-    { month: 'May', revenue: 160000, target: 140000 },
-    { month: 'Jun', revenue: 210000, target: 190000 },
-    { month: 'Jul', revenue: 320000, target: 280000 },
-    { month: 'Aug', revenue: 440000, target: 380000 },
-    { month: 'Sep', revenue: 390000, target: 400000 },
-    { month: 'Oct', revenue: 580000, target: 500000 },
-    { month: 'Nov', revenue: 710000, target: 650000 },
-  ],
-  bookingTrends: [
-    { day: 'Mon', withDriver: 14, selfDrive: 9 },
-    { day: 'Tue', withDriver: 18, selfDrive: 12 },
-    { day: 'Wed', withDriver: 22, selfDrive: 15 },
-    { day: 'Thu', withDriver: 28, selfDrive: 20 },
-    { day: 'Fri', withDriver: 35, selfDrive: 26 },
-    { day: 'Sat', withDriver: 42, selfDrive: 31 },
-    { day: 'Sun', withDriver: 38, selfDrive: 24 },
-  ],
-  vehicleCategories: [
-    { name: 'SUV', count: 18, percentage: 42.8, color: '#0755C9' },
-    { name: 'Hatchback', count: 12, percentage: 28.5, color: '#38BDF8' },
-    { name: 'Van / Hiace', count: 6, percentage: 14.3, color: '#F59E0B' },
-    { name: 'Premium', count: 4, percentage: 9.5, color: '#8B5CF6' },
-    { name: 'EV', count: 2, percentage: 4.9, color: '#10B981' },
-  ],
-  bookingStatusDistribution: [
-    { name: 'Confirmed', count: 85, color: '#10B981' },
-    { name: 'Ongoing', count: 32, color: '#0755C9' },
-    { name: 'Completed', count: 58, color: '#64748B' },
-    { name: 'Pending', count: 12, color: '#F59E0B' },
-    { name: 'Cancelled', count: 3, color: '#EF4444' },
-  ],
-  recentActivities: [
-    {
-      id: 'act-1',
-      title: 'Booking Confirmed & Driver Assigned',
-      description: 'Booking #NCR-10458 assigned to Driver Ram Shrestha (Kathmandu → Pokhara)',
-      type: 'booking',
-      timestamp: '10m ago',
-    },
-    {
-      id: 'act-2',
-      title: 'eSewa Payment Verified',
-      description: 'Received NPR 17,000 for Hyundai Creta (Transaction #ESW-99214)',
-      type: 'payment',
-      timestamp: '32m ago',
-    },
-    {
-      id: 'act-3',
-      title: 'New Vehicle Registered',
-      description: '2024 Hyundai Creta (BA 18 CHA 4291) inspected and marked Available',
-      type: 'vehicle',
-      timestamp: '2h ago',
-    },
-    {
-      id: 'act-4',
-      title: 'Customer Document Verified',
-      description: 'Driving license and Nepali citizenship verified for Saroj',
-      type: 'customer',
-      timestamp: '4h ago',
-    },
-    {
-      id: 'act-5',
-      title: 'Scheduled Maintenance Due',
-      description: 'Toyota Hiace (BA 04 KHA 1099) scheduled for 40,000 km brake inspection',
-      type: 'maintenance',
-      timestamp: 'Yesterday',
-    },
-  ],
+  monthlyRevenue: [],
+  bookingTrends: [],
+  vehicleCategories: [],
+  bookingStatusDistribution: [],
+  recentActivities: [],
 };
 
 const TAB_TITLES = {
@@ -340,9 +276,9 @@ const AdminDashboard = () => {
           switchUser('customer');
           navigate('/');
         }}
-        vehiclesCount={vehicles.length || stats.totalVehicles}
-        bookingsCount={bookings.length || 12}
-        driversCount={drivers.length || 18}
+        vehiclesCount={vehicles.length}
+        bookingsCount={bookings.length}
+        driversCount={drivers.length}
       />
 
       {/* Main Admin Content Column */}
