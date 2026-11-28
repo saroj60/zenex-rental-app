@@ -6,6 +6,7 @@
     "seed": "cd server && npm run seed",
     "server": "cd server && npm start",
     "client": "cd client && npm run dev",
-    "build:client": "cd client && npm run build"
+    "build": "cd client && npm install --include=dev && npm run build",
+    "build:client": "cd client && npm install --include=dev && npm run build"
   }
 }
