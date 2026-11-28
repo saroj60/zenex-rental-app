@@ -27,26 +27,26 @@ router.post('/validate', validateBooking);
 router.post('/', createBooking);
 
 // Statistics and Calendar (Before :id param routes)
-router.get('/statistics', getBookingStatistics);
-router.get('/calendar', getBookingCalendar);
+router.get('/statistics', protect, authorize('admin', 'staff'), getBookingStatistics);
+router.get('/calendar', protect, authorize('admin', 'staff'), getBookingCalendar);
 
 // Customer bookings
 router.get('/my-bookings', protect, getMyBookings);
 
 // Admin / Staff Booking Management
-router.get('/', getAllBookings);
-router.get('/:id', getBooking);
+router.get('/', protect, authorize('admin', 'staff'), getAllBookings);
+router.get('/:id', protect, authorize('admin', 'staff'), getBooking);
 
 // Workflow Actions
-router.patch('/:id/confirm', confirmBooking);
-router.patch('/:id/reject', rejectBooking);
-router.patch('/:id/cancel', cancelBooking);
-router.post('/:id/cancel', cancelBooking); // compatibility
-router.patch('/:id/assign-driver', assignDriver);
-router.patch('/:id/remove-driver', removeDriver);
-router.patch('/:id/assign-vehicle', assignVehicle);
-router.patch('/:id/payment', recordPayment);
-router.patch('/:id/status', updateBookingStatus);
-router.put('/:id/status', updateBookingStatus); // compatibility
+router.patch('/:id/confirm', protect, authorize('admin', 'staff'), confirmBooking);
+router.patch('/:id/reject', protect, authorize('admin', 'staff'), rejectBooking);
+router.patch('/:id/cancel', protect, authorize('admin', 'staff'), cancelBooking);
+router.post('/:id/cancel', protect, authorize('admin', 'staff'), cancelBooking);
+router.patch('/:id/assign-driver', protect, authorize('admin', 'staff'), assignDriver);
+router.patch('/:id/remove-driver', protect, authorize('admin', 'staff'), removeDriver);
+router.patch('/:id/assign-vehicle', protect, authorize('admin', 'staff'), assignVehicle);
+router.patch('/:id/payment', protect, authorize('admin', 'staff'), recordPayment);
+router.patch('/:id/status', protect, authorize('admin', 'staff'), updateBookingStatus);
+router.put('/:id/status', protect, authorize('admin', 'staff'), updateBookingStatus);
 
 export default router;

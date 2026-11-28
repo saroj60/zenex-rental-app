@@ -26,6 +26,9 @@ import {
   Tag,
   BarChart3,
   Settings as SettingsIcon,
+  Lock,
+  Loader2,
+  AlertCircle,
 } from 'lucide-react';
 
 import api from '../services/api';
@@ -88,7 +91,13 @@ const TAB_TITLES = {
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
-  const { user, switchUser, logout } = useAuth();
+  const { user, loading: authLoading, isAdmin, login, logout } = useAuth();
+
+  // Admin Login Gate State
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
 
   // Navigation & Layout State
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -110,15 +119,28 @@ const AdminDashboard = () => {
   const [showAddDriverModal, setShowAddDriverModal] = useState(false);
   const [selectedBookingForDetail, setSelectedBookingForDetail] = useState(null);
 
+  const handleAdminLogin = async (e) => {
+    e.preventDefault();
+    setLoginError('');
+    setLoggingIn(true);
+    try {
+      const loggedInUser = await login(loginEmail, loginPassword, true);
+      if (loggedInUser?.role !== 'admin' && loggedInUser?.role !== 'staff') {
+        logout();
+        setLoginError('Access denied. Admin or staff account required.');
+      }
+    } catch (err) {
+      setLoginError(err.response?.data?.message || 'Invalid email or password.');
+    } finally {
+      setLoggingIn(false);
+    }
+  };
+
   // Fetch Dashboard and Related Records
   const fetchAdminData = async () => {
+    if (!isAdmin) return;
     setLoading(true);
     try {
-      // Ensure admin token is active before calling protected /api/admin/* routes
-      if (!user || (user.role !== 'admin' && user.role !== 'staff')) {
-        await switchUser('admin');
-      }
-
       const [dashRes, bookRes, vehRes, drivRes, custRes, maintRes] = await Promise.all([
         api.get('/admin/dashboard').catch(() => ({ data: { data: MOCK_FALLBACK_DATA } })),
         api.get('/bookings').catch(() => ({ data: { data: [] } })),
@@ -144,8 +166,10 @@ const AdminDashboard = () => {
   };
 
   useEffect(() => {
-    fetchAdminData();
-  }, []);
+    if (isAdmin) {
+      fetchAdminData();
+    }
+  }, [isAdmin]);
 
   // Vehicle Created Callback
   const handleVehicleCreated = (createdVehicle) => {
@@ -258,6 +282,84 @@ const AdminDashboard = () => {
 
   const stats = dashboardData?.stats || MOCK_FALLBACK_DATA.stats;
 
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#0E1F33] flex items-center justify-center p-6 text-white">
+        <Loader2 className="w-8 h-8 animate-spin text-sky-400" />
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#0E1F33] via-[#10243A] to-[#0755C9] flex items-center justify-center p-4">
+        <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-100 p-6 sm:p-8 space-y-6">
+          <div className="text-center space-y-2">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0755C9] flex items-center justify-center mx-auto">
+              <Lock className="w-6 h-6" />
+            </div>
+            <h1 className="text-xl font-black text-slate-900">Zenex Car Admin Login</h1>
+            <p className="text-xs text-slate-500">Sign in with your administrator credentials to access fleet &amp; booking controls.</p>
+          </div>
+
+          {loginError && (
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{loginError}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleAdminLogin} className="space-y-4">
+            <div>
+              <label className="block text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1">
+                Admin Email
+              </label>
+              <input
+                type="email"
+                required
+                value={loginEmail}
+                onChange={(e) => setLoginEmail(e.target.value)}
+                placeholder="admin@nepalcarrental.com"
+                className="w-full px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="••••••••••••"
+                className="w-full px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={loggingIn}
+              className="w-full py-3 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-sm font-black shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
+            >
+              {loggingIn ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
+              <span>{loggingIn ? 'Signing in...' : 'Sign In to Admin Panel'}</span>
+            </button>
+          </form>
+
+          <button
+            type="button"
+            onClick={() => navigate('/')}
+            className="w-full text-center text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
+          >
+            ← Back to Zenex Car Website
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex text-[#0E1726]">
       {/* 1. LEFT SIDEBAR */}
@@ -273,7 +375,6 @@ const AdminDashboard = () => {
           navigate('/');
         }}
         onSwitchToCustomer={() => {
-          switchUser('customer');
           navigate('/');
         }}
         vehiclesCount={vehicles.length}

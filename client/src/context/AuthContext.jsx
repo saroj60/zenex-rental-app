@@ -11,7 +11,6 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const fetchUser = async () => {
       const activeToken = localStorage.getItem('ncr_token') || sessionStorage.getItem('ncr_token');
-      const wasLoggedOut = localStorage.getItem('ncr_logged_out') === 'true';
 
       if (activeToken) {
         try {
@@ -21,29 +20,12 @@ export const AuthProvider = ({ children }) => {
           console.error('Failed to load user:', err);
           logout();
         }
-      } else if (!wasLoggedOut) {
-        // Default auto-login as customer Saroj for instant live demo experience
-        await autoLoginAs('customer');
       }
       setLoading(false);
     };
 
     fetchUser();
   }, [token]);
-
-  const autoLoginAs = async (role = 'customer') => {
-    try {
-      const email = role === 'admin' ? 'admin@nepalcarrental.com' : 'customer@nepalcarrental.com';
-      const password = role === 'admin' ? 'adminpassword123' : 'customerpassword123';
-      const res = await api.post('/auth/login', { email, password });
-      localStorage.setItem('ncr_token', res.data.token);
-      localStorage.removeItem('ncr_logged_out');
-      setToken(res.data.token);
-      setUser(res.data.user);
-    } catch (err) {
-      console.error('Auto login failed', err);
-    }
-  };
 
   const login = async (identifierOrEmail, password, rememberMe = true) => {
     const payload = identifierOrEmail.includes('@')
@@ -80,12 +62,6 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
-  const switchUser = async (targetRole) => {
-    setLoading(true);
-    await autoLoginAs(targetRole);
-    setLoading(false);
-  };
-
   return (
     <AuthContext.Provider
       value={{
@@ -97,7 +73,6 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         logout,
-        switchUser,
         setUser,
       }}
     >
