@@ -263,7 +263,6 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
   const validateForm = () => {
     if (!name.trim()) return 'Vehicle Model Name is required.';
     if (!brand.trim()) return 'Brand / Manufacturer is required.';
-    if (!registrationNumber.trim()) return 'Registration Plate (Nepal) is required.';
     if (!modelYear || modelYear < 1990 || modelYear > new Date().getFullYear() + 1) {
       return `Manufacturing Year must be between 1990 and ${new Date().getFullYear() + 1}.`;
     }
@@ -305,7 +304,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
         brand: brand.trim(),
         modelYear: Number(modelYear),
         category,
-        registrationNumber: registrationNumber.trim().toUpperCase(),
+        ...(registrationNumber.trim() ? { registrationNumber: registrationNumber.trim().toUpperCase() } : {}),
         seats: Number(seats),
         transmission,
         fuelType,
@@ -494,7 +493,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                 </div>
                 <div>
                   <label className="font-black text-slate-800 block mb-1">
-                    Registration Plate (Nepal) *
+                    Registration Plate (Optional)
                   </label>
                   <input
                     type="text"
