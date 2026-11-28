@@ -33,6 +33,9 @@ export const AuthProvider = ({ children }) => {
       : { identifier: identifierOrEmail.trim(), password };
 
     const res = await api.post('/auth/login', payload);
+    if (!res.data?.token || !res.data?.user) {
+      throw new Error('Backend API is not connected on this host. Ensure the Node.js server is running.');
+    }
     if (rememberMe) {
       localStorage.setItem('ncr_token', res.data.token);
     } else {

@@ -130,7 +130,7 @@ const AdminDashboard = () => {
         setLoginError('Access denied. Admin or staff account required.');
       }
     } catch (err) {
-      setLoginError(err.response?.data?.message || 'Invalid email or password.');
+      setLoginError(err.response?.data?.message || err.message || 'Invalid email or password.');
     } finally {
       setLoggingIn(false);
     }
