@@ -30,21 +30,40 @@ export default function PaymentManagement() {
   // Navigation & Subtab State
   const [activeSubTab, setActiveSubTab] = useState('transactions'); // 'transactions' | 'refunds' | 'security_deposits'
 
-  // Data State
-  const [stats, setStats] = useState({
-    totalRevenue: 1504000,
-    totalCollected: 1620000,
-    pendingPayments: 48000,
-    refunds: 116000,
-    todayCollection: 45000,
-    outstandingAmount: 285000,
+  // Data State (defaulting to zero, with optional persisted admin overrides)
+  const [statOverrides, setStatOverrides] = useState(() => {
+    try {
+      const saved = localStorage.getItem('zenex_payment_stat_overrides');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const [stats, setStats] = useState(() => ({
+    totalRevenue: 0,
+    totalCollected: 0,
+    pendingPayments: 0,
+    refunds: 0,
+    todayCollection: 0,
+    outstandingAmount: 0,
     charts: {
       monthlyRevenue: [],
       dailyCollections: [],
       methodDistribution: [],
       statusDistribution: []
-    }
-  });
+    },
+    ...statOverrides,
+  }));
+
+  const handleUpdateStat = (statKey, newValue) => {
+    const numeric = Math.max(0, Number(newValue) || 0);
+    const nextOverrides = { ...statOverrides, [statKey]: numeric };
+    setStatOverrides(nextOverrides);
+    localStorage.setItem('zenex_payment_stat_overrides', JSON.stringify(nextOverrides));
+    setStats((prev) => ({ ...prev, [statKey]: numeric }));
+    showToast('Payment metric updated');
+  };
 
   const [payments, setPayments] = useState([]);
   const [pagination, setPagination] = useState({
@@ -86,7 +105,7 @@ export default function PaymentManagement() {
     try {
       const res = await api.get('/payments/statistics');
       if (res.data?.data) {
-        setStats(res.data.data);
+        setStats((prev) => ({ ...res.data.data, ...statOverrides }));
       }
     } catch (err) {
       console.warn('Could not fetch live payment stats, using local cache:', err.message);
@@ -324,7 +343,7 @@ export default function PaymentManagement() {
       </div>
 
       {/* 2. KPI Statistics Cards */}
-      <PaymentStatsCards stats={stats} onFilterClick={handleCardFilter} />
+      <PaymentStatsCards stats={stats} onSelectStatus={handleCardFilter} onUpdateStat={handleUpdateStat} />
 
       {/* 3. Interactive Charts */}
       <PaymentCharts charts={stats.charts} />
