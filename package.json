@@ -4,6 +4,7 @@
   "description": "Nepal Car Rental - Full Stack Web & Mobile Application",
   "scripts": {
     "seed": "cd server && npm run seed",
+    "start": "cd server && npm install --omit=dev && npm start",
     "server": "cd server && npm start",
     "client": "cd client && npm run dev",
     "build": "cd client && npm install --include=dev && npm run build",
