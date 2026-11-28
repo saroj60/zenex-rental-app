@@ -15,7 +15,6 @@ import bookingRoutes from './routes/bookingRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import contentRoutes from './routes/contentRoutes.js';
-import customerRoutes from './routes/customerRoutes.js';
 
 dotenv.config();
 
@@ -38,7 +37,6 @@ app.use('/api/bookings', bookingRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
-app.use('/api/customer', customerRoutes);
 app.use('/api', contentRoutes);
 
 // Base Health Check

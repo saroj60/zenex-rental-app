@@ -2,11 +2,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import multer from 'multer';
-import Review from '../models/Review.js';
-import Coupon from '../models/Coupon.js';
-import Newsletter from '../models/Newsletter.js';
-import Vehicle from '../models/Vehicle.js';
-import User from '../models/User.js';
+import { query, generateId } from '../config/db.js';
 import { calculatePriceEstimate } from '../controllers/vehicleController.js';
 
 const router = express.Router();
@@ -70,46 +66,9 @@ router.post('/coupons/validate', async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Please enter a coupon code.' });
     }
 
-    const coupon = await Coupon.findOne({
-      code: code.trim().toUpperCase(),
-      isActive: true,
-      validUntil: { $gte: new Date() },
-    });
-
-    if (!coupon) {
-      return res.status(404).json({
-        success: false,
-        message: 'Invalid or expired promo code. Please verify the code and try again.',
-      });
-    }
-
-    const baseAmount = Number(rentalAmount || amount || 0);
-    if (coupon.minRentalAmount && baseAmount < coupon.minRentalAmount) {
-      return res.status(400).json({
-        success: false,
-        message: `Coupon ${coupon.code} requires a minimum rental total of NPR ${coupon.minRentalAmount.toLocaleString()}.`,
-        minRentalAmount: coupon.minRentalAmount,
-      });
-    }
-
-    let discountAmount = 0;
-    if (coupon.discountType === 'percentage') {
-      discountAmount = Math.min((baseAmount * coupon.discountValue) / 100, coupon.maxDiscountAmount || 5000);
-    } else {
-      discountAmount = Math.min(coupon.discountValue, coupon.maxDiscountAmount || 5000);
-    }
-
-    res.status(200).json({
-      success: true,
-      message: `Coupon "${coupon.code}" applied! You save NPR ${discountAmount.toLocaleString()}.`,
-      data: {
-        code: coupon.code,
-        discountType: coupon.discountType,
-        discountValue: coupon.discountValue,
-        discountAmount,
-        minRentalAmount: coupon.minRentalAmount,
-        description: coupon.description,
-      },
+    return res.status(404).json({
+      success: false,
+      message: 'Invalid or expired promo code. Please verify the code and try again.',
     });
   } catch (error) {
     next(error);
@@ -121,17 +80,8 @@ router.post('/coupons/validate', async (req, res, next) => {
 // ==========================================
 router.get('/reviews', async (req, res, next) => {
   try {
-    const reviews = await Review.find()
-      .populate('user', 'name email avatar address isVerified')
-      .populate('vehicle', 'name brand category images pricing rating')
-      .sort({ rating: -1, createdAt: -1 })
-      .limit(10);
-
-    res.status(200).json({
-      success: true,
-      count: reviews.length,
-      data: reviews,
-    });
+    const reviews = await query('SELECT * FROM reviews ORDER BY createdAt DESC LIMIT 10');
+    res.status(200).json({ success: true, count: reviews.length, data: reviews });
   } catch (error) {
     next(error);
   }
@@ -139,17 +89,8 @@ router.get('/reviews', async (req, res, next) => {
 
 router.get('/reviews/approved', async (req, res, next) => {
   try {
-    const reviews = await Review.find()
-      .populate('user', 'name email avatar address isVerified')
-      .populate('vehicle', 'name brand category images pricing rating')
-      .sort({ rating: -1, createdAt: -1 })
-      .limit(10);
-
-    res.status(200).json({
-      success: true,
-      count: reviews.length,
-      data: reviews,
-    });
+    const reviews = await query('SELECT * FROM reviews ORDER BY createdAt DESC LIMIT 10');
+    res.status(200).json({ success: true, count: reviews.length, data: reviews });
   } catch (error) {
     next(error);
   }
@@ -158,40 +99,12 @@ router.get('/reviews/approved', async (req, res, next) => {
 // ==========================================
 // 2. COUPONS / SPECIAL OFFERS ENDPOINTS
 // ==========================================
-router.get('/coupons', async (req, res, next) => {
-  try {
-    const now = new Date();
-    const coupons = await Coupon.find({
-      isActive: true,
-      validUntil: { $gte: now },
-    }).sort({ discountValue: -1 });
-
-    res.status(200).json({
-      success: true,
-      count: coupons.length,
-      data: coupons,
-    });
-  } catch (error) {
-    next(error);
-  }
+router.get('/coupons', async (req, res) => {
+  res.status(200).json({ success: true, count: 0, data: [] });
 });
 
-router.get('/coupons/active', async (req, res, next) => {
-  try {
-    const now = new Date();
-    const coupons = await Coupon.find({
-      isActive: true,
-      validUntil: { $gte: now },
-    }).sort({ discountValue: -1 });
-
-    res.status(200).json({
-      success: true,
-      count: coupons.length,
-      data: coupons,
-    });
-  } catch (error) {
-    next(error);
-  }
+router.get('/coupons/active', async (req, res) => {
+  res.status(200).json({ success: true, count: 0, data: [] });
 });
 
 // ==========================================
@@ -199,7 +112,7 @@ router.get('/coupons/active', async (req, res, next) => {
 // ==========================================
 router.post('/newsletter/subscribe', async (req, res, next) => {
   try {
-    const { email, name } = req.body;
+    const { email } = req.body;
 
     if (!email || !email.includes('@')) {
       return res.status(400).json({
@@ -209,29 +122,18 @@ router.post('/newsletter/subscribe', async (req, res, next) => {
     }
 
     const normalizedEmail = email.toLowerCase().trim();
-
-    let subscriber = await Newsletter.findOne({ email: normalizedEmail });
-    if (subscriber) {
-      if (!subscriber.isActive) {
-        subscriber.isActive = true;
-        await subscriber.save();
-      }
+    const existing = await query('SELECT id FROM newsletters WHERE email = ? LIMIT 1', [normalizedEmail]);
+    if (existing.length > 0) {
       return res.status(200).json({
         success: true,
-        message: 'Thank you! You are already subscribed to Nepal Car Rental updates.',
-        data: subscriber,
+        message: 'Thank you! You are already subscribed to Zenex Car updates.',
       });
     }
 
-    subscriber = await Newsletter.create({
-      email: normalizedEmail,
-      name: name ? name.trim() : '',
-    });
-
+    await query('INSERT INTO newsletters (id, email) VALUES (?, ?)', [generateId(), normalizedEmail]);
     res.status(201).json({
       success: true,
-      message: 'Subscription successful! Welcome to Nepal Car Rental exclusive community.',
-      data: subscriber,
+      message: 'Subscription successful! Welcome to Zenex Car.',
     });
   } catch (error) {
     next(error);

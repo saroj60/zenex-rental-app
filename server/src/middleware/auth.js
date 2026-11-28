@@ -1,5 +1,22 @@
 import jwt from 'jsonwebtoken';
-import User from '../models/User.js';
+import { query, safeJson } from '../config/db.js';
+
+export const formatUser = (row) => {
+  if (!row) return null;
+  return {
+    _id: row.id,
+    id: row.id,
+    name: row.name,
+    email: row.email,
+    phone: row.phone,
+    role: row.role,
+    avatar: row.avatar,
+    isVerified: Boolean(row.isVerified),
+    address: safeJson(row.address_json, {}),
+    drivingLicense: safeJson(row.drivingLicense_json, {}),
+    createdAt: row.createdAt,
+  };
+};
 
 export const protect = async (req, res, next) => {
   let token;
@@ -16,8 +33,12 @@ export const protect = async (req, res, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'nepal_car_rental_jwt_secret_key_2026_super_safe');
-    req.user = await User.findById(decoded.id);
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET || 'nepal_car_rental_jwt_secret_key_2026_super_safe'
+    );
+    const rows = await query('SELECT * FROM users WHERE id = ? LIMIT 1', [decoded.id]);
+    req.user = formatUser(rows[0]);
 
     if (!req.user) {
       return res.status(401).json({
