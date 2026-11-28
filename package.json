@@ -7,7 +7,7 @@
     "start": "cd server && npm install --omit=dev && npm start",
     "server": "cd server && npm start",
     "client": "cd client && npm run dev",
-    "build": "cd client && npm install --include=dev && npm run build",
-    "build:client": "cd client && npm install --include=dev && npm run build"
+    "build": "cd server && npm install --omit=dev && cd ../client && npm install --include=dev && npm run build",
+    "build:client": "cd server && npm install --omit=dev && cd ../client && npm install --include=dev && npm run build"
   }
 }
