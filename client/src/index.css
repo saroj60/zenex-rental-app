@@ -57,3 +57,23 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes city-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-city-marquee {
+  display: flex;
+  width: max-content;
+  animation: city-marquee 18s linear infinite;
+}
+
+.animate-city-marquee:hover,
+.animate-city-marquee:active {
+  animation-play-state: paused;
+}

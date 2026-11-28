@@ -218,8 +218,38 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* 4b. Pinned Hanging City Photo Gallery */}
-        <div className="flex items-center justify-start sm:justify-center gap-3 sm:gap-4 overflow-x-auto no-scrollbar py-3 px-2 mb-2 sm:mb-4">
+        {/* 4b. Pinned Hanging City Photo Gallery (Auto-sliding marquee on mobile, centered row on sm+) */}
+        <div className="sm:hidden overflow-hidden py-3 mb-2 -mx-3.5">
+          <div className="animate-city-marquee flex items-center gap-3 px-2">
+            {[...FEATURED_NEPAL_CITIES, ...FEATURED_NEPAL_CITIES].map((city, idx) => (
+              <button
+                key={`${city.slug}-${idx}`}
+                type="button"
+                onClick={() => navigate(`/car-rental-${city.slug}`)}
+                title={`Car Rental in ${city.name}`}
+                className={`group relative shrink-0 bg-white p-1.5 pb-2.5 rounded-xl shadow-xl border border-white/80 transform ${city.tilt} hover:rotate-0 hover:scale-110 transition-all duration-300 cursor-pointer`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute -top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full ${city.pinColor} ring-2 ring-white shadow-md z-10`}
+                />
+                <div className="w-16 h-12 rounded-lg overflow-hidden bg-slate-200">
+                  <img
+                    src={city.image}
+                    alt={city.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <span className="block mt-1 text-[10px] font-black text-slate-800 tracking-tight text-center truncate max-w-[68px]">
+                  {city.name}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="hidden sm:flex items-center justify-center gap-4 py-3 px-2 mb-4">
           {FEATURED_NEPAL_CITIES.map((city) => (
             <button
               key={city.slug}
@@ -233,7 +263,7 @@ export default function HeroSection() {
                 aria-hidden="true"
                 className={`absolute -top-2 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full ${city.pinColor} ring-2 ring-white shadow-md z-10`}
               />
-              <div className="w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden bg-slate-200">
+              <div className="w-20 h-14 rounded-lg overflow-hidden bg-slate-200">
                 <img
                   src={city.image}
                   alt={city.name}
@@ -241,7 +271,7 @@ export default function HeroSection() {
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
-              <span className="block mt-1 text-[10px] font-black text-slate-800 tracking-tight text-center truncate max-w-[68px] sm:max-w-[80px]">
+              <span className="block mt-1 text-[10px] font-black text-slate-800 tracking-tight text-center truncate max-w-[80px]">
                 {city.name}
               </span>
             </button>
