@@ -17,18 +17,9 @@ import {
   ShieldAlert
 } from 'lucide-react';
 import { useBooking } from '../../context/BookingContext';
-import api from '../../services/api';
+import { STATIC_VEHICLES } from '../../constants/vehiclesData';
 import WhatsAppIcon from '../common/WhatsAppIcon';
 import { WHATSAPP_NUMBER } from '../../utils/whatsappBooking';
-
-const FALLBACK_VEHICLES = [
-  { _id: 'fallback-creta', name: 'Hyundai Creta', brand: 'Hyundai', category: 'SUV', seats: 5, transmission: 'Automatic', fuelType: 'Petrol', isFeatured: true, rating: 4.9, reviewCount: 142, images: ['/cars/creta.png'], pricing: { dailyWithDriver: 8500, dailySelfDrive: 7000 } },
-  { _id: 'fallback-fortuner', name: 'Toyota Fortuner', brand: 'Toyota', category: 'SUV', seats: 7, transmission: 'Automatic', fuelType: 'Diesel', isFeatured: true, rating: 4.9, reviewCount: 98, images: ['/cars/fortuner.jpg'], pricing: { dailyWithDriver: 16000, dailySelfDrive: 14000 } },
-  { _id: 'fallback-ev', name: 'BYD Atto 3', brand: 'BYD', category: 'Electric Vehicles', seats: 5, transmission: 'Automatic', fuelType: 'Electric', isFeatured: true, rating: 4.8, reviewCount: 76, images: ['/cars/ev.jpg'], pricing: { dailyWithDriver: 9500, dailySelfDrive: 8500 } },
-  { _id: 'fallback-scorpio', name: 'Mahindra Scorpio 4x4', brand: 'Mahindra', category: 'SUV', seats: 7, transmission: 'Manual', fuelType: 'Diesel', isFeatured: false, rating: 4.7, reviewCount: 115, images: ['/cars/scorpio.jpg'], pricing: { dailyWithDriver: 10500, dailySelfDrive: 9000 } },
-  { _id: 'fallback-swift', name: 'Suzuki Swift', brand: 'Suzuki', category: 'Hatchback', seats: 5, transmission: 'Manual', fuelType: 'Petrol', isFeatured: false, rating: 4.8, reviewCount: 164, images: ['/cars/swift.jpg'], pricing: { dailyWithDriver: 5200, dailySelfDrive: 3800 } },
-  { _id: 'fallback-hiace', name: 'Toyota Hiace', brand: 'Toyota', category: 'Van/Hiace', seats: 14, transmission: 'Manual', fuelType: 'Diesel', isFeatured: false, rating: 4.8, reviewCount: 89, images: ['/cars/hiace.jpg'], pricing: { dailyWithDriver: 12000, dailySelfDrive: 10500 } },
-];
 
 const CATEGORIES = [
   { id: 'all', label: 'All Fleet' },
@@ -45,36 +36,26 @@ export default function PopularVehiclesSection() {
   const { rentalType, isFavorite, toggleFavorite, setSelectedCategory } = useBooking();
 
   const [activeCategory, setActiveCategory] = useState('all');
-  const [vehicles, setVehicles] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [vehicles, setVehicles] = useState(STATIC_VEHICLES);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     fetchVehicles();
   }, [activeCategory]);
 
-  const fetchVehicles = async () => {
-    setLoading(true);
+  const fetchVehicles = () => {
+    setLoading(false);
     setError(null);
-    try {
-      const params = {};
-      if (activeCategory !== 'all') {
-        params.category = activeCategory;
-      }
-      const res = await api.get('/vehicles', { params });
-      if (res.data?.data) {
-        setVehicles(res.data.data);
-      }
-    } catch (err) {
-      console.error('Error loading vehicles, using fallback fleet:', err);
-      const filtered =
-        activeCategory === 'all'
-          ? FALLBACK_VEHICLES
-          : FALLBACK_VEHICLES.filter((v) => v.category === activeCategory);
-      setVehicles(filtered);
-    } finally {
-      setLoading(false);
-    }
+    const filtered =
+      activeCategory === 'all'
+        ? STATIC_VEHICLES
+        : STATIC_VEHICLES.filter(
+            (v) =>
+              v.category === activeCategory ||
+              (Array.isArray(v.categories) && v.categories.includes(activeCategory))
+          );
+    setVehicles(filtered);
   };
 
   const handleBookVehicle = (vehicle) => {

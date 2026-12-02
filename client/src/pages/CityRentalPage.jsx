@@ -12,7 +12,9 @@ import {
 import WhatsAppIcon from '../components/common/WhatsAppIcon';
 import { useBooking } from '../context/BookingContext';
 import { getCityFromSlug, SEO_CITY_SLUGS } from '../constants/nepalCities';
+import { STATIC_VEHICLES } from '../constants/vehiclesData';
 import { WHATSAPP_NUMBER } from '../utils/whatsappBooking';
+import VehicleCard from '../components/cars/VehicleCard';
 import CustomerFooter from '../components/customer/CustomerFooter';
 
 export default function CityRentalPage() {
@@ -153,7 +155,7 @@ export default function CityRentalPage() {
       </section>
 
       {/* Highlights & Options */}
-      <main className="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <button
             type="button"
@@ -191,6 +193,36 @@ export default function CityRentalPage() {
             </p>
           </button>
         </div>
+
+        {/* All Available Vehicles in City */}
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#10243A] tracking-tight">
+                Available Vehicles in {shortCity}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
+                All {STATIC_VEHICLES.length} vehicles ready for pickup or chauffeur delivery in {shortCity}.
+              </p>
+            </div>
+            <span className="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 text-xs font-bold text-slate-700 shadow-2xs">
+              <span className="font-black text-[#0755C9]">{STATIC_VEHICLES.length}</span> Vehicles Available
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {STATIC_VEHICLES.map((vehicle) => (
+              <VehicleCard
+                key={vehicle._id}
+                vehicle={vehicle}
+                onBookNow={(selected) => {
+                  setPickupLocation(cityName);
+                  navigate(`/checkout/${selected._id}`);
+                }}
+              />
+            ))}
+          </div>
+        </section>
 
         {/* City FAQs */}
         <section className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 space-y-4">

@@ -7,30 +7,16 @@ import {
   ShieldCheck,
   Loader2
 } from 'lucide-react';
-import api from '../../services/api';
+import { getVehicleReviews } from '../../constants/vehiclesData';
 
 export default function VehicleReviews({ vehicleId, averageRating = 4.8, reviewCount = 0 }) {
   const [reviews, setReviews] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!vehicleId) return;
-
-    const fetchReviews = async () => {
-      setLoading(true);
-      try {
-        const res = await api.get(`/vehicles/${vehicleId}/reviews`);
-        if (res.data?.data) {
-          setReviews(res.data.data);
-        }
-      } catch (err) {
-        console.warn('Could not load vehicle reviews:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchReviews();
+    setReviews(getVehicleReviews(vehicleId));
+    setLoading(false);
   }, [vehicleId]);
 
   return (

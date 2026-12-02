@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import WhatsAppIcon from '../components/common/WhatsAppIcon';
 import { useBooking } from '../context/BookingContext';
-import api from '../services/api';
+import { getVehicleByIdOrSlug, STATIC_VEHICLES } from '../constants/vehiclesData';
 import { NEPAL_CITIES } from '../constants/nepalCities';
 import {
   BOOKING_TIME_OPTIONS,
@@ -50,29 +50,9 @@ export default function CheckoutScreen() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    let isMounted = true;
-    const fetchVehicle = async () => {
-      setLoadingVehicle(true);
-      try {
-        if (targetVehicleId) {
-          const res = await api.get(`/vehicles/${targetVehicleId}`);
-          if (isMounted) setVehicle(res.data.data);
-        } else {
-          const res = await api.get('/vehicles');
-          if (isMounted && res.data.data?.length > 0) {
-            setVehicle(res.data.data[0]);
-          }
-        }
-      } catch (err) {
-        console.error('Failed to load vehicle for booking:', err);
-      } finally {
-        if (isMounted) setLoadingVehicle(false);
-      }
-    };
-    fetchVehicle();
-    return () => {
-      isMounted = false;
-    };
+    const found = targetVehicleId ? getVehicleByIdOrSlug(targetVehicleId) : STATIC_VEHICLES[0];
+    setVehicle(found || STATIC_VEHICLES[0]);
+    setLoadingVehicle(false);
   }, [targetVehicleId]);
 
   const todayStr = new Date().toISOString().split('T')[0];

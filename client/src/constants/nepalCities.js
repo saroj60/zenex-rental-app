@@ -18,6 +18,12 @@ export const NEPAL_CITIES = [
   'Nagarkot',
   'Ilam',
   'Dhulikhel',
+  'Lahan',
+  'Rajbiraj',
+  'Bardibas',
+  'Damak',
+  'Birtamode',
+  'Gaighat',
   'Tribhuvan Airport (KTM)',
 ];
 
@@ -41,6 +47,12 @@ export const SEO_CITY_SLUGS = {
   nagarkot: 'Nagarkot',
   ilam: 'Ilam',
   dhulikhel: 'Dhulikhel',
+  lahan: 'Lahan',
+  rajbiraj: 'Rajbiraj',
+  bardibas: 'Bardibas',
+  damak: 'Damak',
+  birtamode: 'Birtamode',
+  gaighat: 'Gaighat',
 };
 
 export function cityToSlug(cityName) {

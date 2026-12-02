@@ -8,31 +8,17 @@ import {
   ArrowRight,
   Loader2
 } from 'lucide-react';
-import api from '../../services/api';
+import { getSimilarVehicles } from '../../constants/vehiclesData';
 
 export default function SimilarVehiclesSection({ vehicleId, rentalType = 'with_driver' }) {
   const navigate = useNavigate();
   const [similar, setSimilar] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!vehicleId) return;
-
-    const fetchSimilar = async () => {
-      setLoading(true);
-      try {
-        const res = await api.get(`/vehicles/${vehicleId}/similar`);
-        if (res.data?.data) {
-          setSimilar(res.data.data);
-        }
-      } catch (err) {
-        console.warn('Could not load similar vehicles:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchSimilar();
+    setSimilar(getSimilarVehicles(vehicleId, 3));
+    setLoading(false);
   }, [vehicleId]);
 
   if (!loading && similar.length === 0) return null;

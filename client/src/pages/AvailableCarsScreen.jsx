@@ -15,7 +15,7 @@ import {
   X
 } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
-import api from '../services/api';
+import { calculateDurationDays, filterAndSortVehicles } from '../constants/vehiclesData';
 
 // Components
 import ExploreSearchPanel from '../components/cars/ExploreSearchPanel';
@@ -76,65 +76,30 @@ export default function AvailableCarsScreen() {
   // Booking Modal State
   const [selectedVehicleForBooking, setSelectedVehicleForBooking] = useState(null);
 
-  // Fetch Vehicles from Backend API
-  const fetchAvailableCars = useCallback(async () => {
-    setLoading(true);
+  // Filter & Sort Static Vehicles
+  const fetchAvailableCars = useCallback(() => {
+    setLoading(false);
     setError(null);
-    try {
-      const params = {
-        pickupLocation,
-        dropoffLocation,
-        pickupDate: startDate,
-        returnDate: endDate,
-        rentalType: filters.rentalType,
-        category: filters.category !== 'all' ? filters.category : undefined,
-        occasion: filters.occasion !== 'all' ? filters.occasion : undefined,
-        transmission: filters.transmission !== 'all' ? filters.transmission : undefined,
-        fuelType: filters.fuelType !== 'all' ? filters.fuelType : undefined,
-        seats: filters.seats !== 'all' ? filters.seats : undefined,
-        minPrice: filters.minPrice > 3000 ? filters.minPrice : undefined,
-        maxPrice: filters.maxPrice < 30000 ? filters.maxPrice : undefined,
-        features: filters.features?.length > 0 ? filters.features.join(',') : undefined,
-        search: filters.search || undefined,
-        sort,
-        page,
-        limit,
-      };
-
-      const res = await api.get('/vehicles/available', { params });
-
-      if (res.data?.data) {
-        setVehicles(res.data.data);
-        setTotalCount(res.data.total ?? res.data.count ?? res.data.data.length);
-        setTotalPages(res.data.totalPages || 1);
-        if (res.data.durationDays) setDurationDays(res.data.durationDays);
-      }
-    } catch (err) {
-      console.error('Error fetching available vehicles:', err);
-      // Fallback to /vehicles endpoint if /available encounters issue
-      try {
-        const fallbackRes = await api.get('/vehicles', {
-          params: {
-            category: filters.category !== 'all' ? filters.category : undefined,
-            occasion: filters.occasion !== 'all' ? filters.occasion : undefined,
-            rentalType: filters.rentalType,
-            sortBy: sort === 'price_asc' ? 'price_asc' : sort === 'price_desc' ? 'price_desc' : 'rating',
-          },
-        });
-        if (fallbackRes.data?.data) {
-          setVehicles(fallbackRes.data.data);
-          setTotalCount(fallbackRes.data.data.length);
-          setTotalPages(1);
-        }
-      } catch (fallbackErr) {
-        setError('Unable to load vehicle listings. Please check your connection.');
-      }
-    } finally {
-      setLoading(false);
-    }
+    const result = filterAndSortVehicles({
+      category: filters.category,
+      occasion: filters.occasion,
+      rentalType: filters.rentalType,
+      transmission: filters.transmission,
+      fuelType: filters.fuelType,
+      seats: filters.seats,
+      minPrice: filters.minPrice > 3000 ? filters.minPrice : 0,
+      maxPrice: filters.maxPrice,
+      features: filters.features,
+      search: filters.search,
+      sort,
+      page,
+      limit,
+    });
+    setVehicles(result.data);
+    setTotalCount(result.total);
+    setTotalPages(result.totalPages);
+    setDurationDays(calculateDurationDays(startDate, endDate));
   }, [
-    pickupLocation,
-    dropoffLocation,
     startDate,
     endDate,
     filters,

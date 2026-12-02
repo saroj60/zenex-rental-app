@@ -76,4 +76,37 @@ export const FEATURED_NEPAL_CITIES = [
     tilt: '-rotate-3',
     pinColor: 'bg-teal-500',
   },
+  {
+    slug: 'lahan',
+    name: 'Lahan',
+    title: 'Lahan — East-West Highway Commercial Hub',
+    subtitle: 'Siraha & Sagarmatha Gateway',
+    description:
+      'Convenient highway pickups, family visits, and intercity transfers across Lahan, Siraha, and nearby eastern Terai routes.',
+    image: '/cities/lahan.jpg',
+    tilt: 'rotate-2',
+    pinColor: 'bg-cyan-500',
+  },
+  {
+    slug: 'rajbiraj',
+    name: 'Rajbiraj',
+    title: 'Rajbiraj — Saptari Cultural & Airport City',
+    subtitle: 'Planned City of Eastern Terai',
+    description:
+      'Comfortable sedan, SUV, and Hiace rentals for Rajbiraj Airport transfers, Chhinnamasta temple visits, and Kathmandu trips.',
+    image: '/cities/rajbiraj.jpg',
+    tilt: '-rotate-2',
+    pinColor: 'bg-violet-500',
+  },
+  {
+    slug: 'bardibas',
+    name: 'Bardibas',
+    title: 'Bardibas — Central Highway Transit Junction',
+    subtitle: 'BP Highway & Terai Crossroads',
+    description:
+      'Direct BP Highway and East-West Highway connections linking Bardibas to Kathmandu, Janakpur, Sindhuli, and Chitwan.',
+    image: '/cities/bardibas.jpg',
+    tilt: 'rotate-3',
+    pinColor: 'bg-orange-500',
+  },
 ];

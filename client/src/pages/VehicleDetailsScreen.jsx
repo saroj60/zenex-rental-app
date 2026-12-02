@@ -15,12 +15,13 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useBooking } from '../context/BookingContext';
-import api from '../services/api';
+import { getVehicleByIdOrSlug } from '../constants/vehiclesData';
 
 // Subcomponents
 import VehicleGallery from '../components/vehicle-details/VehicleGallery';
 import VehicleSpecsGrid from '../components/vehicle-details/VehicleSpecsGrid';
 import PricingTiersCard from '../components/vehicle-details/PricingTiersCard';
+import VehicleRoutesCard from '../components/vehicle-details/VehicleRoutesCard';
 import BookingPanel from '../components/vehicle-details/BookingPanel';
 import VehicleTabsInfo from '../components/vehicle-details/VehicleTabsInfo';
 import VehicleReviews from '../components/vehicle-details/VehicleReviews';
@@ -49,21 +50,14 @@ export default function VehicleDetailsScreen() {
     fetchVehicleDetails();
   }, [id]);
 
-  const fetchVehicleDetails = async () => {
-    setLoading(true);
+  const fetchVehicleDetails = () => {
+    setLoading(false);
     setError(null);
-    try {
-      const res = await api.get(`/vehicles/${id}`);
-      if (res.data?.data) {
-        setVehicle(res.data.data);
-      } else {
-        setError('Vehicle record not found.');
-      }
-    } catch (err) {
-      console.error('Error fetching vehicle details:', err);
-      setError('Unable to load vehicle details. Please check your connection.');
-    } finally {
-      setLoading(false);
+    const found = getVehicleByIdOrSlug(id);
+    if (found) {
+      setVehicle(found);
+    } else {
+      setError('Vehicle record not found.');
     }
   };
 
@@ -221,6 +215,9 @@ export default function VehicleDetailsScreen() {
               activeRentalType={rentalType}
               onSelectRentalType={setRentalType}
             />
+
+            {/* C2. Vehicle Package Routes & Pricing (e.g. Toyota Hiace) */}
+            <VehicleRoutesCard vehicle={vehicle} />
 
             {/* D. Additional Tabs: Overview, Features, Requirements, Policies */}
             <VehicleTabsInfo vehicle={vehicle} />
