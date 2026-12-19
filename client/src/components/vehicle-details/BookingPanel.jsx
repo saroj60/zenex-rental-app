@@ -189,12 +189,6 @@ export default function BookingPanel({
 
   const handleProceedBooking = () => {
     if (dateError || !availability.isAvailable) return;
-
-    if (!user) {
-      if (onRequireLogin) onRequireLogin();
-      return;
-    }
-
     if (onBookNow) onBookNow();
   };
 
@@ -478,7 +472,7 @@ export default function BookingPanel({
         onClick={handleProceedBooking}
         className="w-full py-4 rounded-2xl bg-[#0755C9] hover:bg-blue-700 text-white font-black text-sm shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        <span>{!user ? 'Sign In & Book This Car' : 'Book This Car Now'}</span>
+        <span>Book This Car Now</span>
         <ArrowRight className="w-4 h-4" />
       </button>
 

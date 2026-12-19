@@ -27,7 +27,6 @@ import VehicleTabsInfo from '../components/vehicle-details/VehicleTabsInfo';
 import VehicleReviews from '../components/vehicle-details/VehicleReviews';
 import SimilarVehiclesSection from '../components/vehicle-details/SimilarVehiclesSection';
 import BookingProcessScreen from './BookingProcessScreen';
-import AuthModal from '../components/customer/AuthModal';
 import CustomerFooter from '../components/customer/CustomerFooter';
 import { applySeo, removeSeoJsonLd, SITE_URL } from '../utils/seo';
 import { trackVehicleView } from '../utils/analytics';
@@ -44,7 +43,6 @@ export default function VehicleDetailsScreen() {
 
   // Modals
   const [showBookingModal, setShowBookingModal] = useState(false);
-  const [showAuthModal, setShowAuthModal] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
 
   useEffect(() => {
@@ -301,8 +299,7 @@ export default function VehicleDetailsScreen() {
               vehicle={vehicle}
               rentalType={rentalType}
               setRentalType={setRentalType}
-              onBookNow={() => navigate(`/checkout/${vehicle._id}`)}
-              onRequireLogin={() => navigate(`/login?redirect=${encodeURIComponent(`/checkout/${vehicle._id}`)}`)}
+              onBookNow={() => navigate(`/checkout/${vehicle.slug || vehicle._id}`)}
             />
           </div>
 
@@ -317,13 +314,6 @@ export default function VehicleDetailsScreen() {
           onClose={() => setShowBookingModal(false)}
         />
       )}
-
-      {/* Auth Modal (if user clicks book without signing in) */}
-      <AuthModal
-        isOpen={showAuthModal}
-        onClose={() => setShowAuthModal(false)}
-        initialMode="login"
-      />
 
       {/* Customer Footer */}
       <CustomerFooter />
