@@ -440,7 +440,7 @@ export default function CustomerDashboardScreen() {
               />
               <div className="min-w-0">
                 <p className="text-xs font-black text-slate-900 truncate">{user?.name || 'Saroj Bhagat'}</p>
-                <p className="text-[11px] text-slate-400 font-mono truncate">{user?.phone || '+977 9841892011'}</p>
+                <p className="text-[11px] text-slate-400 font-mono truncate">{user?.phone || '+977 9815769007'}</p>
               </div>
             </div>
 
@@ -1453,7 +1453,7 @@ export default function CustomerDashboardScreen() {
                   <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-100 text-xs space-y-1">
                     <MessageSquare className="w-4 h-4 text-emerald-600" />
                     <p className="font-bold text-slate-900">WhatsApp Road Assistance</p>
-                    <a href="https://wa.me/9779801234567" target="_blank" rel="noreferrer" className="text-emerald-700 font-bold block">
+                    <a href="https://wa.me/9779815769007" target="_blank" rel="noreferrer" className="text-emerald-700 font-bold block">
                       Chat on WhatsApp
                     </a>
                   </div>

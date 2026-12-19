@@ -165,7 +165,7 @@ const RecentBookingsTable = ({
                   <div className="min-w-0 flex-1">
                     <p className="font-extrabold text-slate-900 truncate">{b.vehicle?.name || 'Hyundai Creta'}</p>
                     <p className="text-[11px] text-slate-500 truncate">
-                      {b.customer?.name || 'Saroj'} • <span className="font-mono text-[10px] text-slate-400">{b.customer?.phone || '+977 9841892011'}</span>
+                      {b.customer?.name || 'Saroj'} • <span className="font-mono text-[10px] text-slate-400">{b.customer?.phone || '+977 9815769007'}</span>
                     </p>
                   </div>
                 </div>
@@ -262,7 +262,7 @@ const RecentBookingsTable = ({
                             {b.customer?.name || 'Saroj'}
                           </div>
                           <div className="text-[10px] text-slate-400 truncate max-w-[100px]">
-                            {b.customer?.phone || '+977 9841892011'}
+                            {b.customer?.phone || '+977 9815769007'}
                           </div>
                         </div>
                       </div>

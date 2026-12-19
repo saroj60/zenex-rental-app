@@ -21,8 +21,8 @@ export default function NewsletterContactSection() {
   const [statusMessage, setStatusMessage] = useState(null);
 
   const businessInfo = {
-    phone: '+977 1-4428900',
-    mobile: '+977 9841892011',
+    phone: '+977 9815769007',
+    mobile: '+977 9815769007',
     whatsapp: '+977 9815769007',
     email: 'support@nepalonwheel.com',
     address: 'Ward No. 3, Lazimpat (Opposite Radisson), Kathmandu, Nepal',

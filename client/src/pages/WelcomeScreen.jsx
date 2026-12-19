@@ -14,7 +14,7 @@ const WelcomeScreen = () => {
   const [email, setEmail] = useState('customer@nepalonwheel.com');
   const [password, setPassword] = useState('customerpassword123');
   const [name, setName] = useState('Saroj');
-  const [phone, setPhone] = useState('+977 9841892011');
+  const [phone, setPhone] = useState('+977 9815769007');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 

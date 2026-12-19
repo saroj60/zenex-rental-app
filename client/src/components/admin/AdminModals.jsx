@@ -1269,7 +1269,7 @@ export const AddDriverModal = ({ isOpen, onClose, onSubmit }) => {
             <input
               type="text"
               required
-              placeholder="+977 9841000000"
+              placeholder="+977 9815769007"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
               className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
@@ -1364,7 +1364,7 @@ export const BookingDetailModal = ({ isOpen, booking, onClose, onUpdateStatus })
           </div>
           <div className="flex items-center justify-between">
             <span className="text-slate-400 font-bold">PHONE / EMAIL</span>
-            <span className="font-semibold text-slate-700">{booking.customer?.phone || '+977 9841892011'}</span>
+            <span className="font-semibold text-slate-700">{booking.customer?.phone || '+977 9815769007'}</span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-slate-400 font-bold">VEHICLE</span>

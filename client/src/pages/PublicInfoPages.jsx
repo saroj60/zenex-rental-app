@@ -331,7 +331,7 @@ export const ContactPage = () => {
                     <Phone className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-white">24/7 Hotline</p>
-                      <p className="text-slate-400">+977 1 4528900 / +977 9841892011</p>
+                      <p className="text-slate-400">+977 9815769007</p>
                     </div>
                   </div>
 

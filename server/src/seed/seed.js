@@ -340,7 +340,7 @@ async function seed() {
     const settings = await Settings.create({
       businessName: 'Nepal On Wheel Pvt. Ltd.',
       tagline: 'Rent a Car Anywhere in Nepal',
-      contactPhone: '+977-1-4412345, +977-9801234567',
+      contactPhone: '+977 9815769007',
       contactEmail: 'info@nepalonwheel.com',
       headOfficeAddress: 'Tridevi Marg, Thamel, Kathmandu, Nepal',
       vatPercentage: 13,
@@ -360,7 +360,7 @@ async function seed() {
     const adminUser = await User.create({
       name: 'Saroj Bhagat',
       email: 'admin@nepalonwheel.com',
-      phone: '+977 9801234567',
+      phone: '+977 9815769007',
       password: 'adminpassword123',
       role: 'admin',
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
@@ -375,7 +375,7 @@ async function seed() {
     const customerUser = await User.create({
       name: 'Saroj',
       email: 'customer@nepalonwheel.com',
-      phone: '+977 9841892011',
+      phone: '+977 9815769007',
       password: 'customerpassword123',
       role: 'customer',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
@@ -399,7 +399,7 @@ async function seed() {
     const staffUser = await User.create({
       name: 'Pooja Shrestha',
       email: 'staff@nepalonwheel.com',
-      phone: '+977 9813009988',
+      phone: '+977 9815769007',
       password: 'staffpassword123',
       role: 'staff',
       avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
@@ -412,7 +412,7 @@ async function seed() {
     const drivers = await Driver.insertMany([
       {
         name: 'Ram Bahadur Thapa',
-        phone: '+977 9841234567',
+        phone: '+977 9815769007',
         email: 'ram.thapa@nepalonwheel.com',
         licenseNumber: '01-05-99887711',
         experienceYears: 8,
@@ -424,7 +424,7 @@ async function seed() {
       },
       {
         name: 'Bikash Gurung',
-        phone: '+977 9856012345',
+        phone: '+977 9815769007',
         email: 'bikash.gurung@nepalonwheel.com',
         licenseNumber: '04-02-33445566',
         experienceYears: 6,
@@ -436,7 +436,7 @@ async function seed() {
       },
       {
         name: 'Deepak Shrestha',
-        phone: '+977 9813245678',
+        phone: '+977 9815769007',
         email: 'deepak.shrestha@nepalonwheel.com',
         licenseNumber: '01-04-11223344',
         experienceYears: 10,
@@ -493,7 +493,7 @@ async function seed() {
       customerDetails: {
         fullName: 'Saroj',
         email: 'customer@nepalonwheel.com',
-        phone: '+977 9841892011',
+        phone: '+977 9815769007',
         drivingLicenseNumber: '01-06-00892144',
       },
       status: 'confirmed',
@@ -535,7 +535,7 @@ async function seed() {
       customerDetails: {
         fullName: 'Ramesh Adhikari',
         email: 'ramesh.a@gmail.com',
-        phone: '+977 9841223344',
+        phone: '+977 9815769007',
       },
       status: 'ongoing',
       paymentStatus: 'paid',
@@ -576,7 +576,7 @@ async function seed() {
       customerDetails: {
         fullName: 'Sunita Sharma',
         email: 'sunita@gmail.com',
-        phone: '+977 9851122334',
+        phone: '+977 9815769007',
       },
       status: 'completed',
       paymentStatus: 'paid',

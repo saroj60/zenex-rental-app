@@ -93,7 +93,7 @@ export default function RegisterScreen() {
     const phoneClean = formData.phone.replace(/[\s\-]/g, '');
     const nepalPhoneRegex = /^(?:\+?977)?[9][78]\d{8}$/;
     if (!nepalPhoneRegex.test(phoneClean)) {
-      setError('Please enter a valid Nepal mobile number (10 digits starting with 98 or 97, e.g. 9841892011).');
+      setError('Please enter a valid Nepal mobile number (10 digits starting with 98 or 97, e.g. 9815769007).');
       return false;
     }
 

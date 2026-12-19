@@ -215,7 +215,7 @@ export default function CustomerBookingDetailsModal({
                 {booking.driver ? (
                   <>
                     <p className="font-extrabold text-slate-900 text-sm">{booking.driver.name}</p>
-                    <p className="text-slate-600 font-mono">Mobile: {booking.driver.phone || '+977 9801234567'}</p>
+                    <p className="text-slate-600 font-mono">Mobile: {booking.driver.phone || '+977 9815769007'}</p>
                     <p className="text-emerald-600 font-bold">Verified Professional Chauffeur</p>
                   </>
                 ) : (

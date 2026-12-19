@@ -12,7 +12,7 @@ const settingsSchema = new mongoose.Schema(
     },
     contactPhone: {
       type: String,
-      default: '+977-1-4412345, +977-9801234567',
+      default: '+977 9815769007',
     },
     contactEmail: {
       type: String,

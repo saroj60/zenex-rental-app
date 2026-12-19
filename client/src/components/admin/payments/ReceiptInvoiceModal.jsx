@@ -111,7 +111,7 @@ export default function ReceiptInvoiceModal({ isOpen, onClose, payment }) {
                   PAN / VAT: <span className="font-mono font-bold text-slate-600">609821445</span> • Ward No. 3, Lazimpat, Kathmandu
                 </p>
                 <p className="text-[11px] text-slate-400">
-                  Tel: +977-1-4428900 • support@nepalonwheel.com
+                  Tel: +977 9815769007 • support@nepalonwheel.com
                 </p>
               </div>
             </div>

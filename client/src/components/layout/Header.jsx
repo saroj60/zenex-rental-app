@@ -219,8 +219,8 @@ const Header = ({ isMobileView, setIsMobileView }) => {
                   <Phone className="w-3.5 h-3.5 text-[#0755C9]" />
                   24/7 Roadside Hotline
                 </span>
-                <a href="tel:+97714428900" className="font-mono font-bold text-[#0755C9] hover:underline">
-                  +977 1-4428900
+                <a href="tel:+9779815769007" className="font-mono font-bold text-[#0755C9] hover:underline">
+                  +977 9815769007
                 </a>
               </div>
             </div>

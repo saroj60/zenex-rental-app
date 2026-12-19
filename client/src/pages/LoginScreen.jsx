@@ -51,7 +51,7 @@ export default function LoginScreen() {
     } else {
       const digits = identifier.replace(/\D/g, '');
       if (digits.length < 10) {
-        setError('Please enter a valid 10-digit Nepal mobile number (e.g. 9841892011).');
+        setError('Please enter a valid 10-digit Nepal mobile number (e.g. 9815769007).');
         return false;
       }
     }
@@ -97,7 +97,7 @@ export default function LoginScreen() {
       setIdentifier('customer@nepalonwheel.com');
       setPassword('customerpassword123');
     } else if (type === 'customer_phone') {
-      setIdentifier('9841892011');
+      setIdentifier('9815769007');
       setPassword('customerpassword123');
     } else if (type === 'admin') {
       setIdentifier('admin@nepalonwheel.com');
@@ -209,7 +209,7 @@ export default function LoginScreen() {
                   autoFocus
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="e.g. customer@nepalonwheel.com or 9841892011"
+                  placeholder="e.g. customer@nepalonwheel.com or 9815769007"
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
                 />
               </div>
@@ -299,7 +299,7 @@ export default function LoginScreen() {
                 className="p-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-blue-50 hover:border-blue-200 text-left transition-colors cursor-pointer group"
               >
                 <div className="font-bold text-slate-800 group-hover:text-[#0755C9]">Saroj (Mobile)</div>
-                <div className="text-[10px] text-slate-500 font-mono">9841892011</div>
+                <div className="text-[10px] text-slate-500 font-mono">9815769007</div>
               </button>
 
               <button

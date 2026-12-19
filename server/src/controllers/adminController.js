@@ -125,7 +125,7 @@ export const addDriver = async (req, res, next) => {
         id,
         driverId,
         b.name || 'New Driver',
-        b.phone || '+977 9800000000',
+        b.phone || '+977 9815769007',
         b.email || null,
         b.avatar || null,
         b.licenseNumber || null,
