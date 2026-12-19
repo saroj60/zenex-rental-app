@@ -89,7 +89,7 @@ export default function VehicleTabsInfo({ vehicle }) {
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
               {vehicle.description ||
-                'This vehicle is professionally managed and maintained under Nepal Car Rental standards. Equipped with modern comfort features, robust suspension, and high clearance designed for city commutes as well as highway travels.'}
+                'This vehicle is professionally managed and maintained under Nepal On Wheel standards. Equipped with modern comfort features, robust suspension, and high clearance designed for city commutes as well as highway travels.'}
             </p>
           </div>
 

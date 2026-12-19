@@ -170,11 +170,11 @@ const ensureDefaultUsers = async () => {
     const custHash = await bcrypt.hash('customerpassword123', 10);
     await query(
       `INSERT INTO users (id, name, email, phone, password, role, isVerified) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [generateId(), 'Saroj Bhagat', 'admin@nepalcarrental.com', '+977 9815769007', adminHash, 'admin', 1]
+      [generateId(), 'Saroj Bhagat', 'admin@nepalonwheel.com', '+977 9815769007', adminHash, 'admin', 1]
     );
     await query(
       `INSERT INTO users (id, name, email, phone, password, role, isVerified) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [generateId(), 'Demo Customer', 'customer@nepalcarrental.com', '+977 9815769007', custHash, 'customer', 1]
+      [generateId(), 'Demo Customer', 'customer@nepalonwheel.com', '+977 9815769007', custHash, 'customer', 1]
     );
   }
 };

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import WhatsAppIcon from './components/common/WhatsAppIcon';
 import { AuthProvider } from './context/AuthContext';
@@ -6,48 +6,108 @@ import { BookingProvider } from './context/BookingContext';
 import Header from './components/layout/Header';
 import BottomNavigation from './components/layout/BottomNavigation';
 
-// Screens
-import DesignShowcaseScreen from './pages/DesignShowcaseScreen';
-import WelcomeScreen from './pages/WelcomeScreen';
+// Keep HomeScreen eager for fast LCP on landing page; lazy-load secondary routes
 import HomeScreen from './pages/HomeScreen';
-import AvailableCarsScreen from './pages/AvailableCarsScreen';
-import VehicleDetailsScreen from './pages/VehicleDetailsScreen';
-import BookingConfirmationScreen from './pages/BookingConfirmationScreen';
-import CheckoutScreen from './pages/CheckoutScreen';
-import CityRentalPage from './pages/CityRentalPage';
-import OccasionBlogPage from './pages/OccasionBlogPage';
 import { SEO_CITY_SLUGS } from './constants/nepalCities';
-import AdminDashboard from './pages/AdminDashboard';
-import {
-  AboutUsPage,
-  HowItWorksPage,
-  ContactPage,
-  FaqPage,
-  TermsPage,
-  PrivacyPage,
-  CancellationPolicyPage
-} from './pages/PublicInfoPages';
+import { applySeo } from './utils/seo';
+import { initAnalytics, trackPageView, trackWhatsAppClick } from './utils/analytics';
+
+const DesignShowcaseScreen = lazy(() => import('./pages/DesignShowcaseScreen'));
+const WelcomeScreen = lazy(() => import('./pages/WelcomeScreen'));
+const AvailableCarsScreen = lazy(() => import('./pages/AvailableCarsScreen'));
+const VehicleDetailsScreen = lazy(() => import('./pages/VehicleDetailsScreen'));
+const BookingConfirmationScreen = lazy(() => import('./pages/BookingConfirmationScreen'));
+const CheckoutScreen = lazy(() => import('./pages/CheckoutScreen'));
+const CityRentalPage = lazy(() => import('./pages/CityRentalPage'));
+const OccasionBlogPage = lazy(() => import('./pages/OccasionBlogPage'));
+const BlogPage = lazy(() => import('./pages/BlogPage'));
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const AboutUsPage = lazy(() => import('./pages/PublicInfoPages').then((m) => ({ default: m.AboutUsPage })));
+const HowItWorksPage = lazy(() => import('./pages/PublicInfoPages').then((m) => ({ default: m.HowItWorksPage })));
+const ContactPage = lazy(() => import('./pages/PublicInfoPages').then((m) => ({ default: m.ContactPage })));
+const FaqPage = lazy(() => import('./pages/PublicInfoPages').then((m) => ({ default: m.FaqPage })));
+const TermsPage = lazy(() => import('./pages/PublicInfoPages').then((m) => ({ default: m.TermsPage })));
+const PrivacyPage = lazy(() => import('./pages/PublicInfoPages').then((m) => ({ default: m.PrivacyPage })));
+const CancellationPolicyPage = lazy(() =>
+  import('./pages/PublicInfoPages').then((m) => ({ default: m.CancellationPolicyPage }))
+);
+
+function RouteFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-[#F5F8FC]">
+      <div className="w-8 h-8 border-4 border-[#0755C9]/20 border-t-[#0755C9] rounded-full animate-spin" aria-label="Loading page" />
+    </div>
+  );
+}
 
 function AppContent() {
   const location = useLocation();
   const [isMobileView, setIsMobileView] = useState(false);
 
   useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [location.pathname]);
+    trackPageView(`${location.pathname}${location.search}`);
+  }, [location.pathname, location.search]);
 
   const isAdminRoute = location.pathname.startsWith('/admin');
   const isShowcase = location.pathname === '/showcase';
   const isWelcomeRoute = location.pathname === '/welcome';
   const isAuthRoute = location.pathname === '/login' || location.pathname === '/register';
   const isCheckoutRoute = location.pathname.startsWith('/checkout');
+  const isBookingConfirmRoute = location.pathname.startsWith('/booking-confirmation');
+
+  useEffect(() => {
+    if (isAdminRoute) {
+      applySeo({
+        title: 'Admin Dashboard | Nepal On Wheel',
+        description: 'Private admin portal for Nepal On Wheel fleet and reservation management.',
+        canonicalPath: '/admin',
+        robots: 'noindex, nofollow',
+      });
+    } else if (isCheckoutRoute) {
+      applySeo({
+        title: 'Checkout | Nepal On Wheel',
+        description: 'Complete your car rental booking with Nepal On Wheel.',
+        canonicalPath: '/checkout',
+        robots: 'noindex, nofollow',
+      });
+    } else if (isBookingConfirmRoute) {
+      applySeo({
+        title: 'Booking Confirmation | Nepal On Wheel',
+        description: 'Your car rental reservation confirmation from Nepal On Wheel.',
+        canonicalPath: '/booking-confirmation',
+        robots: 'noindex, nofollow',
+      });
+    } else if (isShowcase) {
+      applySeo({
+        title: 'Design Showcase | Nepal On Wheel',
+        description: 'Internal design system preview.',
+        canonicalPath: '/showcase',
+        robots: 'noindex, nofollow',
+      });
+    } else if (isWelcomeRoute) {
+      applySeo({
+        title: 'Welcome | Nepal On Wheel',
+        description: 'Sign in or get started with Nepal On Wheel.',
+        canonicalPath: '/welcome',
+        robots: 'noindex, nofollow',
+      });
+    }
+  }, [isAdminRoute, isCheckoutRoute, isBookingConfirmRoute, isShowcase, isWelcomeRoute]);
   const isInsideIframe = typeof window !== 'undefined' && window.self !== window.top;
   const showBottomNav = !isAdminRoute && !isShowcase && !isWelcomeRoute && !isAuthRoute && !isCheckoutRoute;
 
   if (isAdminRoute) {
     return (
       <div className="min-h-screen bg-[#F5F8FC]">
-        <AdminDashboard />
+        <Suspense fallback={<RouteFallback />}>
+          <AdminDashboard />
+        </Suspense>
       </div>
     );
   }
@@ -56,7 +116,9 @@ function AppContent() {
     return (
       <div className="min-h-screen bg-[#F5F8FC]">
         <Header isMobileView={isMobileView} setIsMobileView={setIsMobileView} />
-        <DesignShowcaseScreen />
+        <Suspense fallback={<RouteFallback />}>
+          <DesignShowcaseScreen />
+        </Suspense>
       </div>
     );
   }
@@ -93,7 +155,7 @@ function AppContent() {
                 key={location.pathname}
                 src={location.pathname}
                 className="w-full flex-1 border-0 bg-[#F5F8FC]"
-                title="Nepal Car Rental Mobile View"
+                title="Nepal On Wheel Mobile View"
               />
             </div>
           </div>
@@ -102,6 +164,7 @@ function AppContent() {
         // Full Desktop View
         <div className="flex-1 flex flex-col justify-between">
           <div className="flex-1">
+            <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route path="/" element={<HomeScreen />} />
               <Route path="/home" element={<HomeScreen />} />
@@ -110,6 +173,8 @@ function AppContent() {
               <Route path="/explore-cars" element={<AvailableCarsScreen />} />
               <Route path="/cars/:id" element={<VehicleDetailsScreen />} />
               <Route path="/occasions/:occasionId" element={<OccasionBlogPage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="/car-rental/:citySlug" element={<CityRentalPage />} />
               {Object.keys(SEO_CITY_SLUGS).map((slug) => (
                 <Route
@@ -140,6 +205,7 @@ function AppContent() {
               <Route path="/cancellation-policy" element={<CancellationPolicyPage />} />
               <Route path="/refund-policy" element={<CancellationPolicyPage />} />
             </Routes>
+            </Suspense>
           </div>
 
           {showBottomNav && (
@@ -151,9 +217,10 @@ function AppContent() {
           {/* Floating WhatsApp Contact Button */}
           {!isCheckoutRoute && (
             <a
-              href="https://wa.me/9779815769007?text=Hello%20Zenex%20Car%2C%20I%20would%20like%20to%20inquire%20about%20renting%20a%20car."
+              href="https://wa.me/9779815769007?text=Hello%20Nepal%20On%20Wheel%2C%20I%20would%20like%20to%20inquire%20about%20renting%20a%20car."
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick('floating_button')}
               aria-label="Chat on WhatsApp"
               className="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-xl shadow-emerald-600/30 hover:scale-105 active:scale-95 transition-all"
             >

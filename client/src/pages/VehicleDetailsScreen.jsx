@@ -29,6 +29,8 @@ import SimilarVehiclesSection from '../components/vehicle-details/SimilarVehicle
 import BookingProcessScreen from './BookingProcessScreen';
 import AuthModal from '../components/customer/AuthModal';
 import CustomerFooter from '../components/customer/CustomerFooter';
+import { applySeo, removeSeoJsonLd, SITE_URL } from '../utils/seo';
+import { trackVehicleView } from '../utils/analytics';
 
 export default function VehicleDetailsScreen() {
   const { id } = useParams();
@@ -48,6 +50,9 @@ export default function VehicleDetailsScreen() {
   useEffect(() => {
     window.scrollTo(0, 0);
     fetchVehicleDetails();
+    return () => {
+      removeSeoJsonLd('vehicle-seo-jsonld');
+    };
   }, [id]);
 
   const fetchVehicleDetails = () => {
@@ -56,8 +61,61 @@ export default function VehicleDetailsScreen() {
     const found = getVehicleByIdOrSlug(id);
     if (found) {
       setVehicle(found);
+      trackVehicleView(found.slug || found._id || id, found.name, found.category || '');
+      const dailyRate =
+        found?.pricingTiers?.daily ||
+        found?.pricePerDay?.withDriver ||
+        found?.pricePerDay?.selfDrive ||
+        found?.pricePerDay ||
+        0;
+      const slug = found.slug || found._id || id;
+      const canonicalPath = `/cars/${slug}`;
+      const vehicleTitle = `${found.name} Rental in Nepal | Self Drive & With Driver — Nepal On Wheel`;
+      const vehicleDesc = `Rent ${found.name} (${found.category || 'Car'}, ${found.seats || 5} seats, ${found.transmission || 'Automatic'}) in Nepal starting from NPR ${Number(dailyRate).toLocaleString()}/day. Available for self drive and with driver.`;
+      const vehicleImage = found.images?.[0] || found.image || '/cars/creta.png';
+
+      applySeo({
+        title: vehicleTitle,
+        description: vehicleDesc,
+        canonicalPath,
+        image: vehicleImage,
+        keywords: `${found.name} rental Nepal, ${found.name} rent Kathmandu, ${found.category || 'car'} rental Nepal, Self Drive Car Rental Nepal`,
+        jsonLdId: 'vehicle-seo-jsonld',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: `${found.name} Rental — Nepal On Wheel`,
+            description: vehicleDesc,
+            image: vehicleImage.startsWith('http') ? vehicleImage : `${SITE_URL}${vehicleImage}`,
+            brand: { '@type': 'Brand', name: found.brand || found.name.split(' ')[0] },
+            offers: {
+              '@type': 'Offer',
+              url: `${SITE_URL}${canonicalPath}`,
+              priceCurrency: 'NPR',
+              price: Number(dailyRate) || 0,
+              availability: 'https://schema.org/InStock',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: 'Explore Cars', item: `${SITE_URL}/cars` },
+              { '@type': 'ListItem', position: 3, name: found.name, item: `${SITE_URL}${canonicalPath}` },
+            ],
+          },
+        ],
+      });
     } else {
       setError('Vehicle record not found.');
+      applySeo({
+        title: 'Vehicle Not Found | Nepal On Wheel',
+        description: 'The requested rental vehicle could not be found.',
+        canonicalPath: '/cars',
+        robots: 'noindex, follow',
+      });
     }
   };
 

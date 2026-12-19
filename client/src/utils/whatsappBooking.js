@@ -91,7 +91,7 @@ export function buildWhatsAppBookingUrl({
 }) {
   const modeLabel = rentalType === 'self_drive' ? 'Self Drive' : 'With Driver';
   const lines = [
-    'Hello Zenex Car, I would like to book a vehicle:',
+    'Hello Nepal On Wheel, I would like to book a vehicle:',
     '',
     `Vehicle: ${vehicleName || 'Selected Vehicle'}`,
     `Mode: ${modeLabel}`,

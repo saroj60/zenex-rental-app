@@ -11,7 +11,7 @@ const WelcomeScreen = () => {
   const { login } = useAuth();
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authMode, setAuthMode] = useState('login');
-  const [email, setEmail] = useState('customer@nepalcarrental.com');
+  const [email, setEmail] = useState('customer@nepalonwheel.com');
   const [password, setPassword] = useState('customerpassword123');
   const [name, setName] = useState('Saroj');
   const [phone, setPhone] = useState('+977 9841892011');
@@ -69,7 +69,7 @@ const WelcomeScreen = () => {
           <div className="relative z-10 w-full flex items-center justify-center transform hover:scale-[1.03] transition-transform duration-300">
             <img
               src="/cars/creta.png"
-              alt="Nepal Car Rental Hyundai Creta"
+              alt="Nepal On Wheel Hyundai Creta"
               className="max-h-56 max-w-sm w-full object-contain drop-shadow-[0_16px_24px_rgba(0,0,0,0.22)]"
             />
           </div>
@@ -120,7 +120,7 @@ const WelcomeScreen = () => {
               {authMode === 'login' ? 'Customer Login' : 'Create Account'}
             </h3>
             <p className="text-xs text-slate-500 mb-4">
-              {authMode === 'login' ? 'Access your saved trips and rentals' : 'Join Nepal Car Rental in seconds'}
+              {authMode === 'login' ? 'Access your saved trips and rentals' : 'Join Nepal On Wheel in seconds'}
             </p>
 
             {error && <div className="mb-3 p-2 bg-rose-50 text-rose-600 text-xs rounded-lg">{error}</div>}

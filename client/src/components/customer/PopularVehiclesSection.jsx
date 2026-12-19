@@ -60,11 +60,11 @@ export default function PopularVehiclesSection() {
 
   const handleBookVehicle = (vehicle) => {
     setSelectedCategory(vehicle.category);
-    navigate(`/cars/${vehicle._id || vehicle.slug}`);
+    navigate(`/cars/${vehicle.slug || vehicle._id}`);
   };
 
   const handleViewDetails = (vehicle) => {
-    navigate(`/cars/${vehicle._id || vehicle.slug}`);
+    navigate(`/cars/${vehicle.slug || vehicle._id}`);
   };
 
   return (
@@ -186,8 +186,9 @@ export default function PopularVehiclesSection() {
                     {/* Vehicle Photography */}
                     <img
                       src={carImage}
-                      alt={v.name}
+                      alt={`${v.name} rental car in Nepal`}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
                       onError={(e) => {
                         e.target.src = '/cars/creta.png';
@@ -282,7 +283,7 @@ export default function PopularVehiclesSection() {
                       <div className="flex items-center gap-1.5 sm:gap-2">
                         <a
                           href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                            `Hello Zenex Car, I'd like to inquire about ${v.name} (NPR ${activePrice.toLocaleString()}/day).`
+                            `Hello Nepal On Wheel, I'd like to inquire about ${v.name} (NPR ${activePrice.toLocaleString()}/day).`
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"

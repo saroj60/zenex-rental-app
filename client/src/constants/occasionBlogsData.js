@@ -17,13 +17,13 @@ export const OCCASION_BLOGS = {
   wedding: {
     id: 'wedding',
     title: 'Wedding Car Rental in Nepal: Luxury Bridal Cars & Baraat Convoys',
-    seoTitle: 'Wedding Car Rental in Kathmandu & Nepal | Bridal Cars — Zenex Car',
+    seoTitle: 'Wedding Car Rental in Kathmandu & Nepal | Bridal Cars — Nepal On Wheel',
     metaDescription:
       'Hire luxury wedding cars, decorated bridal cruisers, and guest SUVs in Kathmandu, Pokhara, and across Nepal. Transparent NPR rates & instant WhatsApp booking.',
     readTime: '4 min read',
     recommendedFleet: ['Toyota Fortuner 4x4', 'Hyundai Creta', 'Toyota Hiace'],
     intro:
-      'Your wedding entrance sets the tone for the entire celebration. Whether you need a decorated bridal car in Kathmandu, a luxury SUV convoy in Pokhara, or guest shuttles for a multi-day Nepali marriage, Zenex Car delivers punctual, spotless vehicles with uniformed chauffeurs.',
+      'Your wedding entrance sets the tone for the entire celebration. Whether you need a decorated bridal car in Kathmandu, a luxury SUV convoy in Pokhara, or guest shuttles for a multi-day Nepali marriage, Nepal On Wheel delivers punctual, spotless vehicles with uniformed chauffeurs.',
     sections: [
       {
         heading: 'Choosing the Right Bridal & Baraat Vehicles',
@@ -48,13 +48,13 @@ export const OCCASION_BLOGS = {
   'family-trip': {
     id: 'family-trip',
     title: 'Family Car Rental in Nepal: Best SUVs for Weekend & Highway Trips',
-    seoTitle: 'Family Car Rental in Nepal | 5–7 Seater SUVs — Zenex Car',
+    seoTitle: 'Family Car Rental in Nepal | 5–7 Seater SUVs — Nepal On Wheel',
     metaDescription:
       'Book spacious 5 to 7 seater SUVs and crossovers for family vacations in Nepal. Self-drive or with driver from Kathmandu to Pokhara, Chitwan, and Nagarkot.',
     readTime: '4 min read',
     recommendedFleet: ['Hyundai Creta', 'Mahindra Scorpio 4x4', 'BYD Atto 3 EV'],
     intro:
-      'Traveling with parents and kids across Nepal requires comfort, AC climate control, and plenty of boot space for luggage. Zenex Car offers sanitized family SUVs and EVs suited for both smooth valley drives and scenic hill highways.',
+      'Traveling with parents and kids across Nepal requires comfort, AC climate control, and plenty of boot space for luggage. Nepal On Wheel offers sanitized family SUVs and EVs suited for both smooth valley drives and scenic hill highways.',
     sections: [
       {
         heading: 'Self Drive vs. With Driver for Family Holidays',
@@ -75,7 +75,7 @@ export const OCCASION_BLOGS = {
   'airport-transfer': {
     id: 'airport-transfer',
     title: 'Tribhuvan Airport (KTM) & Pokhara Airport Pickup & Drop Service',
-    seoTitle: 'Kathmandu Airport Car Rental & Pickup Service (TIA) — Zenex Car',
+    seoTitle: 'Kathmandu Airport Car Rental & Pickup Service (TIA) — Nepal On Wheel',
     metaDescription:
       'Reliable 24/7 airport pickup and drop at Tribhuvan International Airport (KTM) and Pokhara Airport. Fixed NPR rates, flight tracking, and instant WhatsApp booking.',
     readTime: '3 min read',
@@ -95,14 +95,14 @@ export const OCCASION_BLOGS = {
     faqs: [
       {
         q: 'Are late-night and early-morning airport pickups available?',
-        a: 'Yes, Zenex Car operates 24/7 for both domestic and international arrivals at Kathmandu and Pokhara airports.',
+        a: 'Yes, Nepal On Wheel operates 24/7 for both domestic and international arrivals at Kathmandu and Pokhara airports.',
       },
     ],
   },
   tourism: {
     id: 'tourism',
     title: 'Nepal Road Trip & Sightseeing Car Hire: Pokhara, Chitwan & Mustang',
-    seoTitle: 'Tourist Car Rental in Nepal | 4WD SUVs & Sightseeing — Zenex Car',
+    seoTitle: 'Tourist Car Rental in Nepal | 4WD SUVs & Sightseeing — Nepal On Wheel',
     metaDescription:
       'Hire 4WD SUVs and sightseeing cars in Nepal for Kathmandu, Pokhara, Chitwan, Lumbini, and Mustang. Self-drive or experienced mountain drivers.',
     readTime: '5 min read',
@@ -129,13 +129,13 @@ export const OCCASION_BLOGS = {
   pilgrimage: {
     id: 'pilgrimage',
     title: 'Pilgrimage & Temple Tour Car Rental: Muktinath, Janakpur & Lumbini',
-    seoTitle: 'Pilgrimage Car Rental Nepal | Muktinath, Pashupati, Janakpur — Zenex Car',
+    seoTitle: 'Pilgrimage Car Rental Nepal | Muktinath, Pashupati, Janakpur — Nepal On Wheel',
     metaDescription:
       'Safe, comfortable pilgrimage car and 4WD SUV rentals in Nepal for Muktinath, Pashupatinath, Manakamana, Lumbini, and Janaki Mandir.',
     readTime: '4 min read',
     recommendedFleet: ['Mahindra Scorpio 4x4', 'Toyota Fortuner 4x4', 'Toyota Hiace'],
     intro:
-      'Pilgrimage journeys in Nepal often include senior family members and long highway or mountain stretches. Zenex Car provides cushioned, climate-controlled SUVs and experienced drivers who prioritize calm, safe pacing.',
+      'Pilgrimage journeys in Nepal often include senior family members and long highway or mountain stretches. Nepal On Wheel provides cushioned, climate-controlled SUVs and experienced drivers who prioritize calm, safe pacing.',
     sections: [
       {
         heading: 'Popular Sacred Circuits Across Nepal',
@@ -156,13 +156,13 @@ export const OCCASION_BLOGS = {
   corporate: {
     id: 'corporate',
     title: 'Corporate & Executive Car Rental in Nepal: Meetings, NGOs & Summits',
-    seoTitle: 'Corporate Car Rental in Kathmandu & Nepal | Executive Fleet — Zenex Car',
+    seoTitle: 'Corporate Car Rental in Kathmandu & Nepal | Executive Fleet — Nepal On Wheel',
     metaDescription:
       'Executive SUVs, EVs, and chauffeur-driven corporate car rentals in Kathmandu, Biratnagar, and Birgunj. Reliable business transit with VAT billing.',
     readTime: '3 min read',
     recommendedFleet: ['Toyota Fortuner 4x4', 'BYD Atto 3 EV', 'Hyundai Creta'],
     intro:
-      'Punctuality and presentation matter for diplomatic visits, NGO field missions, and executive meetings. Zenex Car maintains a fleet of late-model SUVs and silent electric vehicles ready for daily or monthly corporate contracts.',
+      'Punctuality and presentation matter for diplomatic visits, NGO field missions, and executive meetings. Nepal On Wheel maintains a fleet of late-model SUVs and silent electric vehicles ready for daily or monthly corporate contracts.',
     sections: [
       {
         heading: 'Executive Fleet & Chauffeur Standards',
@@ -183,7 +183,7 @@ export const OCCASION_BLOGS = {
   'special-celebration': {
     id: 'special-celebration',
     title: 'Birthday, Anniversary & Surprise Car Rental in Kathmandu & Pokhara',
-    seoTitle: 'Birthday & Anniversary Surprise Car Rental in Nepal — Zenex Car',
+    seoTitle: 'Birthday & Anniversary Surprise Car Rental in Nepal — Nepal On Wheel',
     metaDescription:
       'Celebrate birthdays, anniversaries, and proposals with stylish cars in Kathmandu and Pokhara. Flexible hourly or daily rentals via WhatsApp.',
     readTime: '3 min read',
@@ -206,13 +206,13 @@ export const OCCASION_BLOGS = {
   festivals: {
     id: 'festivals',
     title: 'Dashain, Tihar & Chhath Car Rental: Safe Outstation Travel Home',
-    seoTitle: 'Dashain & Tihar Festival Car Rental in Nepal — Zenex Car',
+    seoTitle: 'Dashain & Tihar Festival Car Rental in Nepal — Nepal On Wheel',
     metaDescription:
       'Avoid crowded festival buses during Dashain, Tihar, and Chhath. Book reliable intercity cars from Kathmandu to Pokhara, Chitwan, Janakpur, and Biratnagar.',
     readTime: '4 min read',
     recommendedFleet: ['Mahindra Scorpio 4x4', 'Hyundai Creta', 'Suzuki Swift'],
     intro:
-      'During Dashain, Tihar, and Chhath, public bus tickets sell out fast. Booking a private rental car with Zenex Car lets your family travel home together with gifts, luggage, and zero highway stress.',
+      'During Dashain, Tihar, and Chhath, public bus tickets sell out fast. Booking a private rental car with Nepal On Wheel lets your family travel home together with gifts, luggage, and zero highway stress.',
     sections: [
       {
         heading: 'Book Early for Peak Festival Weeks',
@@ -229,9 +229,9 @@ export const OCCASION_BLOGS = {
   events: {
     id: 'events',
     title: 'Event, Concert & VIP Guest Transportation in Nepal',
-    seoTitle: 'Event & VIP Car Rental in Kathmandu & Pokhara — Zenex Car',
+    seoTitle: 'Event & VIP Car Rental in Kathmandu & Pokhara — Nepal On Wheel',
     metaDescription:
-      'Coordinated VIP cars and guest shuttles for concerts, galas, and exhibitions in Nepal. Book executive SUVs and vans with Zenex Car.',
+      'Coordinated VIP cars and guest shuttles for concerts, galas, and exhibitions in Nepal. Book executive SUVs and vans with Nepal On Wheel.',
     readTime: '3 min read',
     recommendedFleet: ['Toyota Fortuner 4x4', 'Toyota Hiace', 'Hyundai Creta'],
     intro:
@@ -252,13 +252,13 @@ export const OCCASION_BLOGS = {
   'medical-travel': {
     id: 'medical-travel',
     title: 'Sanitized Medical & Hospital Visit Car Rental in Nepal',
-    seoTitle: 'Medical & Hospital Visit Car Rental in Kathmandu & Nepal — Zenex Car',
+    seoTitle: 'Medical & Hospital Visit Car Rental in Kathmandu & Nepal — Nepal On Wheel',
     metaDescription:
       'Prompt, sanitized cars and spacious MPVs for hospital visits, checkups, and elder transit in Kathmandu, Lalitpur, Pokhara, and Chitwan.',
     readTime: '3 min read',
     recommendedFleet: ['Hyundai Creta', 'Toyota Hiace', 'Suzuki Swift'],
     intro:
-      'When traveling for medical appointments or discharging a family member from the hospital, comfort, cleanliness, and zero wait time matter most. Zenex Car provides priority sanitized vehicles with calm drivers.',
+      'When traveling for medical appointments or discharging a family member from the hospital, comfort, cleanliness, and zero wait time matter most. Nepal On Wheel provides priority sanitized vehicles with calm drivers.',
     sections: [
       {
         heading: 'Smooth Rides & Priority Dispatch',
@@ -275,13 +275,13 @@ export const OCCASION_BLOGS = {
   photoshoot: {
     id: 'photoshoot',
     title: 'Pre-Wedding, Music Video & Film Shoot Car Rental in Nepal',
-    seoTitle: 'Photoshoot & Film Production Car Rental in Nepal — Zenex Car',
+    seoTitle: 'Photoshoot & Film Production Car Rental in Nepal — Nepal On Wheel',
     metaDescription:
       'Rent photogenic SUVs, 4x4s, and luxury cars in Nepal for pre-wedding shoots, music videos, commercials, and film productions.',
     readTime: '3 min read',
     recommendedFleet: ['Toyota Fortuner 4x4', 'Mahindra Scorpio 4x4', 'BYD Atto 3 EV'],
     intro:
-      'Need a striking 4x4 against Himalayan backdrops or a sleek modern car for a pre-wedding shoot in Kathmandu, Pokhara, or Mustang? Zenex Car supplies camera-ready vehicles and crew support vans.',
+      'Need a striking 4x4 against Himalayan backdrops or a sleek modern car for a pre-wedding shoot in Kathmandu, Pokhara, or Mustang? Nepal On Wheel supplies camera-ready vehicles and crew support vans.',
     sections: [
       {
         heading: 'Camera-Ready Fleet & Crew Transport',
@@ -298,7 +298,7 @@ export const OCCASION_BLOGS = {
   'group-travel': {
     id: 'group-travel',
     title: 'Group & Team Tour Van Rental: 14-Seater Toyota Hiace in Nepal',
-    seoTitle: 'Group Car & Toyota Hiace Rental in Nepal | College & Friends Trips — Zenex Car',
+    seoTitle: 'Group Car & Toyota Hiace Rental in Nepal | College & Friends Trips — Nepal On Wheel',
     metaDescription:
       'Rent 14-seater Toyota Hiace vans and group SUVs in Nepal for college tours, corporate outings, and friends road trips to Pokhara, Chitwan, and Ilam.',
     readTime: '4 min read',

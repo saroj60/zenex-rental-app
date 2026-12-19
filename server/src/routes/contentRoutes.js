@@ -126,14 +126,14 @@ router.post('/newsletter/subscribe', async (req, res, next) => {
     if (existing.length > 0) {
       return res.status(200).json({
         success: true,
-        message: 'Thank you! You are already subscribed to Zenex Car updates.',
+        message: 'Thank you! You are already subscribed to Nepal On Wheel updates.',
       });
     }
 
     await query('INSERT INTO newsletters (id, email) VALUES (?, ?)', [generateId(), normalizedEmail]);
     res.status(201).json({
       success: true,
-      message: 'Subscription successful! Welcome to Zenex Car.',
+      message: 'Subscription successful! Welcome to Nepal On Wheel.',
     });
   } catch (error) {
     next(error);

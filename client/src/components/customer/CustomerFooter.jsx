@@ -29,7 +29,7 @@ export default function CustomerFooter() {
             </Link>
 
             <p className="text-xs sm:text-sm text-slate-400 font-medium leading-relaxed max-w-sm">
-              Zenex Car is the premier vehicle rental service provider in Nepal. We offer insured self-drive cars, licensed chauffeurs, airport shuttles, and custom overland travel solutions for Kathmandu, Pokhara, Chitwan, and beyond.
+              Nepal On Wheel is the premier vehicle rental service provider in Nepal. We offer insured self-drive cars, licensed chauffeurs, airport shuttles, and custom overland travel solutions for Kathmandu, Pokhara, Chitwan, and beyond.
             </p>
 
             <div className="space-y-1.5 text-xs text-slate-400 pt-2 font-mono">
@@ -80,7 +80,7 @@ export default function CustomerFooter() {
 
           {/* Company Links */}
           <div className="space-y-3.5">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white">Company</h4>
+            <h2 className="text-xs font-black uppercase tracking-wider text-white">Company</h2>
             <ul className="space-y-2.5 text-xs font-medium text-slate-400">
               <li>
                 <Link to="/about" className="hover:text-white transition-colors">
@@ -98,12 +98,17 @@ export default function CustomerFooter() {
                 </Link>
               </li>
               <li>
+                <Link to="/blog" className="hover:text-white transition-colors">
+                  Blog &amp; Travel Guides
+                </Link>
+              </li>
+              <li>
                 <Link to="/contact" className="hover:text-white transition-colors">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link to="/admin" className="text-[#0755C9] font-bold hover:underline">
+                <Link to="/admin" rel="nofollow" className="text-[#0755C9] font-bold hover:underline">
                   Admin Portal
                 </Link>
               </li>
@@ -112,26 +117,26 @@ export default function CustomerFooter() {
 
           {/* Services Links */}
           <div className="space-y-3.5">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white">Services</h4>
+            <h2 className="text-xs font-black uppercase tracking-wider text-white">Services</h2>
             <ul className="space-y-2.5 text-xs font-medium text-slate-400">
               <li>
-                <Link to="/cars" className="hover:text-white transition-colors">
-                  Self Drive Car Hire
+                <Link to="/cars?rentalType=self_drive" className="hover:text-white transition-colors">
+                  Self Drive Car Rental Nepal
                 </Link>
               </li>
               <li>
-                <Link to="/cars" className="hover:text-white transition-colors">
-                  Car Rental With Chauffeur
+                <Link to="/cars?rentalType=with_driver" className="hover:text-white transition-colors">
+                  Car Rental With Driver Nepal
                 </Link>
               </li>
               <li>
-                <Link to="/cars" className="hover:text-white transition-colors">
-                  Kathmandu Airport Pickup (KTM)
+                <Link to="/occasions/airport-transfer" className="hover:text-white transition-colors">
+                  Kathmandu Airport Transfer (TIA)
                 </Link>
               </li>
               <li>
-                <Link to="/cars" className="hover:text-white transition-colors">
-                  Pokhara & Outstation Road Trips
+                <Link to="/cars?category=suv" className="hover:text-white transition-colors">
+                  Jeep &amp; SUV Rental Nepal
                 </Link>
               </li>
               <li>
@@ -164,7 +169,7 @@ export default function CustomerFooter() {
 
           {/* Support & Policies Links */}
           <div className="space-y-3.5">
-            <h4 className="text-xs font-black uppercase tracking-wider text-white">Support & Legal</h4>
+            <h2 className="text-xs font-black uppercase tracking-wider text-white">Support & Legal</h2>
             <ul className="space-y-2.5 text-xs font-medium text-slate-400">
               <li>
                 <Link to="/faq" className="hover:text-white transition-colors">
@@ -203,7 +208,7 @@ export default function CustomerFooter() {
 
         {/* Bottom Bar: Copyright & Payment Badges */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 text-center sm:text-left">
-          <p>© {currentYear} Zenex Car. All rights reserved.</p>
+          <p>© {currentYear} Nepal On Wheel. All rights reserved.</p>
 
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-3">
             <span className="text-[11px] font-bold text-slate-400">Payment Partners:</span>

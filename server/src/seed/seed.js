@@ -338,10 +338,10 @@ async function seed() {
 
     // Seed Settings
     const settings = await Settings.create({
-      businessName: 'Nepal Car Rental Pvt. Ltd.',
+      businessName: 'Nepal On Wheel Pvt. Ltd.',
       tagline: 'Rent a Car Anywhere in Nepal',
       contactPhone: '+977-1-4412345, +977-9801234567',
-      contactEmail: 'info@nepalcarrental.com.np',
+      contactEmail: 'info@nepalonwheel.com',
       headOfficeAddress: 'Tridevi Marg, Thamel, Kathmandu, Nepal',
       vatPercentage: 13,
       driverDailyAllowanceRate: 1500,
@@ -359,7 +359,7 @@ async function seed() {
     // Seed Users
     const adminUser = await User.create({
       name: 'Saroj Bhagat',
-      email: 'admin@nepalcarrental.com',
+      email: 'admin@nepalonwheel.com',
       phone: '+977 9801234567',
       password: 'adminpassword123',
       role: 'admin',
@@ -374,7 +374,7 @@ async function seed() {
 
     const customerUser = await User.create({
       name: 'Saroj',
-      email: 'customer@nepalcarrental.com',
+      email: 'customer@nepalonwheel.com',
       phone: '+977 9841892011',
       password: 'customerpassword123',
       role: 'customer',
@@ -398,7 +398,7 @@ async function seed() {
 
     const staffUser = await User.create({
       name: 'Pooja Shrestha',
-      email: 'staff@nepalcarrental.com',
+      email: 'staff@nepalonwheel.com',
       phone: '+977 9813009988',
       password: 'staffpassword123',
       role: 'staff',
@@ -413,7 +413,7 @@ async function seed() {
       {
         name: 'Ram Bahadur Thapa',
         phone: '+977 9841234567',
-        email: 'ram.thapa@nepalcarrental.com',
+        email: 'ram.thapa@nepalonwheel.com',
         licenseNumber: '01-05-99887711',
         experienceYears: 8,
         rating: 4.9,
@@ -425,7 +425,7 @@ async function seed() {
       {
         name: 'Bikash Gurung',
         phone: '+977 9856012345',
-        email: 'bikash.gurung@nepalcarrental.com',
+        email: 'bikash.gurung@nepalonwheel.com',
         licenseNumber: '04-02-33445566',
         experienceYears: 6,
         rating: 4.8,
@@ -437,7 +437,7 @@ async function seed() {
       {
         name: 'Deepak Shrestha',
         phone: '+977 9813245678',
-        email: 'deepak.shrestha@nepalcarrental.com',
+        email: 'deepak.shrestha@nepalonwheel.com',
         licenseNumber: '01-04-11223344',
         experienceYears: 10,
         rating: 5.0,
@@ -492,7 +492,7 @@ async function seed() {
       },
       customerDetails: {
         fullName: 'Saroj',
-        email: 'customer@nepalcarrental.com',
+        email: 'customer@nepalonwheel.com',
         phone: '+977 9841892011',
         drivingLicenseNumber: '01-06-00892144',
       },
@@ -641,7 +641,7 @@ async function seed() {
       comment: 'Incredible beast for our Mustang overland tour. Handled rocks and steep hill climbs effortlessly.',
     });
 
-    console.log('✅ Nepal Car Rental database successfully initialized and seeded!');
+    console.log('✅ Nepal On Wheel database successfully initialized and seeded!');
     process.exit(0);
   } catch (error) {
     console.error('Error seeding database:', error);

@@ -12,8 +12,10 @@ import {
 import WhatsAppIcon from '../components/common/WhatsAppIcon';
 import { useBooking } from '../context/BookingContext';
 import { getCityFromSlug, SEO_CITY_SLUGS } from '../constants/nepalCities';
+import { getLocalCityContent } from '../constants/localSeoData';
 import { STATIC_VEHICLES } from '../constants/vehiclesData';
 import { WHATSAPP_NUMBER } from '../utils/whatsappBooking';
+import { applySeo, removeSeoJsonLd, SITE_URL } from '../utils/seo';
 import VehicleCard from '../components/cars/VehicleCard';
 import CustomerFooter from '../components/customer/CustomerFooter';
 
@@ -27,75 +29,96 @@ export default function CityRentalPage() {
     citySlug || location.pathname.replace(/^\/car-rental-/, '').replace(/\/$/, '');
   const cityName = getCityFromSlug(resolvedSlug);
   const shortCity = cityName.split('(')[0].trim();
+  const localContent = getLocalCityContent(resolvedSlug);
 
-  // Dynamic SEO title, meta description, canonical, and JSON-LD Schema
+  const cityFaqs = localContent?.faqs || [
+    {
+      q: `How much does car rental in ${shortCity} cost per day?`,
+      a: `Hatchbacks in ${shortCity} start from NPR 3,800/day, SUVs from NPR 7,000/day, and 4x4 vehicles for mountain routes from NPR 9,000/day.`,
+    },
+    {
+      q: `Can I book both Self Drive and With Driver in ${shortCity}?`,
+      a: `Yes, Nepal On Wheel offers both Self Drive and With Driver options as well as one-way intercity drops from ${shortCity} to major Nepal cities.`,
+    },
+  ];
+
+  // Dynamic SEO title, meta description, canonical, OG/Twitter, and JSON-LD Schema
   useEffect(() => {
-    const title = `Car Rental in ${shortCity}, Nepal | Self Drive & With Driver — Zenex Car`;
-    const description = `Rent a car in ${cityName}, Nepal. Affordable self-drive cars, 4WD SUVs, and chauffeur-driven intercity rides from NPR 3,800/day. Instant WhatsApp booking.`;
-    document.title = title;
+    const title =
+      localContent?.seoTitle ||
+      `Car Rental in ${shortCity}, Nepal | Self Drive, SUV & With Driver — Nepal On Wheel`;
+    const description =
+      localContent?.seoDescription ||
+      `Rent a car in ${cityName}, Nepal. Affordable self-drive cars, jeep & 4WD SUV rental, and car rental with driver from NPR 3,800/day. Instant booking with Nepal On Wheel.`;
+    const keywords =
+      localContent?.keywords ||
+      `Car Rental in ${shortCity}, Self Drive Car Rental ${shortCity}, SUV Rental ${shortCity}, Jeep Rental Nepal, Car Rental with Driver Nepal`;
+    const canonicalPath = `/car-rental-${resolvedSlug.toLowerCase()}`;
 
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', description);
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', title);
-
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', description);
-
-    const schemaId = 'city-seo-jsonld';
-    let script = document.getElementById(schemaId);
-    if (!script) {
-      script = document.createElement('script');
-      script.id = schemaId;
-      script.type = 'application/ld+json';
-      document.head.appendChild(script);
-    }
-
-    script.textContent = JSON.stringify([
-      {
-        '@context': 'https://schema.org',
-        '@type': 'AutoRental',
-        name: `Zenex Car — Car Rental in ${shortCity}`,
-        description,
-        areaServed: {
-          '@type': 'City',
-          name: shortCity,
-          containedInPlace: { '@type': 'Country', name: 'Nepal' },
+    applySeo({
+      title,
+      description,
+      canonicalPath,
+      keywords,
+      jsonLdId: 'city-seo-jsonld',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'AutoRental',
+          name: `Nepal On Wheel — Car Rental in ${shortCity}`,
+          url: `${SITE_URL}${canonicalPath}`,
+          description,
+          areaServed: {
+            '@type': 'City',
+            name: shortCity,
+            containedInPlace: { '@type': 'Country', name: 'Nepal' },
+          },
+          telephone: '+9779815769007',
+          priceRange: 'NPR 3,800 - NPR 16,500',
         },
-        telephone: '+9779815769007',
-        priceRange: 'NPR 3,800 - NPR 16,500',
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: `How much does car rental in ${shortCity} cost per day?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Hatchbacks in ${shortCity} start from NPR 3,800/day, SUVs from NPR 7,000/day, and 4x4 vehicles for mountain routes from NPR 9,000/day.`,
-            },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          serviceType: `Car Rental in ${shortCity}`,
+          name: `Car Rental, Self Drive & Chauffeur Service in ${shortCity}`,
+          provider: {
+            '@type': 'AutoRental',
+            name: 'Nepal On Wheel',
+            url: `${SITE_URL}/`,
           },
-          {
-            '@type': 'Question',
-            name: `Can I book both Self Drive and With Driver in ${shortCity}?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes, Zenex Cars offers both Self Drive and With Driver options as well as one-way intercity drops from ${shortCity} to major Nepal cities.`,
-            },
+          areaServed: {
+            '@type': 'City',
+            name: shortCity,
+            containedInPlace: { '@type': 'Country', name: 'Nepal' },
           },
-        ],
-      },
-    ]);
+          description,
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Cars', item: `${SITE_URL}/cars` },
+            { '@type': 'ListItem', position: 3, name: `Car Rental in ${shortCity}`, item: `${SITE_URL}${canonicalPath}` },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: cityFaqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: { '@type': 'Answer', text: faq.a },
+          })),
+        },
+      ],
+    });
 
     window.scrollTo(0, 0);
     return () => {
-      const existing = document.getElementById(schemaId);
-      if (existing) existing.remove();
+      removeSeoJsonLd('city-seo-jsonld');
     };
-  }, [cityName, shortCity]);
+  }, [cityName, shortCity, resolvedSlug]);
 
   const handleBrowseCityCars = (mode) => {
     setPickupLocation(cityName);
@@ -104,7 +127,7 @@ export default function CityRentalPage() {
   };
 
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hello Zenex Car, I would like to rent a car in ${cityName}.`
+    `Hello Nepal On Wheel, I would like to rent a car in ${cityName}.`
   )}`;
 
   const otherCities = Object.entries(SEO_CITY_SLUGS)
@@ -116,6 +139,14 @@ export default function CityRentalPage() {
       {/* City SEO Hero */}
       <section className="bg-gradient-to-br from-[#0E1F33] via-[#10243A] to-[#0755C9] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto text-center space-y-4">
+          <nav aria-label="Breadcrumb" className="text-xs font-semibold text-sky-200 flex items-center justify-center gap-2">
+            <Link to="/" className="hover:text-white transition-colors">Home</Link>
+            <span>/</span>
+            <Link to="/cars" className="hover:text-white transition-colors">Cars</Link>
+            <span>/</span>
+            <span className="text-white">Car Rental in {shortCity}</span>
+          </nav>
+
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-sky-200">
             <MapPin className="w-3.5 h-3.5 text-sky-400" />
             <span>{cityName}, Nepal</span>
@@ -126,8 +157,12 @@ export default function CityRentalPage() {
           </h1>
 
           <p className="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
-            Book insured hatchbacks, sedans, EVs, and 4x4 SUVs in {shortCity}. Choose{' '}
-            <strong>Self Drive</strong> or <strong>With Driver</strong> for local or intercity trips with transparent NPR pricing.
+            {localContent?.intro || (
+              <>
+                Book insured hatchbacks, sedans, EVs, and 4x4 SUVs in {shortCity}. Choose{' '}
+                <strong>Self Drive</strong> or <strong>With Driver</strong> for local or intercity trips with transparent NPR pricing.
+              </>
+            )}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -224,30 +259,77 @@ export default function CityRentalPage() {
           </div>
         </section>
 
+        {/* Unique Local Pickup Zones, Routes & Driving Tips */}
+        {localContent && (
+          <section className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-3">
+              <h2 className="text-lg sm:text-xl font-black text-[#10243A]">
+                Popular Pickup Areas in {shortCity}
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {localContent.pickupZones.map((zone) => (
+                  <span
+                    key={zone}
+                    className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#0755C9] text-xs font-bold"
+                  >
+                    {zone}
+                  </span>
+                ))}
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-2">
+                <strong>Local tip:</strong> {localContent.localTip}
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <h2 className="text-lg sm:text-xl font-black text-[#10243A]">
+                Top Routes From {shortCity}
+              </h2>
+              <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+                {localContent.popularRoutes.map((route) => (
+                  <li key={route} className="flex items-start gap-2">
+                    <Route className="w-4 h-4 text-[#0755C9] shrink-0 mt-0.5" />
+                    <span>{route}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap gap-2 pt-2">
+                <Link
+                  to="/occasions/airport-transfer"
+                  className="text-xs font-bold text-[#0755C9] hover:underline"
+                >
+                  Airport Transfer Guide →
+                </Link>
+                <Link
+                  to="/blog"
+                  className="text-xs font-bold text-[#0755C9] hover:underline"
+                >
+                  Nepal Road Trip Guides →
+                </Link>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* City FAQs */}
         <section className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 space-y-4">
           <h2 className="text-xl font-black text-slate-900">
             Frequently Asked Questions — {shortCity} Car Rental
           </h2>
           <div className="space-y-3 text-xs sm:text-sm text-slate-600">
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-              <p className="font-black text-slate-900 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                How much does car rental in {shortCity} cost per day?
-              </p>
-              <p className="mt-1 pl-6">
-                Hatchbacks start from NPR 3,800/day, SUVs from NPR 7,000/day, and 4x4 vehicles from NPR 9,000/day, with transparent route-based intercity pricing.
-              </p>
-            </div>
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
-              <p className="font-black text-slate-900 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#0755C9] shrink-0" />
-                How do I confirm a vehicle in {shortCity}?
-              </p>
-              <p className="mt-1 pl-6">
-                Select your pickup &amp; drop-off city, dates, and time on any car and tap <strong>Send Booking via WhatsApp</strong> for instant confirmation.
-              </p>
-            </div>
+            {cityFaqs.map((faq, idx) => (
+              <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                <p className="font-black text-slate-900 flex items-center gap-2">
+                  {idx === 0 ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  ) : (
+                    <ShieldCheck className="w-4 h-4 text-[#0755C9] shrink-0" />
+                  )}
+                  {faq.q}
+                </p>
+                <p className="mt-1 pl-6">{faq.a}</p>
+              </div>
+            ))}
           </div>
         </section>
 

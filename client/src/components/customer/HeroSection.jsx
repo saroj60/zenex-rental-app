@@ -10,6 +10,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import CarSearchWidget from './CarSearchWidget';
+import QuickEnquiryModal from './QuickEnquiryModal';
 import { FEATURED_NEPAL_CITIES } from '../../constants/cityShowcaseData';
 
 const HERO_CARS = [
@@ -54,6 +55,7 @@ const HERO_CARS = [
 export default function HeroSection() {
   const navigate = useNavigate();
   const [activeSlide, setActiveSlide] = useState(0);
+  const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
@@ -162,8 +164,8 @@ export default function HeroSection() {
             Premium 4WD SUVs, sedans & vans with self-drive freedom or licensed mountain chauffeurs across Kathmandu, Pokhara & beyond.
           </p>
 
-          {/* 3. Streamlined CTAs: 1 Primary Button + 1 Secondary Text Action */}
-          <div className="flex flex-col xs:flex-row items-center justify-center gap-2 xs:gap-3 pt-1 sm:pt-2 w-full max-w-sm mx-auto">
+          {/* 3. Streamlined CTAs: Primary + Quote + Explore */}
+          <div className="flex flex-wrap items-center justify-center gap-2 xs:gap-3 pt-1 sm:pt-2 w-full max-w-xl mx-auto">
             {/* Primary Action Button */}
             <button
               type="button"
@@ -171,8 +173,17 @@ export default function HeroSection() {
               className="w-full xs:w-auto px-6 py-2.5 sm:py-3 min-h-[44px] rounded-xl bg-[#0755C9] hover:bg-blue-600 active:scale-[0.98] text-white font-black text-xs sm:text-sm shadow-lg shadow-blue-700/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <Search className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span>Find Available Cars</span>
+              <span>Book Your Car</span>
               <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+
+            {/* Quick Quote Modal Button */}
+            <button
+              type="button"
+              onClick={() => setShowQuoteModal(true)}
+              className="w-full xs:w-auto px-5 py-2.5 sm:py-3 min-h-[44px] rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+            >
+              <span>Get a Rental Quote</span>
             </button>
 
             {/* Secondary Fleet Action Link */}
@@ -182,10 +193,11 @@ export default function HeroSection() {
               className="w-full xs:w-auto px-3.5 py-2 text-xs sm:text-sm font-bold text-sky-200 hover:text-white flex items-center justify-center gap-1 transition-colors cursor-pointer hover:bg-white/5 rounded-xl"
             >
               <Compass className="w-3.5 h-3.5 text-sky-400" />
-              <span>Explore Our Fleet</span>
+              <span>Explore Vehicles</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
+          <QuickEnquiryModal isOpen={showQuoteModal} onClose={() => setShowQuoteModal(false)} />
         </div>
 
         {/* 4. Active Background Vehicle Pill & Slide Indicators */}

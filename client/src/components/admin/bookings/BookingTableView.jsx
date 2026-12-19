@@ -121,7 +121,7 @@ const BookingTableView = ({
     return (
       <div className="bg-white rounded-2xl p-12 border border-slate-100 shadow-soft text-center space-y-3">
         <div className="w-8 h-8 border-3 border-[#0755C9] border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-xs font-bold text-slate-500">Loading Nepal Car Rental reservations...</p>
+        <p className="text-xs font-bold text-slate-500">Loading Nepal On Wheel reservations...</p>
       </div>
     );
   }

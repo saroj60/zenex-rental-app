@@ -110,7 +110,7 @@ const ActionReasonModal = ({
           {type === 'cancel' && (
             <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 space-y-1">
               <div className="flex items-center justify-between font-bold">
-                <span>Nepal Car Rental Cancellation Policy</span>
+                <span>Nepal On Wheel Cancellation Policy</span>
                 <span className="text-[10px] uppercase px-2 py-0.5 rounded-full bg-amber-200/60 font-black">
                   {policyText}
                 </span>

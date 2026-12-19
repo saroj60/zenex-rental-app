@@ -7,6 +7,8 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { connectDB } from './config/db.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { injectSeoIntoHtml } from './utils/seoMeta.js';
+import { runSeoAudit } from './utils/seoAuditEngine.js';
 
 // Route imports
 import authRoutes from './routes/authRoutes.js';
@@ -15,6 +17,7 @@ import bookingRoutes from './routes/bookingRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import contentRoutes from './routes/contentRoutes.js';
+import seoAnalyticsRoutes from './routes/seoAnalyticsRoutes.js';
 
 dotenv.config();
 
@@ -37,13 +40,14 @@ app.use('/api/bookings', bookingRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/admin/seo', seoAnalyticsRoutes);
 app.use('/api', contentRoutes);
 
 // Base Health Check
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'online',
-    system: 'Nepal Car Rental API',
+    system: 'Nepal On Wheel API',
     version: '1.0.0',
     time: new Date().toISOString(),
   });
@@ -53,13 +57,22 @@ app.get('/api/health', (req, res) => {
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const clientDistPath = path.resolve(__dirname, '../../client/dist');
-if (fs.existsSync(path.join(clientDistPath, 'index.html'))) {
-  app.use(express.static(clientDistPath));
+const indexHtmlPath = path.join(clientDistPath, 'index.html');
+if (fs.existsSync(indexHtmlPath)) {
+  const indexHtmlTemplate = fs.readFileSync(indexHtmlPath, 'utf8');
+
+  // Serve root with SEO meta injection before express.static serves raw index.html
+  app.get('/', (req, res) => {
+    res.type('html').send(injectSeoIntoHtml(indexHtmlTemplate, req.path));
+  });
+
+  app.use(express.static(clientDistPath, { index: false }));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
       return next();
     }
-    res.sendFile(path.join(clientDistPath, 'index.html'));
+    const html = injectSeoIntoHtml(indexHtmlTemplate, req.path);
+    res.type('html').send(html);
   });
 }
 
@@ -67,5 +80,23 @@ if (fs.existsSync(path.join(clientDistPath, 'index.html'))) {
 app.use(errorHandler);
 
 app.listen(PORT, () => {
-  console.log(`🚀 Nepal Car Rental Server running on port ${PORT}`);
+  console.log(`🚀 Nepal On Wheel Server running on port ${PORT}`);
+
+  // Run one non-blocking SEO audit on startup and schedule periodic checks
+  const intervalMinutes = Number(process.env.SEO_AUDIT_INTERVAL_MINUTES || 360);
+  if (intervalMinutes > 0) {
+    try {
+      const report = runSeoAudit();
+      console.log(`🔎 SEO Audit completed — Score: ${report.score}/100 (${report.criticalCount} critical, ${report.warningCount} warnings)`);
+    } catch (err) {
+      console.error('SEO startup audit error:', err.message);
+    }
+    setInterval(() => {
+      try {
+        runSeoAudit();
+      } catch (err) {
+        console.error('Scheduled SEO audit error:', err.message);
+      }
+    }, intervalMinutes * 60 * 1000).unref();
+  }
 });

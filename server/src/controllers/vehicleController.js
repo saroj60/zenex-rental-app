@@ -142,7 +142,16 @@ export const createVehicle = async (req, res, next) => {
     }
 
     const id = generateId();
-    const slug = `${(data.name || 'vehicle').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${id.slice(-4)}`;
+    const baseSlug = (data.slug || data.name || 'vehicle')
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'vehicle';
+    let slug = baseSlug;
+    const existingSlug = await query('SELECT id FROM vehicles WHERE slug = ? LIMIT 1', [slug]);
+    if (existingSlug.length > 0) {
+      slug = `${baseSlug}-${id.slice(-4)}`;
+    }
 
     await query(
       `INSERT INTO vehicles (
@@ -155,7 +164,7 @@ export const createVehicle = async (req, res, next) => {
         id,
         data.name || 'New Vehicle',
         slug,
-        data.brand || 'Zenex',
+        data.brand || 'Nepal On Wheel',
         (data.category || 'suv').toLowerCase(),
         Number(data.modelYear || 2024),
         reg,

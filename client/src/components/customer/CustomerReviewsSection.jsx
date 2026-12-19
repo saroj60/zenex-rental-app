@@ -106,6 +106,8 @@ export default function CustomerReviewsSection() {
                       <img
                         src={customerAvatar}
                         alt={customerName}
+                        loading="lazy"
+                        decoding="async"
                         className="w-10 h-10 rounded-full object-cover border-2 border-white shadow-2xs"
                         onError={(e) => {
                           e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(customerName)}&background=0755C9&color=fff`;

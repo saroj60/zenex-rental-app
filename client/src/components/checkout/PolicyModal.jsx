@@ -11,7 +11,7 @@ export default function PolicyModal({ isOpen, onClose, policyType = 'terms' }) {
       body: (
         <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
           <p className="font-semibold text-slate-800">
-            Welcome to Nepal Car Rental Pvt. Ltd. By confirming your vehicle reservation, you agree to comply with the following contractual terms:
+            Welcome to Nepal On Wheel Pvt. Ltd. By confirming your vehicle reservation, you agree to comply with the following contractual terms:
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
@@ -64,7 +64,7 @@ export default function PolicyModal({ isOpen, onClose, policyType = 'terms' }) {
       body: (
         <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
           <p className="font-semibold text-slate-800">
-            Nepal Car Rental guarantees safe, automated, and dispute-free refunds:
+            Nepal On Wheel guarantees safe, automated, and dispute-free refunds:
           </p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
@@ -120,7 +120,7 @@ export default function PolicyModal({ isOpen, onClose, policyType = 'terms' }) {
             </div>
             <div>
               <h3 className="text-base sm:text-lg font-bold text-[#10243A]">{active.title}</h3>
-              <p className="text-[11px] text-slate-400">Nepal Car Rental Official Regulatory Policy</p>
+              <p className="text-[11px] text-slate-400">Nepal On Wheel Official Regulatory Policy</p>
             </div>
           </div>
           <button

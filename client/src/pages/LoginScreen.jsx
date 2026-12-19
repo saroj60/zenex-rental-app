@@ -45,7 +45,7 @@ export default function LoginScreen() {
     if (isEmail) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(identifier.trim())) {
-        setError('Please enter a valid email address (e.g. customer@nepalcarrental.com).');
+        setError('Please enter a valid email address (e.g. customer@nepalonwheel.com).');
         return false;
       }
     } else {
@@ -94,13 +94,13 @@ export default function LoginScreen() {
   const fillCredentials = (type) => {
     setError('');
     if (type === 'customer_email') {
-      setIdentifier('customer@nepalcarrental.com');
+      setIdentifier('customer@nepalonwheel.com');
       setPassword('customerpassword123');
     } else if (type === 'customer_phone') {
       setIdentifier('9841892011');
       setPassword('customerpassword123');
     } else if (type === 'admin') {
-      setIdentifier('admin@nepalcarrental.com');
+      setIdentifier('admin@nepalonwheel.com');
       setPassword('adminpassword123');
     }
   };
@@ -209,7 +209,7 @@ export default function LoginScreen() {
                   autoFocus
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
-                  placeholder="e.g. customer@nepalcarrental.com or 9841892011"
+                  placeholder="e.g. customer@nepalonwheel.com or 9841892011"
                   className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
                 />
               </div>
@@ -308,7 +308,7 @@ export default function LoginScreen() {
                 className="p-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-blue-50 hover:border-blue-200 text-left transition-colors cursor-pointer group"
               >
                 <div className="font-bold text-slate-800 group-hover:text-[#0755C9]">Saroj (Email)</div>
-                <div className="text-[10px] text-slate-500 font-mono truncate">customer@nepalcarrental.com</div>
+                <div className="text-[10px] text-slate-500 font-mono truncate">customer@nepalonwheel.com</div>
               </button>
             </div>
           </div>
@@ -328,7 +328,7 @@ export default function LoginScreen() {
 
       {/* Footer Info */}
       <div className="text-center text-xs text-slate-400 mt-6">
-        © {new Date().getFullYear()} Nepal Car Rental Pvt. Ltd. All rights reserved. Kathmandu & Pokhara.
+        © {new Date().getFullYear()} Nepal On Wheel Pvt. Ltd. All rights reserved. Kathmandu & Pokhara.
       </div>
 
       {/* Forgot Password Modal */}

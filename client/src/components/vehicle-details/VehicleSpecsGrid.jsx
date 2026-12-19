@@ -101,7 +101,7 @@ export default function VehicleSpecsGrid({ vehicle }) {
             Technical Specifications & Details
           </h3>
           <p className="text-xs text-slate-500 font-semibold">
-            Manufacturer specifications certified by Nepal Car Rental fleet engineers
+            Manufacturer specifications certified by Nepal On Wheel fleet engineers
           </p>
         </div>
 

@@ -268,7 +268,7 @@ export default function OccasionsSection() {
           {filteredOccasions.map((occ) => {
             const IconComponent = OCCASION_ICONS[occ.id] || Car;
             const waOccasionUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-              `Hello Zenex Car, I need a vehicle for ${occ.title}.`
+              `Hello Nepal On Wheel, I need a vehicle for ${occ.title}.`
             )}`;
             return (
               <div
@@ -280,8 +280,9 @@ export default function OccasionsSection() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
                   <img
                     src={OCCASION_IMAGES[occ.id] || occ.image}
-                    alt={occ.title}
+                    alt={`${occ.title} car rental in Nepal`}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out"
                     onError={(e) => {
                       e.target.src = '/landscapes/annapurna.jpg';
@@ -364,7 +365,7 @@ export default function OccasionsSection() {
           <div className="flex flex-col xs:flex-row items-center gap-2.5 w-full md:w-auto shrink-0">
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                'Hello Zenex Car, I am planning a custom route or event and need a quote.'
+                'Hello Nepal On Wheel, I am planning a custom route or event and need a quote.'
               )}`}
               target="_blank"
               rel="noopener noreferrer"

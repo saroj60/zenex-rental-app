@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 
 const WHATSAPP_URL =
-  'https://wa.me/9779815769007?text=Hello%20Zenex%20Car%2C%20I%20would%20like%20to%20inquire%20about%20renting%20a%20car.';
+  'https://wa.me/9779815769007?text=Hello%20Nepal%20On%20Wheel%2C%20I%20would%20like%20to%20inquire%20about%20renting%20a%20car.';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', match: (path) => path === '/' || path === '/home' },
@@ -77,7 +77,7 @@ const Header = ({ isMobileView, setIsMobileView }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4 h-16 sm:h-[72px]">
 
-            {/* 1. LEFT: Nepal Car Rental Logo */}
+            {/* 1. LEFT: Nepal On Wheel Logo */}
             <div className="flex items-center shrink-0">
               <Link
                 to="/"

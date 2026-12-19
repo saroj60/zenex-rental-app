@@ -40,7 +40,7 @@ export default function VehicleCard({ vehicle, onBookNow }) {
   const isAvailable = vehicle.status?.toLowerCase() === 'available' || !vehicle.isBookedForDates;
 
   const handleCardClick = () => {
-    navigate(`/cars/${vehicle._id || vehicle.slug}`);
+    navigate(`/cars/${vehicle.slug || vehicle._id}`);
   };
 
   return (
@@ -78,8 +78,9 @@ export default function VehicleCard({ vehicle, onBookNow }) {
         {/* Vehicle Image */}
         <img
           src={carImage}
-          alt={vehicle.name}
+          alt={`${vehicle.name} rental car in Nepal`}
           loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500"
           onError={(e) => {
             e.target.src = '/cars/creta.png';
@@ -176,7 +177,7 @@ export default function VehicleCard({ vehicle, onBookNow }) {
           <div className="flex items-center gap-1.5 sm:gap-2">
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                `Hello Zenex Car, I'd like to inquire about ${vehicle.name} (NPR ${dailyRate.toLocaleString()}/day).`
+                `Hello Nepal On Wheel, I'd like to inquire about ${vehicle.name} (NPR ${dailyRate.toLocaleString()}/day).`
               )}`}
               target="_blank"
               rel="noopener noreferrer"

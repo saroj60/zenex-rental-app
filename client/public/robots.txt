@@ -1,5 +1,24 @@
 User-agent: *
 Allow: /
-Disallow: /admin
 
-Sitemap: /sitemap.xml
+# Private, transactional, and internal routes
+Disallow: /admin
+Disallow: /admin/
+Disallow: /checkout
+Disallow: /checkout/
+Disallow: /booking-confirmation
+Disallow: /booking-confirmation/
+Disallow: /showcase
+Disallow: /welcome
+Disallow: /login
+Disallow: /register
+Disallow: /profile
+Disallow: /bookings
+Disallow: /dashboard
+Disallow: /customer
+Disallow: /favorites
+
+# API and backend endpoints
+Disallow: /api/
+
+Sitemap: https://nepalonwheel.com/sitemap.xml

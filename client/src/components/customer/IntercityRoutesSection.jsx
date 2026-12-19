@@ -86,7 +86,7 @@ export default function IntercityRoutesSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {INTERCITY_ROUTES.map((route) => {
             const waText = encodeURIComponent(
-              `Hello Zenex Car, I'd like to book an intercity car from ${route.from} to ${route.to} (${route.price}).`
+              `Hello Nepal On Wheel, I'd like to book an intercity car from ${route.from} to ${route.to} (${route.price}).`
             );
 
             return (

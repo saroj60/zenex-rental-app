@@ -68,7 +68,7 @@ const DesignShowcaseScreen = () => {
           <span>Interactive UI/UX Reference Showcase</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-          Nepal Car Rental – Complete System
+          Nepal On Wheel – Complete System
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 max-w-xl mx-auto">
           Built exactly according to your high-fidelity UI reference image. Every screen is live, scrollable, and fully functional.
@@ -121,7 +121,7 @@ const DesignShowcaseScreen = () => {
                   Admin System
                 </span>
                 <h3 className="text-lg font-black text-slate-900 mt-1">
-                  Nepal Car Rental – Admin Panel
+                  Nepal On Wheel – Admin Panel
                 </h3>
               </div>
               <button

@@ -43,6 +43,12 @@ import RecentBookingsTable from '../components/admin/RecentBookingsTable';
 import RecentActivityFeed from '../components/admin/RecentActivityFeed';
 import QuickActionsBar from '../components/admin/QuickActionsBar';
 import BookingManagement from '../components/admin/bookings/BookingManagement';
+import BlogManagement from '../components/admin/blog/BlogManagement';
+import BacklinkTracker from '../components/admin/seo/BacklinkTracker';
+import EnquiryManagement from '../components/admin/enquiries/EnquiryManagement';
+import SeoDashboard from '../components/admin/seo/SeoDashboard';
+import CompetitorMonitor from '../components/admin/seo/CompetitorMonitor';
+import SeoGrowthPlanner from '../components/admin/seo/SeoGrowthPlanner';
 import DriverManagement from '../components/admin/drivers/DriverManagement';
 import PaymentManagement from '../components/admin/payments/PaymentManagement';
 import AdminExtraModules from '../components/admin/AdminExtraModules';
@@ -298,7 +304,7 @@ const AdminDashboard = () => {
             <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0755C9] flex items-center justify-center mx-auto">
               <Lock className="w-6 h-6" />
             </div>
-            <h1 className="text-xl font-black text-slate-900">Zenex Car Admin Login</h1>
+            <h1 className="text-xl font-black text-slate-900">Nepal On Wheel Admin Login</h1>
             <p className="text-xs text-slate-500">Sign in with your administrator credentials to access fleet &amp; booking controls.</p>
           </div>
 
@@ -319,7 +325,7 @@ const AdminDashboard = () => {
                 required
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="admin@nepalcarrental.com"
+                placeholder="admin@nepalonwheel.com"
                 className="w-full px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
               />
             </div>
@@ -353,7 +359,7 @@ const AdminDashboard = () => {
             onClick={() => navigate('/')}
             className="w-full text-center text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer"
           >
-            ← Back to Zenex Car Website
+            ← Back to Nepal On Wheel Website
           </button>
         </div>
       </div>
@@ -830,6 +836,12 @@ const AdminDashboard = () => {
           )}
 
           {/* ======================= EXTRA FUNCTIONAL MODULES ======================= */}
+          {activeTab === 'blog' && <BlogManagement />}
+          {activeTab === 'backlinks' && <BacklinkTracker />}
+          {activeTab === 'enquiries' && <EnquiryManagement />}
+          {activeTab === 'seo' && <SeoDashboard />}
+          {activeTab === 'competitors' && <CompetitorMonitor />}
+          {activeTab === 'seo-plan' && <SeoGrowthPlanner />}
           {(activeTab === 'settings' ||
             activeTab === 'pricing' ||
             activeTab === 'coupons' ||

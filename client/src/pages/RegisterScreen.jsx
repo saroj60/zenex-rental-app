@@ -183,7 +183,7 @@ export default function RegisterScreen() {
                 Join 1,200+ Nepal Travelers
               </span>
               <h2 className="text-2xl font-black text-white leading-tight">
-                Create Your Nepal Car Rental Account
+                Create Your Nepal On Wheel Account
               </h2>
               <p className="text-xs text-blue-100/90 leading-relaxed">
                 Book premium vehicles in Kathmandu, Pokhara, Chitwan and off-road Himalayan terrains with verified chauffeurs or self-drive freedom.
@@ -235,7 +235,7 @@ export default function RegisterScreen() {
               Create Account
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
-              Join Nepal Car Rental in seconds. Start booking trips across Nepal.
+              Join Nepal On Wheel in seconds. Start booking trips across Nepal.
             </p>
           </div>
 
@@ -436,7 +436,7 @@ export default function RegisterScreen() {
                   <a href="#privacy" className="text-[#0755C9] font-bold hover:underline">
                     Rental Policy
                   </a>{' '}
-                  of Nepal Car Rental.
+                  of Nepal On Wheel.
                 </span>
               </label>
             </div>
@@ -481,7 +481,7 @@ export default function RegisterScreen() {
 
       {/* Footer Info */}
       <div className="text-center text-xs text-slate-400 mt-6">
-        © {new Date().getFullYear()} Nepal Car Rental Pvt. Ltd. All rights reserved. Kathmandu & Pokhara.
+        © {new Date().getFullYear()} Nepal On Wheel Pvt. Ltd. All rights reserved. Kathmandu & Pokhara.
       </div>
     </div>
   );

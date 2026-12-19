@@ -257,7 +257,7 @@ const AdminHeader = ({
               <div className="px-4 py-2.5 border-b border-slate-100">
                 <div className="font-black text-sm text-slate-900">Saroj Bhagat</div>
                 <div className="text-xs text-slate-500 font-medium truncate">
-                  admin@nepalcarrental.com
+                  admin@nepalonwheel.com
                 </div>
                 <div className="inline-flex items-center gap-1 mt-1 text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                   <ShieldCheck className="w-3 h-3 text-emerald-600" />

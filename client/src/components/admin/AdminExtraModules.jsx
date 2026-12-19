@@ -20,7 +20,7 @@ import WhatsAppIcon from '../common/WhatsAppIcon';
 import { WHATSAPP_NUMBER } from '../../utils/whatsappBooking';
 
 const INITIAL_COUPONS = [
-  { code: 'ZENEX10', discount: '10% Off', minTotal: 'NPR 5,000', active: true },
+  { code: 'WHEEL10', discount: '10% Off', minTotal: 'NPR 5,000', active: true },
   { code: 'FLAT2000', discount: 'NPR 2,000 Off', minTotal: 'NPR 12,000', active: true },
   { code: 'POKHARA15', discount: '15% Off Intercity', minTotal: 'NPR 10,000', active: false },
 ];
@@ -60,14 +60,14 @@ export default function AdminExtraModules({
       return saved
         ? JSON.parse(saved)
         : {
-            businessName: 'Zenex Car',
+            businessName: 'Nepal On Wheel',
             whatsapp: '+977 9815769007',
             currency: 'NPR (Nepalese Rupee)',
             driverAllowance: 'NPR 1,500 / day',
           };
     } catch {
       return {
-        businessName: 'Zenex Car',
+        businessName: 'Nepal On Wheel',
         whatsapp: '+977 9815769007',
         currency: 'NPR (Nepalese Rupee)',
         driverAllowance: 'NPR 1,500 / day',
@@ -110,7 +110,7 @@ export default function AdminExtraModules({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'zenex-car-fleet-report.csv';
+    a.download = 'nepal-on-wheel-fleet-report.csv';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -421,7 +421,7 @@ export default function AdminExtraModules({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <SettingsIcon className="w-5 h-5 text-[#0755C9]" />
-          <h2 className="text-base font-black text-slate-900">Zenex Car Platform Settings</h2>
+          <h2 className="text-base font-black text-slate-900">Nepal On Wheel Platform Settings</h2>
         </div>
         {savedNotice && (
           <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">

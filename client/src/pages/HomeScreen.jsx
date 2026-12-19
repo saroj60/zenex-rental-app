@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import SeoHead from '../components/common/SeoHead';
 import HeroSection from '../components/customer/HeroSection';
 import PopularVehiclesSection from '../components/customer/PopularVehiclesSection';
 import IntercityRoutesSection from '../components/customer/IntercityRoutesSection';
@@ -20,6 +21,12 @@ export default function HomeScreen() {
 
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col w-full selection:bg-[#0755C9] selection:text-white">
+      <SeoHead
+        title="Car Rental in Nepal | Self Drive, SUV & With Driver — Nepal On Wheel"
+        description="Book reliable car rental in Nepal with Nepal On Wheel. Self drive car rental, jeep & SUV rental, car rental with driver, and Kathmandu airport transfer at transparent NPR rates."
+        canonicalPath="/"
+        keywords="Car Rental in Nepal, Car Rental in Kathmandu, Self Drive Car Rental Nepal, Jeep Rental Nepal, SUV Rental Nepal, Car Rental with Driver Nepal, Airport Transfer Kathmandu"
+      />
       {/* 1. Hero Section & Car Search Widget */}
       <HeroSection />
 
@@ -35,7 +42,7 @@ export default function HomeScreen() {
       {/* 3. A Car for Every Occasion */}
       <OccasionsSection />
 
-      {/* 4. Why Choose Nepal Car Rental */}
+      {/* 4. Why Choose Nepal On Wheel */}
       <WhyChooseUsSection />
 
       {/* 4. Explore Nepal Destinations */}

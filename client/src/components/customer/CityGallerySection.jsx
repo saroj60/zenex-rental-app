@@ -34,7 +34,7 @@ export default function CityGallerySection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {FEATURED_NEPAL_CITIES.map((city) => {
             const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-              `Hello Zenex Car, I would like to book a car in ${city.name}.`
+              `Hello Nepal On Wheel, I would like to book a car in ${city.name}.`
             )}`;
 
             return (
@@ -47,8 +47,9 @@ export default function CityGallerySection() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
                     <img
                       src={city.image}
-                      alt={city.title}
+                      alt={`${city.title} — Car Rental in ${city.name}, Nepal`}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/15 to-transparent pointer-events-none" />

@@ -24,6 +24,7 @@ import {
   CreditCard
 } from 'lucide-react';
 import CustomerFooter from '../components/customer/CustomerFooter';
+import SeoHead from '../components/common/SeoHead';
 
 // Common Breadcrumb Component
 const PageBreadcrumb = ({ items }) => (
@@ -68,8 +69,14 @@ export const AboutUsPage = () => {
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between">
       <div>
+        <SeoHead
+          title="About Nepal On Wheel | Trusted Car Rental in Nepal"
+          description="Learn about Nepal On Wheel — providing insured self drive car rental, jeep & SUV rental, and licensed chauffeur services across Kathmandu, Pokhara, Chitwan, and all major cities in Nepal."
+          canonicalPath="/about"
+          keywords="About Nepal On Wheel, Car Rental in Nepal, Car Rental in Kathmandu, Self Drive Car Rental Nepal"
+        />
         <PageHero
-          title="About Nepal Car Rental"
+          title="About Nepal On Wheel"
           subtitle="Pioneering modern, safe, and transparent vehicle mobility across the Himalayas since 2018."
           badge="Company Overview"
         />
@@ -84,7 +91,7 @@ export const AboutUsPage = () => {
                 Empowering Travelers & Locals with Seamless Wheels in Nepal
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Founded with a vision to streamline road travel across Nepal's diverse terrains, Nepal Car Rental has grown from a humble fleet of 5 vehicles in Kathmandu to Nepal's most technologically integrated rental provider.
+                Founded with a vision to streamline road travel across Nepal's diverse terrains, Nepal On Wheel has grown from a humble fleet of 5 vehicles in Kathmandu to Nepal's most technologically integrated rental provider.
               </p>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Whether you need a compact electric hatchback for navigating Kathmandu's historic alleyways, an executive chauffeur-driven sedan for diplomatic meetings, or a rugged 4x4 Mahindra Scorpio for the high-altitude trails of Mustang and Manang, our certified fleet delivers unmatched reliability.
@@ -123,7 +130,7 @@ export const AboutUsPage = () => {
           {/* Pillars */}
           <div className="space-y-6">
             <div className="text-center max-w-xl mx-auto space-y-2">
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900">The Nepal Car Rental Standard</h3>
+              <h3 className="text-xl sm:text-2xl font-black text-slate-900">The Nepal On Wheel Standard</h3>
               <p className="text-xs text-slate-500">Every vehicle and journey adheres to strict safety, legal, and operational audits.</p>
             </div>
 
@@ -200,6 +207,12 @@ export const HowItWorksPage = () => {
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between">
       <div>
+        <SeoHead
+          title="How Car Rental Works in Nepal | Easy 4-Step Booking — Nepal On Wheel"
+          description="See how easy it is to book self drive or chauffeur-driven car rental in Nepal. Choose your vehicle, verify documents, pick up at Kathmandu airport or city hub, and drive."
+          canonicalPath="/how-it-works"
+          keywords="How to rent a car in Nepal, Self Drive Car Rental Nepal, Car Rental with Driver Nepal, Airport Transfer Kathmandu"
+        />
         <PageHero
           title="How It Works"
           subtitle="Rent your dream car in 4 simple steps. Quick, transparent, and 100% digital."
@@ -277,8 +290,14 @@ export const ContactPage = () => {
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between">
       <div>
+        <SeoHead
+          title="Contact Nepal On Wheel | 24/7 Car Rental Support & Dispatch"
+          description="Contact Nepal On Wheel for car rental in Kathmandu, Pokhara, Chitwan, airport transfer bookings, corporate fleets, and 24/7 roadside assistance across Nepal."
+          canonicalPath="/contact"
+          keywords="Contact Nepal On Wheel, Car Rental in Kathmandu phone, Airport Transfer Kathmandu booking"
+        />
         <PageHero
-          title="Contact Nepal Car Rental"
+          title="Contact Nepal On Wheel"
           subtitle="Our reservation and roadside support team is ready to assist you 24 hours a day, 7 days a week."
           badge="Get In Touch"
         />
@@ -320,7 +339,7 @@ export const ContactPage = () => {
                     <Mail className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
                     <div>
                       <p className="font-bold text-white">Email Address</p>
-                      <p className="text-slate-400">support@nepalcarrental.com.np</p>
+                      <p className="text-slate-400">support@nepalonwheel.com</p>
                     </div>
                   </div>
                 </div>
@@ -459,6 +478,12 @@ export const FaqPage = () => {
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between">
       <div>
+        <SeoHead
+          title="Car Rental in Nepal FAQs | Pricing, Documents & Airport Pickup — Nepal On Wheel"
+          description="Find answers about self drive requirements, security deposits, fuel policies, jeep & SUV rental rates, and Kathmandu airport transfer with Nepal On Wheel."
+          canonicalPath="/faq"
+          keywords="Car Rental in Nepal FAQ, Self Drive documents Nepal, SUV Rental Nepal cost, Airport Transfer Kathmandu"
+        />
         <PageHero
           title="Frequently Asked Questions"
           subtitle="Everything you need to know about renting a car, documents, deposits, and driving in Nepal."
@@ -514,9 +539,14 @@ export const TermsPage = () => {
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between">
       <div>
+        <SeoHead
+          title="Terms & Conditions | Nepal On Wheel Rental Agreement"
+          description="Read the official terms and conditions for renting self drive cars, SUVs, jeeps, and chauffeur-driven vehicles from Nepal On Wheel Pvt. Ltd."
+          canonicalPath="/terms"
+        />
         <PageHero
           title="Terms & Conditions"
-          subtitle="Legal guidelines and rental agreement rules for Nepal Car Rental Services Pvt. Ltd."
+          subtitle="Legal guidelines and rental agreement rules for Nepal On Wheel Services Pvt. Ltd."
           badge="Legal Agreement"
         />
         <PageBreadcrumb items={[{ label: 'Terms & Conditions' }]} />
@@ -527,7 +557,7 @@ export const TermsPage = () => {
               <span className="text-[11px] font-bold text-slate-400">Effective Date: January 1, 2026 | Kathmandu, Nepal</span>
               <h2 className="text-lg font-black text-slate-900">1. Master Rental Agreement</h2>
               <p>
-                By reserving or operating a motor vehicle provided by Nepal Car Rental Services Pvt. Ltd. (Company Registration NCR-2018-99214, PAN 609821445), the renter agrees to comply with all terms herein and the Motor Vehicle and Transport Management Act of Nepal (2049 BS).
+                By reserving or operating a motor vehicle provided by Nepal On Wheel Services Pvt. Ltd. (Company Registration NCR-2018-99214, PAN 609821445), the renter agrees to comply with all terms herein and the Motor Vehicle and Transport Management Act of Nepal (2049 BS).
               </p>
             </div>
 
@@ -579,6 +609,11 @@ export const PrivacyPage = () => {
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between">
       <div>
+        <SeoHead
+          title="Privacy Policy | Nepal On Wheel"
+          description="How Nepal On Wheel collects, uses, and protects your personal information and verification documents for car rental bookings in Nepal."
+          canonicalPath="/privacy"
+        />
         <PageHero
           title="Privacy & Data Protection Policy"
           subtitle="How we collect, safeguard, and respect your personal identification and driving credentials."
@@ -591,7 +626,7 @@ export const PrivacyPage = () => {
             <div className="space-y-2">
               <h2 className="text-lg font-black text-slate-900">1. Information We Collect</h2>
               <p>
-                When you create an account or book a rental with Nepal Car Rental, we collect your full legal name, email address, mobile phone number, physical address, and required government documents (Nepal Driving Licence, Citizenship Card, or Passport).
+                When you create an account or book a rental with Nepal On Wheel, we collect your full legal name, email address, mobile phone number, physical address, and required government documents (Nepal Driving Licence, Citizenship Card, or Passport).
               </p>
             </div>
 
@@ -605,7 +640,7 @@ export const PrivacyPage = () => {
             <div className="space-y-2">
               <h3 className="text-sm font-bold text-slate-900">3. Payment Information Security</h3>
               <p>
-                All digital transactions via eSewa, Khalti, and Fonepay are processed over 256-bit SSL encrypted channels. Nepal Car Rental does not store your bank passwords, MPINs, or credit card CVV codes on our servers.
+                All digital transactions via eSewa, Khalti, and Fonepay are processed over 256-bit SSL encrypted channels. Nepal On Wheel does not store your bank passwords, MPINs, or credit card CVV codes on our servers.
               </p>
             </div>
 
@@ -630,6 +665,11 @@ export const CancellationPolicyPage = () => {
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between">
       <div>
+        <SeoHead
+          title="Cancellation & Refund Policy | Nepal On Wheel"
+          description="Review Nepal On Wheel's cancellation rules, refund timelines, and booking modification guidelines for car rentals across Nepal."
+          canonicalPath="/cancellation-policy"
+        />
         <PageHero
           title="Cancellation & Refund Policy"
           subtitle="Clear, fair, and transparent cancellation rules for all vehicle bookings in Nepal."

@@ -56,7 +56,7 @@ export default function BookingReceiptModal({ isOpen, onClose, booking }) {
             <div>
               <NepalLogo size="md" />
               <p className="text-[11px] text-slate-500 mt-2">
-                Nepal Car Rental Pvt. Ltd. • DoTM Regd. # 48291/078<br />
+                Nepal On Wheel Pvt. Ltd. • DoTM Regd. # 48291/078<br />
                 Thamel Marg, Kathmandu 44600, Nepal • PAN: 609823412
               </p>
             </div>
@@ -239,7 +239,7 @@ export default function BookingReceiptModal({ isOpen, onClose, booking }) {
 
         {/* Footer */}
         <div className="p-4 sm:p-5 border-t border-slate-100 bg-slate-50 flex items-center justify-between print:hidden">
-          <span className="text-xs font-semibold text-slate-500">Nepal Car Rental • Official Receipt</span>
+          <span className="text-xs font-semibold text-slate-500">Nepal On Wheel • Official Receipt</span>
           <button
             type="button"
             onClick={onClose}

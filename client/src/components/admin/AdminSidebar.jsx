@@ -2,6 +2,7 @@ import React from 'react';
 import {
   LayoutDashboard,
   CalendarCheck,
+  MessageSquare,
   Car,
   Layers,
   Building2,
@@ -12,6 +13,10 @@ import {
   Wrench,
   Star,
   Tag,
+  BookOpen,
+  Link2,
+  Globe,
+  FileText,
   Bell,
   BarChart3,
   Settings,
@@ -33,6 +38,7 @@ const MENU_GROUPS = [
     label: 'FLEET & BOOKINGS',
     items: [
       { id: 'bookings', label: 'Bookings', icon: CalendarCheck, badge: '0' },
+      { id: 'enquiries', label: 'Enquiries & Quotes', icon: MessageSquare },
       { id: 'vehicles', label: 'Vehicles', icon: Car, badge: '0' },
       { id: 'categories', label: 'Categories', icon: Layers },
       { id: 'partners', label: 'Rental Partners', icon: Building2 },
@@ -52,6 +58,11 @@ const MENU_GROUPS = [
     label: 'MARKETING & SYSTEM',
     items: [
       { id: 'reviews', label: 'Reviews', icon: Star },
+      { id: 'blog', label: 'Blog & Guides', icon: BookOpen },
+      { id: 'seo', label: 'SEO Analytics', icon: BarChart3 },
+      { id: 'backlinks', label: 'Backlink Tracker', icon: Link2 },
+      { id: 'competitors', label: 'Competitor Monitor', icon: Globe },
+      { id: 'seo-plan', label: 'Monthly Reports & Plan', icon: FileText },
       { id: 'coupons', label: 'Coupons', icon: Tag },
       { id: 'notifications', label: 'Notifications', icon: Bell },
       { id: 'reports', label: 'Reports', icon: BarChart3 },
@@ -106,7 +117,7 @@ const AdminSidebar = ({
               </div>
               <div className="flex flex-col leading-tight">
                 <span className="font-black text-sm tracking-tight text-white flex items-center gap-1.5">
-                  Nepal Car Rental
+                  Nepal On Wheel
                 </span>
                 <span className="text-[10px] font-extrabold text-blue-400 tracking-wider uppercase">
                   Admin Panel

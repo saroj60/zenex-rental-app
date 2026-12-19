@@ -24,7 +24,7 @@ export default function NewsletterContactSection() {
     phone: '+977 1-4428900',
     mobile: '+977 9841892011',
     whatsapp: '+977 9815769007',
-    email: 'support@nepalcarrental.com.np',
+    email: 'support@nepalonwheel.com',
     address: 'Ward No. 3, Lazimpat (Opposite Radisson), Kathmandu, Nepal',
     hours: '24 Hours Fleet Service & Dispatch',
   };
@@ -219,7 +219,7 @@ export default function NewsletterContactSection() {
                     ) : (
                       <>
                         <Send className="w-4 h-4 text-[#0755C9]" />
-                        <span>Subscribe to Zenex Car</span>
+                        <span>Subscribe to Nepal On Wheel</span>
                       </>
                     )}
                   </button>

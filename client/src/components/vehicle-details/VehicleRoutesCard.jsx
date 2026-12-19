@@ -9,7 +9,7 @@ export default function VehicleRoutesCard({ vehicle }) {
 
   const handleBookRoute = (item) => {
     const message = [
-      `Hello Zenex Car! I'd like to book *${vehicle.name}* for the following route:`,
+      `Hello Nepal On Wheel! I'd like to book *${vehicle.name}* for the following route:`,
       `• Route: ${item.route}`,
       `• Duration: ${item.duration}`,
       `• Package Price: Rs. ${item.price.toLocaleString()}`,

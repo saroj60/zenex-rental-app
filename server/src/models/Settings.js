@@ -4,7 +4,7 @@ const settingsSchema = new mongoose.Schema(
   {
     businessName: {
       type: String,
-      default: 'Nepal Car Rental Pvt. Ltd.',
+      default: 'Nepal On Wheel Pvt. Ltd.',
     },
     tagline: {
       type: String,
@@ -16,7 +16,7 @@ const settingsSchema = new mongoose.Schema(
     },
     contactEmail: {
       type: String,
-      default: 'info@nepalcarrental.com.np',
+      default: 'info@nepalonwheel.com',
     },
     headOfficeAddress: {
       type: String,

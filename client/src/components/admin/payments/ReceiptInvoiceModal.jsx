@@ -76,7 +76,7 @@ export default function ReceiptInvoiceModal({ isOpen, onClose, payment }) {
             </span>
             <div>
               <h3 className="text-sm font-black text-slate-900">Official Payment Receipt & Tax Invoice</h3>
-              <p className="text-[11px] text-slate-500 font-semibold">Nepal Car Rental Services Pvt. Ltd.</p>
+              <p className="text-[11px] text-slate-500 font-semibold">Nepal On Wheel Services Pvt. Ltd.</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -105,13 +105,13 @@ export default function ReceiptInvoiceModal({ isOpen, onClose, payment }) {
                 <Car className="w-7 h-7" />
               </div>
               <div>
-                <h1 className="text-xl font-black text-[#10243A] tracking-tight">Nepal Car Rental</h1>
+                <h1 className="text-xl font-black text-[#10243A] tracking-tight">Nepal On Wheel</h1>
                 <p className="text-xs font-semibold text-slate-500">Government Approved Fleet Operations</p>
                 <p className="text-[11px] text-slate-400 mt-0.5">
                   PAN / VAT: <span className="font-mono font-bold text-slate-600">609821445</span> • Ward No. 3, Lazimpat, Kathmandu
                 </p>
                 <p className="text-[11px] text-slate-400">
-                  Tel: +977-1-4428900 • support@nepalcarrental.com.np
+                  Tel: +977-1-4428900 • support@nepalonwheel.com
                 </p>
               </div>
             </div>
@@ -176,7 +176,7 @@ export default function ReceiptInvoiceModal({ isOpen, onClose, payment }) {
                 <td className="py-3 font-semibold text-slate-900">
                   Rental Settlement ({payment.paymentType?.replace('_', ' ')?.toUpperCase() || 'COLLECTION'})
                   <span className="block text-[11px] text-slate-400 font-normal">
-                    {payment.notes || 'Nepal Car Rental reservation advance/payment'}
+                    {payment.notes || 'Nepal On Wheel reservation advance/payment'}
                   </span>
                 </td>
                 <td className="py-3 uppercase font-bold text-slate-600">
@@ -249,7 +249,7 @@ export default function ReceiptInvoiceModal({ isOpen, onClose, payment }) {
             </div>
 
             <div className="text-right">
-              <p className="font-bold text-[#0755C9]">For Nepal Car Rental Services Pvt. Ltd.</p>
+              <p className="font-bold text-[#0755C9]">For Nepal On Wheel Services Pvt. Ltd.</p>
               <div className="h-10 border-b border-dashed border-slate-300 w-44 ml-auto mt-4 flex items-end justify-end">
                 <span className="font-serif italic font-bold text-slate-400 text-xs">Authorized Signatory</span>
               </div>

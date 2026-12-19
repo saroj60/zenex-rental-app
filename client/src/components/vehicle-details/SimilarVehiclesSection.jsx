@@ -62,7 +62,7 @@ export default function SimilarVehiclesSection({ vehicleId, rentalType = 'with_d
               <div
                 key={v._id}
                 onClick={() => {
-                  navigate(`/cars/${v._id || v.slug}`);
+                  navigate(`/cars/${v.slug || v._id}`);
                   window.scrollTo(0, 0);
                 }}
                 className="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft hover:shadow-xl hover:border-blue-200 transition-all duration-300 flex flex-col justify-between group cursor-pointer"

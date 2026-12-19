@@ -395,7 +395,7 @@ const BookingDetailsModal = ({
             <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
               <div className="flex items-center gap-2 font-black text-xs text-white">
                 <Receipt className="w-4 h-4 text-emerald-400" />
-                <span>Nepal Car Rental Itemized Pricing Breakdown</span>
+                <span>Nepal On Wheel Itemized Pricing Breakdown</span>
               </div>
               <button
                 type="button"

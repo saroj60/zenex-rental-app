@@ -24,6 +24,7 @@ import VehicleCard from '../components/cars/VehicleCard';
 import VehicleSkeletonCard from '../components/cars/VehicleSkeletonCard';
 import BookingProcessScreen from './BookingProcessScreen';
 import CustomerFooter from '../components/customer/CustomerFooter';
+import SeoHead from '../components/common/SeoHead';
 
 export default function AvailableCarsScreen() {
   const navigate = useNavigate();
@@ -164,6 +165,12 @@ export default function AvailableCarsScreen() {
 
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between selection:bg-[#0755C9] selection:text-white">
+      <SeoHead
+        title="Explore Rental Cars in Nepal | Self Drive, Jeep & SUV Fleet — Nepal On Wheel"
+        description="Browse our full fleet of rental cars in Nepal: hatchbacks, sedans, 4WD jeeps, SUVs, EVs, and vans for self drive or with driver across Kathmandu, Pokhara, and Chitwan."
+        canonicalPath="/cars"
+        keywords="Car Rental in Nepal, SUV Rental Nepal, Jeep Rental Nepal, Self Drive Car Rental Nepal, Car Rental with Driver Nepal, EV Car Rental Kathmandu"
+      />
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 w-full flex-1">
         

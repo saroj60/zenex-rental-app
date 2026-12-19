@@ -239,7 +239,7 @@ export default function CarSearchWidget({ className = '' }) {
     const tripLabel = tripType === 'intercity' ? 'Intercity' : 'Round Trip';
     const route = getRoutePricing(pickupInput || pickupLocation, dropoffInput || dropoffLocation);
     const lines = [
-      'Hello Zenex Car, I would like to inquire/book:',
+      'Hello Nepal On Wheel, I would like to inquire/book:',
       '',
       `Mode: ${modeLabel} (${tripLabel})`,
       `Pickup: ${pickupInput || pickupLocation} on ${startDate} at ${pickupTime}`,

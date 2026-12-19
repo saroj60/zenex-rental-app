@@ -1,0 +1,59 @@
+# Nepal On Wheel
+
+> Car rental and vehicle booking service in Nepal offering self-drive cars, jeep and 4WD SUV rental, chauffeur-driven rides, intercity transfers, and Kathmandu airport pickup across major Nepalese cities.
+
+Website: https://nepalonwheel.com/
+Support Email: support@nepalonwheel.com
+Phone / WhatsApp: +977 9815769007
+
+## Core Services
+
+- [Explore Full Fleet](https://nepalonwheel.com/cars): Hatchbacks, sedans, electric vehicles (EVs), SUVs, 4WD jeeps, and group vans (Toyota Hiace).
+- [Self Drive Car Rental Nepal](https://nepalonwheel.com/cars?rentalType=self_drive): Insured self-drive rentals with transparent daily, weekly, and monthly NPR pricing.
+- [Car Rental with Driver Nepal](https://nepalonwheel.com/cars?rentalType=with_driver): Experienced, licensed local chauffeurs for city commutes, highways, and mountain routes.
+- [Jeep & SUV Rental Nepal](https://nepalonwheel.com/cars?category=suv): High-clearance SUVs and 4x4 vehicles suitable for Pokhara, Chitwan, Nagarkot, and Mustang routes.
+- [Kathmandu Airport Transfer (TIA)](https://nepalonwheel.com/occasions/airport-transfer): 24/7 pickup and drop-off at Tribhuvan International Airport.
+
+## Pricing Overview (NPR)
+
+- Indicative daily rental range: NPR 3,800 to NPR 16,500 per day depending on vehicle category, season, duration, and driver option.
+- Payment methods supported: eSewa, Khalti, Fonepay, and counter cash.
+
+## Primary Service Locations
+
+- [Car Rental in Kathmandu](https://nepalonwheel.com/car-rental-kathmandu)
+- [Car Rental in Lalitpur](https://nepalonwheel.com/car-rental-lalitpur)
+- [Car Rental in Bhaktapur](https://nepalonwheel.com/car-rental-bhaktapur)
+- [Car Rental in Pokhara](https://nepalonwheel.com/car-rental-pokhara)
+- [Car Rental in Chitwan](https://nepalonwheel.com/car-rental-chitwan)
+- [Car Rental in Lumbini](https://nepalonwheel.com/car-rental-lumbini)
+- [Car Rental in Biratnagar](https://nepalonwheel.com/car-rental-biratnagar)
+- [Car Rental in Mustang (Jomsom)](https://nepalonwheel.com/car-rental-mustang)
+- [Car Rental in Janakpur](https://nepalonwheel.com/car-rental-janakpur)
+- [Car Rental in Birgunj](https://nepalonwheel.com/car-rental-birgunj)
+
+## Travel Guides & Blog
+
+- [Blog & Travel Guides](https://nepalonwheel.com/blog)
+- [Complete Guide to Car Rental in Nepal](https://nepalonwheel.com/blog/complete-guide-to-car-rental-in-nepal)
+- [Best Car Rental Services in Kathmandu](https://nepalonwheel.com/blog/best-car-rental-services-in-kathmandu)
+- [Self Drive Car Rental in Nepal](https://nepalonwheel.com/blog/self-drive-car-rental-in-nepal)
+- [Kathmandu to Pokhara Road Trip Guide](https://nepalonwheel.com/blog/kathmandu-to-pokhara-road-trip-guide)
+- [Best Vehicles for Travelling in Nepal](https://nepalonwheel.com/blog/best-vehicles-for-travelling-in-nepal)
+- [Jeep Rental for Nepal Mountain Trips](https://nepalonwheel.com/blog/jeep-rental-for-nepal-mountain-trips)
+- [Car Rental with Driver in Nepal](https://nepalonwheel.com/blog/car-rental-with-driver-in-nepal)
+- [Kathmandu Airport Pickup and Drop Guide](https://nepalonwheel.com/blog/kathmandu-airport-pickup-and-drop-guide)
+- [Car Rental Prices in Nepal: Complete Guide](https://nepalonwheel.com/blog/car-rental-prices-in-nepal-complete-guide)
+- [Documents Required to Rent a Car in Nepal](https://nepalonwheel.com/blog/documents-required-to-rent-a-car-in-nepal)
+- [Best Road Trip Destinations in Nepal](https://nepalonwheel.com/blog/best-road-trip-destinations-in-nepal)
+- [SUV vs Sedan: Which Vehicle Should You Rent in Nepal?](https://nepalonwheel.com/blog/suv-vs-sedan-which-vehicle-to-rent-in-nepal)
+
+## Key Information Pages
+
+- [About Nepal On Wheel](https://nepalonwheel.com/about)
+- [How It Works](https://nepalonwheel.com/how-it-works)
+- [Frequently Asked Questions](https://nepalonwheel.com/faq)
+- [Contact Us](https://nepalonwheel.com/contact)
+- [Terms & Conditions](https://nepalonwheel.com/terms)
+- [Privacy Policy](https://nepalonwheel.com/privacy)
+- [Cancellation & Refund Policy](https://nepalonwheel.com/cancellation-policy)

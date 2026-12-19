@@ -4,7 +4,7 @@ import { Home, Car, Phone } from 'lucide-react';
 import WhatsAppIcon from '../common/WhatsAppIcon';
 
 const WHATSAPP_URL =
-  'https://wa.me/9779815769007?text=Hello%20Zenex%20Car%2C%20I%20would%20like%20to%20inquire%20about%20renting%20a%20car.';
+  'https://wa.me/9779815769007?text=Hello%20Nepal%20On%20Wheel%2C%20I%20would%20like%20to%20inquire%20about%20renting%20a%20car.';
 
 const BottomNavigation = () => {
   const location = useLocation();

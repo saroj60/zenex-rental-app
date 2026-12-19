@@ -11,6 +11,7 @@ import {
 import { OCCASION_BLOGS, OCCASION_IMAGES } from '../constants/occasionBlogsData';
 import WhatsAppIcon from '../components/common/WhatsAppIcon';
 import { WHATSAPP_NUMBER } from '../utils/whatsappBooking';
+import { applySeo, removeSeoJsonLd, SITE_URL } from '../utils/seo';
 import CustomerFooter from '../components/customer/CustomerFooter';
 
 export default function OccasionBlogPage() {
@@ -21,55 +22,54 @@ export default function OccasionBlogPage() {
   const heroImage = OCCASION_IMAGES[blog.id] || '/occasions/wedding.png';
 
   useEffect(() => {
-    document.title = blog.seoTitle;
-
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', blog.metaDescription);
-
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', blog.seoTitle);
-
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', blog.metaDescription);
-
-    const schemaId = 'occasion-blog-jsonld';
-    let script = document.getElementById(schemaId);
-    if (!script) {
-      script = document.createElement('script');
-      script.id = schemaId;
-      script.type = 'application/ld+json';
-      document.head.appendChild(script);
-    }
-
-    script.textContent = JSON.stringify([
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: blog.title,
-        description: blog.metaDescription,
-        author: { '@type': 'Organization', name: 'Zenex Car' },
-        publisher: { '@type': 'Organization', name: 'Zenex Car' },
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: blog.faqs.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
-    ]);
+    const canonicalPath = `/occasions/${blog.id}`;
+    applySeo({
+      title: blog.seoTitle,
+      description: blog.metaDescription,
+      canonicalPath,
+      image: heroImage,
+      type: 'article',
+      jsonLdId: 'occasion-blog-jsonld',
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: blog.title,
+          description: blog.metaDescription,
+          image: `${SITE_URL}${heroImage}`,
+          url: `${SITE_URL}${canonicalPath}`,
+          author: { '@type': 'Organization', name: 'Nepal On Wheel' },
+          publisher: { '@type': 'Organization', name: 'Nepal On Wheel' },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+            { '@type': 'ListItem', position: 2, name: 'Occasions', item: `${SITE_URL}/cars` },
+            { '@type': 'ListItem', position: 3, name: blog.title, item: `${SITE_URL}${canonicalPath}` },
+          ],
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: blog.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      ],
+    });
 
     window.scrollTo(0, 0);
     return () => {
-      const existing = document.getElementById(schemaId);
-      if (existing) existing.remove();
+      removeSeoJsonLd('occasion-blog-jsonld');
     };
-  }, [blog]);
+  }, [blog, heroImage]);
 
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hello Zenex Car, I read your guide on "${blog.title}" and would like to book a car.`
+    `Hello Nepal On Wheel, I read your guide on "${blog.title}" and would like to book a car.`
   )}`;
 
   const otherBlogs = Object.values(OCCASION_BLOGS)
@@ -101,7 +101,7 @@ export default function OccasionBlogPage() {
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold text-sky-200">
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 border border-white/15">
               <BookOpen className="w-3.5 h-3.5 text-sky-400" />
-              Zenex Car Travel &amp; Rental Guide
+              Nepal On Wheel Travel &amp; Rental Guide
             </span>
             <span className="inline-flex items-center gap-1">
               <Clock className="w-3.5 h-3.5" />
@@ -164,7 +164,7 @@ export default function OccasionBlogPage() {
           {/* Recommended Fleet */}
           <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 border border-blue-100 space-y-2.5">
             <h3 className="text-xs font-black uppercase tracking-wider text-[#0755C9]">
-              Recommended Zenex Car Fleet
+              Recommended Nepal On Wheel Fleet
             </h3>
             <div className="flex flex-wrap gap-2">
               {blog.recommendedFleet.map((car) => (

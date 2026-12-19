@@ -157,7 +157,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="customer@nepalcarrental.com"
+                placeholder="customer@nepalonwheel.com"
                 className="w-full pl-9 pr-3 py-2.5 text-xs font-medium border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
               />
             </div>

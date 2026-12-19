@@ -1349,7 +1349,7 @@ export const BookingDetailModal = ({ isOpen, booking, onClose, onUpdateStatus })
               <span className="font-black text-lg text-[#0755C9]">{booking.bookingId || '#NCR-10458'}</span>
               <span className="text-xs font-bold text-slate-400">Order Details</span>
             </div>
-            <p className="text-[11px] text-slate-500 font-semibold">Nepal Car Rental Reservation</p>
+            <p className="text-[11px] text-slate-500 font-semibold">Nepal On Wheel Reservation</p>
           </div>
           <button type="button" onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-800 rounded-lg">
             <X className="w-5 h-5" />

@@ -365,7 +365,7 @@ export default function CustomerDashboardScreen() {
     },
     {
       q: 'What should I do if the vehicle suffers a puncture or breakdown?',
-      a: 'All Nepal Car Rental vehicles include 24/7 highway breakdown assistance. Contact our emergency dispatch desk immediately. We have certified service mechanics in Kathmandu, Pokhara, Chitwan, and major highway points.',
+      a: 'All Nepal On Wheel vehicles include 24/7 highway breakdown assistance. Contact our emergency dispatch desk immediately. We have certified service mechanics in Kathmandu, Pokhara, Chitwan, and major highway points.',
     },
     {
       q: 'Can I take the rental vehicle to high-altitude routes like Mustang or Manang?',
@@ -1461,8 +1461,8 @@ export default function CustomerDashboardScreen() {
                   <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-xs space-y-1">
                     <Mail className="w-4 h-4 text-slate-600" />
                     <p className="font-bold text-slate-900">Official Email</p>
-                    <a href="mailto:support@nepalcarrental.com" className="text-slate-600 font-mono block truncate">
-                      support@nepalcarrental.com
+                    <a href="mailto:support@nepalonwheel.com" className="text-slate-600 font-mono block truncate">
+                      support@nepalonwheel.com
                     </a>
                   </div>
                 </div>

@@ -12,7 +12,7 @@ const VehicleCard = ({ vehicle }) => {
   const price = rentalType === 'self_drive' ? vehicle.pricing.dailySelfDrive : vehicle.pricing.dailyWithDriver;
 
   const handleCardClick = () => {
-    navigate(`/cars/${vehicle._id}`);
+    navigate(`/cars/${vehicle.slug || vehicle._id}`);
   };
 
   const handleFavClick = (e) => {

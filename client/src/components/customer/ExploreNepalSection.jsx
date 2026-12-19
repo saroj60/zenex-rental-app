@@ -141,8 +141,9 @@ export default function ExploreNepalSection() {
               <div className="relative h-56 overflow-hidden">
                 <img
                   src={d.image}
-                  alt={d.name}
+                  alt={`${d.name} road trip destination in Nepal`}
                   loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                   onError={(e) => {
                     e.target.src = d.fallbackImage || 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80';
