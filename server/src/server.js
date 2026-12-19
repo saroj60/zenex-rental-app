@@ -82,15 +82,17 @@ app.use(errorHandler);
 app.listen(PORT, () => {
   console.log(`🚀 Nepal On Wheel Server running on port ${PORT}`);
 
-  // Run one non-blocking SEO audit on startup and schedule periodic checks
+  // Run one non-blocking SEO audit shortly after startup and schedule periodic checks
   const intervalMinutes = Number(process.env.SEO_AUDIT_INTERVAL_MINUTES || 360);
   if (intervalMinutes > 0) {
-    try {
-      const report = runSeoAudit();
-      console.log(`🔎 SEO Audit completed — Score: ${report.score}/100 (${report.criticalCount} critical, ${report.warningCount} warnings)`);
-    } catch (err) {
-      console.error('SEO startup audit error:', err.message);
-    }
+    setTimeout(() => {
+      try {
+        const report = runSeoAudit();
+        console.log(`🔎 SEO Audit completed — Score: ${report.score}/100 (${report.criticalCount} critical, ${report.warningCount} warnings)`);
+      } catch (err) {
+        console.error('SEO startup audit error:', err.message);
+      }
+    }, 2000).unref();
     setInterval(() => {
       try {
         runSeoAudit();
