@@ -8,6 +8,7 @@
     "server": "cd server && npm start",
     "client": "cd client && npm run dev",
     "build": "cd server && npm install --omit=dev && cd ../client && npm install --include=dev && npm run build",
-    "build:client": "cd server && npm install --omit=dev && cd ../client && npm install --include=dev && npm run build"
+    "build:client": "cd server && npm install --omit=dev && cd ../client && npm install --include=dev && npm run build",
+    "postinstall": "npm run build"
   }
 }
