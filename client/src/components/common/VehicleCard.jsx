@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { Star, Heart, User, Snowflake } from 'lucide-react';
 import { useBooking } from '../../context/BookingContext';
 import CarIllustrations from './CarIllustrations';
+import WhatsAppIcon from './WhatsAppIcon';
+import { WHATSAPP_NUMBER } from '../../utils/whatsappBooking';
+import { trackWhatsAppClick } from '../../utils/analytics';
 
 const VehicleCard = ({ vehicle }) => {
   const navigate = useNavigate();
@@ -91,6 +94,23 @@ const VehicleCard = ({ vehicle }) => {
                 AC
               </span>
             )}
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                `Hello Nepal On Wheel, I'd like to inquire about ${vehicle.name} (NPR ${price?.toLocaleString()}/day).`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                e.stopPropagation();
+                trackWhatsAppClick('common_vehicle_card', vehicle.name);
+              }}
+              aria-label={`Inquire about ${vehicle.name} on WhatsApp`}
+              title="Inquire on WhatsApp"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition-colors"
+            >
+              <WhatsAppIcon className="w-3 h-3 shrink-0" />
+              <span>WhatsApp</span>
+            </a>
           </div>
         </div>
       </div>

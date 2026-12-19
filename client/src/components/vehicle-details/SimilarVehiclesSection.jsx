@@ -9,6 +9,9 @@ import {
   Loader2
 } from 'lucide-react';
 import { getSimilarVehicles } from '../../constants/vehiclesData';
+import WhatsAppIcon from '../common/WhatsAppIcon';
+import { WHATSAPP_NUMBER } from '../../utils/whatsappBooking';
+import { trackWhatsAppClick } from '../../utils/analytics';
 
 export default function SimilarVehiclesSection({ vehicleId, rentalType = 'with_driver' }) {
   const navigate = useNavigate();
@@ -112,12 +115,30 @@ export default function SimilarVehiclesSection({ vehicleId, rentalType = 'with_d
                       </span>
                     </div>
 
-                    <button
-                      type="button"
-                      className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#0755C9] group-hover:bg-[#0755C9] group-hover:text-white font-extrabold text-[11px] transition-colors"
-                    >
-                      View
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <a
+                        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                          `Hello Nepal On Wheel, I'd like to inquire about ${v.name} (NPR ${dailyPrice.toLocaleString()}/day).`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          trackWhatsAppClick('similar_vehicle_card', v.name);
+                        }}
+                        aria-label={`Inquire about ${v.name} on WhatsApp`}
+                        title="Inquire on WhatsApp"
+                        className="p-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white transition-colors"
+                      >
+                        <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                      </a>
+                      <button
+                        type="button"
+                        className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#0755C9] group-hover:bg-[#0755C9] group-hover:text-white font-extrabold text-[11px] transition-colors"
+                      >
+                        View
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
