@@ -79,7 +79,7 @@ const BookingProcessScreen = ({ vehicle, onClose }) => {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-xs">
       <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-100 overflow-hidden max-h-[92vh] flex flex-col">
         {/* Header */}
-        <div className="px-5 py-4 bg-gradient-to-r from-[#0E1F33] to-[#10243A] text-white flex items-center justify-between gap-3">
+        <div className="px-5 py-4 bg-gradient-to-r from-[#071E30] to-[#0A2A43] text-white flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src={vehicle?.images?.[0] || '/cars/creta.png'}
@@ -123,7 +123,7 @@ const BookingProcessScreen = ({ vehicle, onClose }) => {
                 onClick={() => setRentalType('self_drive')}
                 className={`py-2.5 px-3 rounded-xl border text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   rentalType === 'self_drive'
-                    ? 'bg-[#0755C9] text-white border-[#0755C9] shadow-sm'
+                    ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-sm'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                 }`}
               >
@@ -135,7 +135,7 @@ const BookingProcessScreen = ({ vehicle, onClose }) => {
                 onClick={() => setRentalType('with_driver')}
                 className={`py-2.5 px-3 rounded-xl border text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                   rentalType === 'with_driver'
-                    ? 'bg-[#0755C9] text-white border-[#0755C9] shadow-sm'
+                    ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-sm'
                     : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                 }`}
               >
@@ -149,13 +149,13 @@ const BookingProcessScreen = ({ vehicle, onClose }) => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1">
-                <MapPin className="w-3.5 h-3.5 text-[#0755C9]" />
+                <MapPin className="w-3.5 h-3.5 text-[#EA580C]" />
                 <span>Pickup Location</span>
               </label>
               <select
                 value={pickupLocation}
                 onChange={(e) => setPickupLocation(e.target.value)}
-                className="w-full px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
               >
                 {NEPAL_CITIES.map((city) => (
                   <option key={city} value={city}>
@@ -173,7 +173,7 @@ const BookingProcessScreen = ({ vehicle, onClose }) => {
               <select
                 value={dropoffLocation}
                 onChange={(e) => setDropoffLocation(e.target.value)}
-                className="w-full px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
               >
                 {NEPAL_CITIES.map((city) => (
                   <option key={city} value={city}>
@@ -188,7 +188,7 @@ const BookingProcessScreen = ({ vehicle, onClose }) => {
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1">
-                <Calendar className="w-3.5 h-3.5 text-[#0755C9]" />
+                <Calendar className="w-3.5 h-3.5 text-[#EA580C]" />
                 <span>Pickup Date</span>
               </label>
               <input
@@ -196,19 +196,19 @@ const BookingProcessScreen = ({ vehicle, onClose }) => {
                 min={todayStr}
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full px-3 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
               />
             </div>
 
             <div>
               <label className="flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1">
-                <Clock className="w-3.5 h-3.5 text-[#0755C9]" />
+                <Clock className="w-3.5 h-3.5 text-[#EA580C]" />
                 <span>Pickup Time</span>
               </label>
               <select
                 value={pickupTime}
                 onChange={(e) => setPickupTime(e.target.value)}
-                className="w-full px-3 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
               >
                 {BOOKING_TIME_OPTIONS.map((t) => (
                   <option key={t} value={t}>
@@ -228,7 +228,7 @@ const BookingProcessScreen = ({ vehicle, onClose }) => {
                 min={startDate || todayStr}
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full px-3 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
               />
             </div>
 
@@ -240,7 +240,7 @@ const BookingProcessScreen = ({ vehicle, onClose }) => {
               <select
                 value={returnTime}
                 onChange={(e) => setReturnTime(e.target.value)}
-                className="w-full px-3 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
               >
                 {BOOKING_TIME_OPTIONS.map((t) => (
                   <option key={t} value={t}>
@@ -271,7 +271,7 @@ const BookingProcessScreen = ({ vehicle, onClose }) => {
             )}
             <div className="pt-2 border-t border-slate-200 flex justify-between items-baseline">
               <span className="font-black text-slate-900 text-sm">Estimated Total</span>
-              <span className="text-lg font-black text-[#0755C9] font-mono">
+              <span className="text-lg font-black text-[#EA580C] font-mono">
                 NPR {totalPrice.toLocaleString()}
               </span>
             </div>

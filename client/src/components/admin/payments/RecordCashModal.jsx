@@ -183,14 +183,14 @@ export default function RecordCashModal({ isOpen, onClose, onSuccess, initialBoo
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by Booking ID, customer name, vehicle or phone..."
-                    className="w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                    className="w-full pl-9 pr-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
                   />
                 </div>
 
                 <div className="max-h-48 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50/50">
                   {loadingBookings ? (
                     <div className="p-4 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin text-[#0755C9]" /> Loading active bookings...
+                      <Loader2 className="w-4 h-4 animate-spin text-[#EA580C]" /> Loading active bookings...
                     </div>
                   ) : filteredBookings.length === 0 ? (
                     <div className="p-4 text-center text-xs text-slate-400">
@@ -205,7 +205,7 @@ export default function RecordCashModal({ isOpen, onClose, onSuccess, initialBoo
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-mono font-black text-xs text-[#0755C9]">
+                            <span className="font-mono font-black text-xs text-[#EA580C]">
                               {b.bookingId || `#${b._id?.slice(-6)}`}
                             </span>
                             <span className="text-xs font-bold text-slate-800">
@@ -296,7 +296,7 @@ export default function RecordCashModal({ isOpen, onClose, onSuccess, initialBoo
               <select
                 value={formData.paymentType}
                 onChange={(e) => setFormData({ ...formData, paymentType: e.target.value })}
-                className="w-full px-3 py-2 text-xs font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2 text-xs font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
               >
                 <option value="remaining">Remaining Balance</option>
                 <option value="advance">Advance Payment</option>
@@ -317,7 +317,7 @@ export default function RecordCashModal({ isOpen, onClose, onSuccess, initialBoo
                 value={formData.paymentReference}
                 onChange={(e) => setFormData({ ...formData, paymentReference: e.target.value })}
                 placeholder="e.g. CSH-KTM-2026-09"
-                className="w-full px-3 py-2 text-xs font-mono font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2 text-xs font-mono font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
               />
             </div>
 
@@ -330,7 +330,7 @@ export default function RecordCashModal({ isOpen, onClose, onSuccess, initialBoo
                 value={formData.receivedBy}
                 onChange={(e) => setFormData({ ...formData, receivedBy: e.target.value })}
                 placeholder="Cashier full name"
-                className="w-full px-3 py-2 text-xs font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2 text-xs font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
               />
             </div>
           </div>
@@ -345,7 +345,7 @@ export default function RecordCashModal({ isOpen, onClose, onSuccess, initialBoo
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
               placeholder="e.g. Collected NPR 5,000 in cash during key handover at Tribhuvan Airport depot."
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none resize-none"
+              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none resize-none"
             />
           </div>
 

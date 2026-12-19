@@ -121,7 +121,7 @@ const DriverProfileModal = ({
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-black text-slate-900">{driver.name}</h2>
-                <span className="font-mono text-xs font-bold text-[#0755C9] bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
+                <span className="font-mono text-xs font-bold text-[#EA580C] bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
                   {driver.driverId}
                 </span>
 
@@ -162,7 +162,7 @@ const DriverProfileModal = ({
             onClick={() => setActiveTab('overview')}
             className={`pb-2.5 px-3 font-bold border-b-2 transition-all ${
               activeTab === 'overview'
-                ? 'border-[#0755C9] text-[#0755C9]'
+                ? 'border-[#EA580C] text-[#EA580C]'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -173,13 +173,13 @@ const DriverProfileModal = ({
             onClick={() => setActiveTab('trips')}
             className={`pb-2.5 px-3 font-bold border-b-2 transition-all flex items-center gap-1.5 ${
               activeTab === 'trips'
-                ? 'border-[#0755C9] text-[#0755C9]'
+                ? 'border-[#EA580C] text-[#EA580C]'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
             <span>Trip History</span>
             {tripData?.summary?.totalTrips > 0 && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-blue-50 text-[#0755C9] font-black">
+              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-blue-50 text-[#EA580C] font-black">
                 {tripData.summary.totalTrips}
               </span>
             )}
@@ -189,7 +189,7 @@ const DriverProfileModal = ({
             onClick={() => setActiveTab('documents')}
             className={`pb-2.5 px-3 font-bold border-b-2 transition-all flex items-center gap-1.5 ${
               activeTab === 'documents'
-                ? 'border-[#0755C9] text-[#0755C9]'
+                ? 'border-[#EA580C] text-[#EA580C]'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -213,7 +213,7 @@ const DriverProfileModal = ({
                 <div className="flex items-center gap-2">
                   <PlayCircle className="w-4 h-4 text-indigo-600 shrink-0" />
                   <strong className="text-xs">Current Active Assignment:</strong>
-                  <span className="font-mono font-black text-[#0755C9]">
+                  <span className="font-mono font-black text-[#EA580C]">
                     #{driver.currentBooking.bookingId || 'NCR Trip'}
                   </span>
                   <span className="text-[9px] font-black uppercase px-2 py-0.2 rounded-full bg-indigo-200 text-indigo-800">
@@ -236,7 +236,7 @@ const DriverProfileModal = ({
                 <button
                   type="button"
                   onClick={() => onAssignTrip(driver)}
-                  className="px-3 py-1.5 bg-[#0755C9] hover:bg-[#053e94] text-white rounded-xl text-xs font-bold transition-colors"
+                  className="px-3 py-1.5 bg-[#EA580C] hover:bg-[#053e94] text-white rounded-xl text-xs font-bold transition-colors"
                 >
                   Reassign Trip
                 </button>
@@ -296,7 +296,7 @@ const DriverProfileModal = ({
                 {/* Personal Information */}
                 <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-100 space-y-2.5">
                   <div className="flex items-center gap-2 font-black text-slate-900 text-xs">
-                    <User className="w-4 h-4 text-[#0755C9]" />
+                    <User className="w-4 h-4 text-[#EA580C]" />
                     <span>Personal Details</span>
                   </div>
 
@@ -344,7 +344,7 @@ const DriverProfileModal = ({
                 <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-100 space-y-2.5">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 font-black text-slate-900 text-xs">
-                      <ShieldCheck className="w-4 h-4 text-[#0755C9]" />
+                      <ShieldCheck className="w-4 h-4 text-[#EA580C]" />
                       <span>Licence & Vehicle Summary</span>
                     </div>
                     <span
@@ -390,7 +390,7 @@ const DriverProfileModal = ({
                     </span>
                     {driver.assignedVehicle ? (
                       <div className="flex items-center gap-2 bg-white p-2 rounded-xl border border-slate-200">
-                        <Car className="w-4 h-4 text-[#0755C9]" />
+                        <Car className="w-4 h-4 text-[#EA580C]" />
                         <span className="font-bold text-slate-800">{driver.assignedVehicle.name}</span>
                         <span className="font-mono text-[10px] text-slate-500">
                           ({driver.assignedVehicle.registrationNumber})
@@ -436,7 +436,7 @@ const DriverProfileModal = ({
                   onClick={() => setTripFilter('ongoing')}
                   className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
                     tripFilter === 'ongoing'
-                      ? 'bg-[#0755C9] text-white'
+                      ? 'bg-[#EA580C] text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -468,7 +468,7 @@ const DriverProfileModal = ({
 
               {loadingTrips ? (
                 <div className="text-center py-8">
-                  <div className="w-6 h-6 border-2 border-[#0755C9] border-t-transparent rounded-full animate-spin mx-auto" />
+                  <div className="w-6 h-6 border-2 border-[#EA580C] border-t-transparent rounded-full animate-spin mx-auto" />
                   <p className="text-xs text-slate-400 mt-2">Loading trip history...</p>
                 </div>
               ) : filteredTrips.length === 0 ? (
@@ -486,7 +486,7 @@ const DriverProfileModal = ({
                     >
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-black text-[#0755C9]">
+                          <span className="font-mono font-black text-[#EA580C]">
                             {trip.bookingId}
                           </span>
                           <span className="font-bold text-slate-900">
@@ -611,7 +611,7 @@ const DriverProfileModal = ({
               <button
                 type="button"
                 onClick={() => onAssignTrip(driver)}
-                className="px-4 py-2 bg-[#0755C9] hover:bg-[#053e94] text-white rounded-xl text-xs font-black shadow-md shadow-blue-500/20 transition-colors"
+                className="px-4 py-2 bg-[#EA580C] hover:bg-[#053e94] text-white rounded-xl text-xs font-black shadow-md shadow-blue-500/20 transition-colors"
               >
                 Assign Trip
               </button>

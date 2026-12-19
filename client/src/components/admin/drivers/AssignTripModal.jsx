@@ -109,7 +109,7 @@ const AssignTripModal = ({ driver, onClose, onAssigned }) => {
 
           {loading ? (
             <div className="py-8 text-center text-slate-400">
-              <div className="w-6 h-6 border-2 border-[#0755C9] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+              <div className="w-6 h-6 border-2 border-[#EA580C] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
               <span>Loading confirmed bookings...</span>
             </div>
           ) : bookings.length === 0 ? (
@@ -131,7 +131,7 @@ const AssignTripModal = ({ driver, onClose, onAssigned }) => {
                     key={b._id}
                     className={`flex items-start justify-between p-3.5 rounded-2xl border transition-all cursor-pointer ${
                       isSelected
-                        ? 'border-[#0755C9] bg-blue-50/50 ring-2 ring-blue-500/20'
+                        ? 'border-[#EA580C] bg-blue-50/50 ring-2 ring-blue-500/20'
                         : isCurrentDriver
                         ? 'border-emerald-200 bg-emerald-50/40'
                         : 'border-slate-200 hover:border-slate-300 bg-white'
@@ -144,11 +144,11 @@ const AssignTripModal = ({ driver, onClose, onAssigned }) => {
                         value={b._id}
                         checked={isSelected}
                         onChange={() => setSelectedBookingId(b._id)}
-                        className="mt-1 text-[#0755C9] focus:ring-[#0755C9]"
+                        className="mt-1 text-[#EA580C] focus:ring-[#EA580C]"
                       />
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono font-black text-[#0755C9]">
+                          <span className="font-mono font-black text-[#EA580C]">
                             {b.bookingId}
                           </span>
                           <span className="font-bold text-slate-900">
@@ -202,7 +202,7 @@ const AssignTripModal = ({ driver, onClose, onAssigned }) => {
             <button
               type="submit"
               disabled={!selectedBookingId || submitting}
-              className="px-5 py-2 bg-[#0755C9] hover:bg-[#053e94] text-white rounded-xl text-xs font-black shadow-md disabled:opacity-50 transition-colors"
+              className="px-5 py-2 bg-[#EA580C] hover:bg-[#053e94] text-white rounded-xl text-xs font-black shadow-md disabled:opacity-50 transition-colors"
             >
               {submitting ? 'Dispatching...' : 'Confirm Trip Assignment'}
             </button>

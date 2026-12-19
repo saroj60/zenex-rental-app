@@ -19,7 +19,7 @@ export default function HowItWorksSection() {
       title: 'Search Your Car',
       description: 'Select your preferred pickup location in Kathmandu, Pokhara, or airport depot, and choose your travel dates and times.',
       icon: Search,
-      color: 'bg-blue-50 text-[#0755C9] border-blue-200',
+      color: 'bg-blue-50 text-[#EA580C] border-blue-200',
     },
     {
       number: '02',
@@ -50,11 +50,11 @@ export default function HowItWorksSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0755C9] text-xs font-black uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#EA580C] text-xs font-black uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Simple 4-Step Process</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#10243A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#0A2A43] tracking-tight">
             How Nepal On Wheel Works
           </h2>
           <p className="text-slate-500 text-sm sm:text-base font-medium">
@@ -81,11 +81,11 @@ export default function HowItWorksSection() {
                     <Icon className="w-6 h-6 stroke-[2.2]" />
                   </div>
 
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#0755C9] block mb-1">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-[#EA580C] block mb-1">
                     Step {idx + 1}
                   </span>
 
-                  <h3 className="text-lg font-black text-[#10243A] mb-2 group-hover:text-[#0755C9] transition-colors">
+                  <h3 className="text-lg font-black text-[#0A2A43] mb-2 group-hover:text-[#EA580C] transition-colors">
                     {step.title}
                   </h3>
 
@@ -104,7 +104,7 @@ export default function HowItWorksSection() {
         </div>
 
         {/* Bottom CTA Banner */}
-        <div className="mt-14 p-8 rounded-3xl bg-gradient-to-r from-[#10243A] to-[#0755C9] text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl shadow-blue-900/10">
+        <div className="mt-14 p-8 rounded-3xl bg-gradient-to-r from-[#0A2A43] to-[#EA580C] text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl shadow-blue-900/10">
           <div>
             <h4 className="text-xl font-black tracking-tight">Ready to start your road trip?</h4>
             <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1">
@@ -115,7 +115,7 @@ export default function HowItWorksSection() {
           <button
             type="button"
             onClick={() => navigate('/cars')}
-            className="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-[#0755C9] font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 flex-shrink-0 cursor-pointer"
+            className="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-[#EA580C] font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 flex-shrink-0 cursor-pointer"
           >
             <span>Browse All Available Vehicles</span>
             <ArrowRight className="w-4 h-4" />

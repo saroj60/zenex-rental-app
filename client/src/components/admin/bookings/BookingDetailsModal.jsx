@@ -77,7 +77,7 @@ const BookingDetailsModal = ({
         {/* Modal Header */}
         <div className="px-6 py-4.5 bg-slate-50/80 border-b border-slate-100 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#0755C9] text-white flex items-center justify-center shadow-md shadow-blue-500/20 font-mono font-black text-sm">
+            <div className="w-10 h-10 rounded-2xl bg-[#EA580C] text-white flex items-center justify-center shadow-md shadow-blue-500/20 font-mono font-black text-sm">
               NCR
             </div>
             <div>
@@ -156,7 +156,7 @@ const BookingDetailsModal = ({
             <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-100 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 font-black text-slate-900 text-xs">
-                  <User className="w-4 h-4 text-[#0755C9]" />
+                  <User className="w-4 h-4 text-[#EA580C]" />
                   <span>Customer Information</span>
                 </div>
                 <span className="flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
@@ -176,7 +176,7 @@ const BookingDetailsModal = ({
                   <span className="text-slate-400">Phone Number:</span>
                   <a
                     href={`tel:${customer.phone || ''}`}
-                    className="font-mono font-bold text-[#0755C9] hover:underline"
+                    className="font-mono font-bold text-[#EA580C] hover:underline"
                   >
                     {customer.phone || booking.customer?.phone || 'N/A'}
                   </a>
@@ -208,13 +208,13 @@ const BookingDetailsModal = ({
             <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-100 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 font-black text-slate-900 text-xs">
-                  <Car className="w-4 h-4 text-[#0755C9]" />
+                  <Car className="w-4 h-4 text-[#EA580C]" />
                   <span>Vehicle Information</span>
                 </div>
                 <button
                   type="button"
                   onClick={onAssignVehicle}
-                  className="text-[10px] font-black text-[#0755C9] hover:underline bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200"
+                  className="text-[10px] font-black text-[#EA580C] hover:underline bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200"
                 >
                   Change Vehicle
                 </button>
@@ -265,7 +265,7 @@ const BookingDetailsModal = ({
             {/* 3. TRIP & ROUTE SCHEDULE */}
             <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-100 space-y-3">
               <div className="flex items-center gap-2 font-black text-slate-900 text-xs">
-                <Calendar className="w-4 h-4 text-[#0755C9]" />
+                <Calendar className="w-4 h-4 text-[#EA580C]" />
                 <span>Trip & Route Schedule</span>
               </div>
 
@@ -302,7 +302,7 @@ const BookingDetailsModal = ({
 
                 <div className="flex justify-between items-center pt-1.5 border-t border-slate-200/60 font-semibold">
                   <span className="text-slate-500">Duration:</span>
-                  <span className="font-black text-[#0755C9]">
+                  <span className="font-black text-[#EA580C]">
                     {booking.durationDays || 1} {booking.durationDays === 1 ? 'Day' : 'Days'}
                   </span>
                 </div>
@@ -320,14 +320,14 @@ const BookingDetailsModal = ({
             <div className="p-4 rounded-2xl bg-slate-50/70 border border-slate-100 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 font-black text-slate-900 text-xs">
-                  <UserCheck className="w-4 h-4 text-[#0755C9]" />
+                  <UserCheck className="w-4 h-4 text-[#EA580C]" />
                   <span>Assigned Driver</span>
                 </div>
                 {booking.rentalType === 'with_driver' && (
                   <button
                     type="button"
                     onClick={onAssignDriver}
-                    className="text-[10px] font-black text-[#0755C9] hover:underline bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200"
+                    className="text-[10px] font-black text-[#EA580C] hover:underline bg-blue-50 px-2 py-0.5 rounded-lg border border-blue-200"
                   >
                     {driver ? 'Change Driver' : 'Assign Driver'}
                   </button>
@@ -354,7 +354,7 @@ const BookingDetailsModal = ({
                     />
                     <div>
                       <h4 className="font-black text-slate-900">{driver.name}</h4>
-                      <p className="font-mono text-[11px] text-[#0755C9] font-bold">
+                      <p className="font-mono text-[11px] text-[#EA580C] font-bold">
                         {driver.phone}
                       </p>
                     </div>
@@ -503,7 +503,7 @@ const BookingDetailsModal = ({
               <button
                 type="button"
                 onClick={onMarkOngoing}
-                className="px-4 py-2 bg-[#0755C9] hover:bg-[#053e94] text-white rounded-xl text-xs font-black shadow-md flex items-center gap-1.5 transition-colors"
+                className="px-4 py-2 bg-[#EA580C] hover:bg-[#053e94] text-white rounded-xl text-xs font-black shadow-md flex items-center gap-1.5 transition-colors"
               >
                 <PlayCircle className="w-4 h-4" />
                 <span>Start Trip (Ongoing)</span>

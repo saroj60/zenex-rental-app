@@ -74,11 +74,11 @@ export default function PopularVehiclesSection() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/70 text-[#0755C9] text-xs font-black uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/70 text-[#EA580C] text-xs font-black uppercase tracking-wider mb-2">
               <Car className="w-3.5 h-3.5" />
               <span>Verified Nepal Rental Fleet</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#10243A] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0A2A43] tracking-tight">
               Find Your Perfect Ride
             </h2>
             <p className="text-sm sm:text-base text-slate-500 font-medium mt-1 max-w-xl">
@@ -92,7 +92,7 @@ export default function PopularVehiclesSection() {
             className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-extrabold shadow-2xs hover:shadow-sm transition-all"
           >
             <span>View All Fleet</span>
-            <ArrowRight className="w-4 h-4 text-[#0755C9]" />
+            <ArrowRight className="w-4 h-4 text-[#EA580C]" />
           </button>
         </div>
 
@@ -107,7 +107,7 @@ export default function PopularVehiclesSection() {
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#0755C9] text-white shadow-md shadow-blue-600/20'
+                    ? 'bg-[#EA580C] text-white shadow-md shadow-orange-600/25'
                     : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -120,7 +120,7 @@ export default function PopularVehiclesSection() {
         {/* Vehicle Cards Grid */}
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center text-slate-400 gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-[#0755C9]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#EA580C]" />
             <span className="text-sm font-semibold">Loading available vehicles from Nepal fleet...</span>
           </div>
         ) : error ? (
@@ -129,7 +129,7 @@ export default function PopularVehiclesSection() {
             <p className="text-sm font-bold text-slate-800">{error}</p>
             <button
               onClick={fetchVehicles}
-              className="mt-4 px-4 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-bold"
+              className="mt-4 px-4 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold"
             >
               Retry
             </button>
@@ -159,7 +159,7 @@ export default function PopularVehiclesSection() {
                   <div className="relative h-36 sm:h-52 bg-slate-900 overflow-hidden">
                     {/* Top Tag Badges */}
                     <div className="absolute top-2 left-2 sm:top-3.5 sm:left-3.5 flex items-center gap-1 z-10">
-                      <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#0755C9] shadow-xs">
+                      <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#EA580C] shadow-xs">
                         {v.category}
                       </span>
                       {v.isFeatured && (
@@ -223,7 +223,7 @@ export default function PopularVehiclesSection() {
                     {/* Title & Brand */}
                     <div>
                       <div className="flex items-baseline justify-between gap-1">
-                        <h3 className="text-xs sm:text-base font-black text-slate-900 group-hover:text-[#0755C9] transition-colors truncate">
+                        <h3 className="text-xs sm:text-base font-black text-slate-900 group-hover:text-[#EA580C] transition-colors truncate">
                           {v.name}
                         </h3>
                         <span className="hidden sm:inline text-xs font-semibold text-slate-400 shrink-0">
@@ -250,7 +250,7 @@ export default function PopularVehiclesSection() {
                         <span className="truncate">{v.fuelType || 'Petrol'}</span>
                       </div>
                       <div className="hidden sm:flex flex-col items-center justify-center p-1.5 bg-slate-50 rounded-xl">
-                        <Snowflake className="w-3.5 h-3.5 text-[#0755C9] mb-1" />
+                        <Snowflake className="w-3.5 h-3.5 text-[#EA580C] mb-1" />
                         <span>{v.hasAC !== false ? 'AC' : 'Non-AC'}</span>
                       </div>
                     </div>
@@ -300,7 +300,7 @@ export default function PopularVehiclesSection() {
                             e.stopPropagation();
                             handleBookVehicle(v);
                           }}
-                          className="flex-1 sm:flex-none px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-[11px] sm:text-xs font-black shadow-md shadow-blue-600/20 flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer"
+                          className="flex-1 sm:flex-none px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-[11px] sm:text-xs font-black shadow-md shadow-orange-600/25 flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer"
                         >
                           <span>Book</span>
                           <span className="hidden sm:inline">Now</span>

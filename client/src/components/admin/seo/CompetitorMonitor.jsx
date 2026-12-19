@@ -198,7 +198,7 @@ export default function CompetitorMonitor() {
           <button
             type="button"
             onClick={openAdd}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add Competitor
@@ -228,7 +228,7 @@ export default function CompetitorMonitor() {
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] text-[#0755C9] hover:underline inline-flex items-center gap-1"
+                      className="text-[11px] text-[#EA580C] hover:underline inline-flex items-center gap-1"
                     >
                       {c.url}
                       <ExternalLink className="w-3 h-3" />
@@ -239,7 +239,7 @@ export default function CompetitorMonitor() {
                   <td className="px-3 py-3.5 text-slate-500">{c.recordedPosition || '—'}</td>
                   <td className="px-3 py-3.5 text-slate-600 max-w-xs">
                     {c.observedChanges && <div>{c.observedChanges}</div>}
-                    {c.newContent && <div className="text-[#0755C9] mt-0.5">{c.newContent}</div>}
+                    {c.newContent && <div className="text-[#EA580C] mt-0.5">{c.newContent}</div>}
                   </td>
                   <td className="px-3 py-3.5 text-slate-500 whitespace-nowrap">{c.researchDate}</td>
                   <td className="px-4 py-3.5 text-right">
@@ -248,7 +248,7 @@ export default function CompetitorMonitor() {
                         type="button"
                         onClick={() => openEdit(c)}
                         title="Edit"
-                        className="p-1.5 rounded-lg border border-slate-200 text-[#0755C9] hover:bg-blue-50 cursor-pointer"
+                        className="p-1.5 rounded-lg border border-slate-200 text-[#EA580C] hover:bg-blue-50 cursor-pointer"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
@@ -316,7 +316,7 @@ export default function CompetitorMonitor() {
             </div>
             <div className="flex justify-end gap-2 pt-2">
               <button type="button" onClick={() => setShowForm(false)} className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 cursor-pointer">Cancel</button>
-              <button type="submit" className="px-5 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-bold cursor-pointer">Save Competitor</button>
+              <button type="submit" className="px-5 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold cursor-pointer">Save Competitor</button>
             </div>
           </form>
         </div>

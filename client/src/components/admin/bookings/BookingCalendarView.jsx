@@ -12,7 +12,7 @@ import {
 
 const STATUS_PILL_STYLES = {
   confirmed: 'bg-emerald-600 text-white hover:bg-emerald-700',
-  ongoing: 'bg-[#0755C9] text-white hover:bg-[#053e94]',
+  ongoing: 'bg-[#EA580C] text-white hover:bg-[#053e94]',
   pending: 'bg-amber-500 text-white hover:bg-amber-600',
   completed: 'bg-slate-600 text-white hover:bg-slate-700',
   cancelled: 'bg-rose-500 text-white hover:bg-rose-600',
@@ -146,7 +146,7 @@ const BookingCalendarView = ({
           <button
             type="button"
             onClick={goToToday}
-            className="text-xs font-bold px-2.5 py-1 bg-blue-50 text-[#0755C9] hover:bg-blue-100 rounded-lg transition-colors"
+            className="text-xs font-bold px-2.5 py-1 bg-blue-50 text-[#EA580C] hover:bg-blue-100 rounded-lg transition-colors"
           >
             Today
           </button>
@@ -157,7 +157,7 @@ const BookingCalendarView = ({
           <select
             value={selectedVehicle}
             onChange={(e) => setSelectedVehicle(e.target.value)}
-            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           >
             <option value="all">Fleet: All Vehicles</option>
             {vehicles.map((v) => (
@@ -170,7 +170,7 @@ const BookingCalendarView = ({
           <select
             value={selectedDriver}
             onChange={(e) => setSelectedDriver(e.target.value)}
-            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           >
             <option value="all">Roster: All Drivers</option>
             {drivers.map((d) => (
@@ -215,7 +215,7 @@ const BookingCalendarView = ({
                 <span
                   className={`text-xs font-black w-6 h-6 rounded-full flex items-center justify-center ${
                     isToday
-                      ? 'bg-[#0755C9] text-white shadow-sm'
+                      ? 'bg-[#EA580C] text-white shadow-sm'
                       : cell.isCurrentMonth
                       ? 'text-slate-800'
                       : 'text-slate-400'
@@ -273,7 +273,7 @@ const BookingCalendarView = ({
             <span>Confirmed</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#0755C9]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C]" />
             <span>Ongoing</span>
           </div>
           <div className="flex items-center gap-1.5">

@@ -306,7 +306,7 @@ const DriverManagement = () => {
         <div>
           <h2 className="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
             <span>Driver Management</span>
-            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#0755C9] border border-blue-200">
+            <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-[#EA580C] border border-blue-200">
               Verified Chauffeurs
             </span>
           </h2>
@@ -322,7 +322,7 @@ const DriverManagement = () => {
             fetchStatistics();
             showToast('Refreshed driver roster data');
           }}
-          className="self-start sm:self-auto flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-600 hover:text-[#0755C9] rounded-xl text-xs font-bold transition-all shadow-xs"
+          className="self-start sm:self-auto flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-600 hover:text-[#EA580C] rounded-xl text-xs font-bold transition-all shadow-xs"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Refresh</span>

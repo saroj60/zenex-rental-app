@@ -108,11 +108,11 @@ export default function ExploreNepalSection() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/70 text-[#0755C9] text-xs font-black uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/70 text-[#EA580C] text-xs font-black uppercase tracking-wider mb-2">
               <Compass className="w-3.5 h-3.5" />
               <span>Epic Road Trips Across Nepal</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black text-[#10243A] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-black text-[#0A2A43] tracking-tight">
               Explore Nepal's Iconic Destinations
             </h2>
             <p className="text-slate-500 text-sm sm:text-base font-medium mt-1 max-w-xl">
@@ -126,7 +126,7 @@ export default function ExploreNepalSection() {
             className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-extrabold shadow-2xs hover:shadow-sm transition-all"
           >
             <span>Custom Highway Routes</span>
-            <ArrowRight className="w-4 h-4 text-[#0755C9]" />
+            <ArrowRight className="w-4 h-4 text-[#EA580C]" />
           </button>
         </div>
 
@@ -153,7 +153,7 @@ export default function ExploreNepalSection() {
 
                 {/* Badge */}
                 <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/90 backdrop-blur-md text-[#0755C9] shadow-md">
+                  <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/90 backdrop-blur-md text-[#EA580C] shadow-md">
                     {d.badge || 'Nepal Destination'}
                   </span>
                 </div>
@@ -184,7 +184,7 @@ export default function ExploreNepalSection() {
                   <button
                     type="button"
                     onClick={() => handleSelectDestination(d)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 hover:bg-[#0755C9] text-[#0755C9] hover:text-white font-extrabold text-xs transition-all shadow-2xs group-hover:bg-[#0755C9] group-hover:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-50 hover:bg-[#EA580C] text-[#EA580C] hover:text-white font-extrabold text-xs transition-all shadow-2xs group-hover:bg-[#EA580C] group-hover:text-white cursor-pointer"
                   >
                     <span>Explore Cars</span>
                     <ArrowRight className="w-3.5 h-3.5" />

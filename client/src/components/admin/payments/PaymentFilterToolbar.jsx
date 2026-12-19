@@ -52,7 +52,7 @@ const PaymentFilterToolbar = ({
             onClick={() => onSubTabChange('transactions')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeSubTab === 'transactions'
-                ? 'bg-white text-[#0755C9] shadow-sm'
+                ? 'bg-white text-[#EA580C] shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -65,7 +65,7 @@ const PaymentFilterToolbar = ({
             onClick={() => onSubTabChange('refunds')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeSubTab === 'refunds'
-                ? 'bg-white text-[#0755C9] shadow-sm'
+                ? 'bg-white text-[#EA580C] shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -78,7 +78,7 @@ const PaymentFilterToolbar = ({
             onClick={() => onSubTabChange('security_deposits')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
               activeSubTab === 'security_deposits'
-                ? 'bg-white text-[#0755C9] shadow-sm'
+                ? 'bg-white text-[#EA580C] shadow-sm'
                 : 'text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -92,7 +92,7 @@ const PaymentFilterToolbar = ({
           <button
             type="button"
             onClick={onExportCSV}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-50 border border-slate-200 text-slate-700 hover:text-[#0755C9] hover:bg-blue-50/50 rounded-xl text-xs font-black transition-all shadow-xs"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-50 border border-slate-200 text-slate-700 hover:text-[#EA580C] hover:bg-blue-50/50 rounded-xl text-xs font-black transition-all shadow-xs"
             title="Download CSV financial report"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" />
@@ -124,7 +124,7 @@ const PaymentFilterToolbar = ({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search by Txn ID, Receipt #, Booking ID, Ref..."
-              className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+              className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
             />
           </div>
         </div>
@@ -137,7 +137,7 @@ const PaymentFilterToolbar = ({
           <select
             value={methodFilter}
             onChange={(e) => onMethodChange(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           >
             <option value="all">All Methods</option>
             <option value="esewa">eSewa</option>
@@ -156,7 +156,7 @@ const PaymentFilterToolbar = ({
           <select
             value={statusFilter}
             onChange={(e) => onStatusChange(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           >
             <option value="all">All Statuses</option>
             <option value="paid">Paid / Settled</option>
@@ -176,7 +176,7 @@ const PaymentFilterToolbar = ({
           <select
             value={typeFilter}
             onChange={(e) => onTypeChange(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           >
             <option value="all">All Types</option>
             <option value="full">Full Settlement</option>
@@ -194,7 +194,7 @@ const PaymentFilterToolbar = ({
           <select
             value={sortBy}
             onChange={(e) => onSortByChange(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -211,7 +211,7 @@ const PaymentFilterToolbar = ({
             Showing <strong className="text-slate-900">{totalResults}</strong> financial entries
           </span>
           {hasActiveFilters && (
-            <span className="text-[11px] bg-blue-50 text-[#0755C9] font-bold px-2 py-0.5 rounded-full">
+            <span className="text-[11px] bg-blue-50 text-[#EA580C] font-bold px-2 py-0.5 rounded-full">
               Filtered
             </span>
           )}

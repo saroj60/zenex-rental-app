@@ -228,12 +228,12 @@ export default function OccasionsSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/70 text-[#0755C9] text-xs font-black uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/70 text-[#EA580C] text-xs font-black uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Tailored Rental Solutions</span>
           </div>
 
-          <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-[#10243A] tracking-tight">
+          <h2 className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A2A43] tracking-tight">
             A Car for Every Occasion
           </h2>
 
@@ -253,7 +253,7 @@ export default function OccasionsSection() {
                 onClick={() => setActiveFilter(tab.id)}
                 className={`px-4 py-2 rounded-full text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#0755C9] text-white shadow-md shadow-blue-600/20'
+                    ? 'bg-[#EA580C] text-white shadow-md shadow-orange-600/25'
                     : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900'
                 }`}
               >
@@ -274,7 +274,7 @@ export default function OccasionsSection() {
               <div
                 key={occ.id}
                 onClick={() => handleSelectOccasion(occ.id)}
-                className="group bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 hover:border-[#0755C9]/30 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer transform hover:-translate-y-1"
+                className="group bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 hover:border-[#EA580C]/30 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden cursor-pointer transform hover:-translate-y-1"
               >
                 {/* Image Container with Consistent Aspect Ratio & Smooth Zoom */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
@@ -307,7 +307,7 @@ export default function OccasionsSection() {
                 {/* Card Content Body */}
                 <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between">
                   <div className="space-y-1 sm:space-y-2">
-                    <h3 className="text-xs sm:text-base font-black text-[#10243A] group-hover:text-[#0755C9] transition-colors leading-tight line-clamp-1">
+                    <h3 className="text-xs sm:text-base font-black text-[#0A2A43] group-hover:text-[#EA580C] transition-colors leading-tight line-clamp-1">
                       {occ.title}
                     </h3>
 
@@ -329,7 +329,7 @@ export default function OccasionsSection() {
                   </div>
 
                   {/* Action Link & Quick WhatsApp at Bottom */}
-                  <div className="pt-2.5 sm:pt-3.5 mt-2.5 sm:mt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-[#0755C9] group-hover:text-blue-700">
+                  <div className="pt-2.5 sm:pt-3.5 mt-2.5 sm:mt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-[#EA580C] group-hover:text-blue-700">
                     <span className="flex items-center gap-1 truncate">
                       <span>Read Guide &amp; Cars</span>
                       <ChevronRight className="w-3.5 h-3.5 shrink-0" />
@@ -352,7 +352,7 @@ export default function OccasionsSection() {
         </div>
 
         {/* Bottom Banner with Quick CTA */}
-        <div className="mt-12 sm:mt-16 p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-[#10243A] via-[#0E2A4F] to-[#0755C9] text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl shadow-blue-950/10">
+        <div className="mt-12 sm:mt-16 p-4 sm:p-6 rounded-3xl bg-gradient-to-r from-[#0A2A43] via-[#0E2A4F] to-[#EA580C] text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-xl shadow-blue-950/10">
           <div className="space-y-1 text-center md:text-left">
             <h4 className="text-base sm:text-lg font-black text-white">
               Planning a Custom Route or Event?
@@ -378,7 +378,7 @@ export default function OccasionsSection() {
             <button
               type="button"
               onClick={() => navigate('/cars')}
-              className="w-full xs:w-auto px-6 py-3 min-h-[44px] rounded-xl bg-white text-[#0755C9] hover:bg-blue-50 active:scale-[0.98] font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full xs:w-auto px-6 py-3 min-h-[44px] rounded-xl bg-white text-[#EA580C] hover:bg-blue-50 active:scale-[0.98] font-black text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <span>Browse Complete Fleet</span>
               <ArrowRight className="w-4 h-4" />

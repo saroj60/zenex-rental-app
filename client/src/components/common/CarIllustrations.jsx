@@ -98,7 +98,7 @@ const CarIllustrations = ({ variant = 'creta', className = '' }) => {
         <line x1="349" y1="195" x2="401" y2="195" stroke="#F8FAFC" strokeWidth="3" />
         <line x1="357" y1="177" x2="393" y2="213" stroke="#F8FAFC" strokeWidth="3" />
         <line x1="357" y1="213" x2="393" y2="177" stroke="#F8FAFC" strokeWidth="3" />
-        <circle cx="375" cy="195" r="6" fill="#0755C9" />
+        <circle cx="375" cy="195" r="6" fill="#EA580C" />
 
         {/* Rear Wheel Arch & Big Alloy Wheel */}
         <circle cx="135" cy="195" r="38" fill="url(#cretaTire)" />
@@ -107,7 +107,7 @@ const CarIllustrations = ({ variant = 'creta', className = '' }) => {
         <line x1="109" y1="195" x2="161" y2="195" stroke="#F8FAFC" strokeWidth="3" />
         <line x1="117" y1="177" x2="153" y2="213" stroke="#F8FAFC" strokeWidth="3" />
         <line x1="117" y1="213" x2="153" y2="177" stroke="#F8FAFC" strokeWidth="3" />
-        <circle cx="135" cy="195" r="6" fill="#0755C9" />
+        <circle cx="135" cy="195" r="6" fill="#EA580C" />
 
         {/* Lower Body Cladding (Rugged SUV Black Moldings) */}
         <path d="M60 193 L97 193 C102 185 115 178 135 178 C155 178 168 185 173 193 L337 193 C342 185 355 178 375 178 C395 178 408 185 413 193 L450 193 L450 200 L60 200 Z" fill="#1E293B" />

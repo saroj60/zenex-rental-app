@@ -25,7 +25,7 @@ export default function BookingReceiptModal({ isOpen, onClose, booking }) {
         <div className="p-4 sm:p-5 border-b border-slate-100 bg-slate-50 flex items-center justify-between print:hidden">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-slate-700">Digital Tax Invoice & Booking Voucher</span>
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-[#0755C9] uppercase">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-[#EA580C] uppercase">
               {booking.status}
             </span>
           </div>
@@ -33,9 +33,9 @@ export default function BookingReceiptModal({ isOpen, onClose, booking }) {
             <button
               type="button"
               onClick={handlePrint}
-              className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:text-[#0755C9] hover:bg-slate-50 transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:text-[#EA580C] hover:bg-slate-50 transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5 text-[#0755C9]" />
+              <Printer className="w-3.5 h-3.5 text-[#EA580C]" />
               <span>Print / PDF</span>
             </button>
             <button
@@ -64,7 +64,7 @@ export default function BookingReceiptModal({ isOpen, onClose, booking }) {
               <span className="text-xs font-black uppercase text-slate-400 tracking-wider block">
                 Booking Reference
               </span>
-              <span className="text-2xl font-black text-[#0755C9] font-mono tracking-tight block">
+              <span className="text-2xl font-black text-[#EA580C] font-mono tracking-tight block">
                 {bookingId}
               </span>
               <p className="text-[11px] text-slate-500 mt-0.5">
@@ -98,7 +98,7 @@ export default function BookingReceiptModal({ isOpen, onClose, booking }) {
               <p className="text-slate-600 mt-0.5">
                 <strong>Return:</strong> {booking.dropoffLocation?.name || 'Pokhara'} ({new Date(booking.endDate).toLocaleDateString()} @ {booking.returnTime || '06:00 PM'})
               </p>
-              <p className="text-[#0755C9] font-bold mt-1">
+              <p className="text-[#EA580C] font-bold mt-1">
                 Duration: {booking.durationDays || 2} {(booking.durationDays || 2) === 1 ? 'Day' : 'Days'}
               </p>
             </div>
@@ -199,7 +199,7 @@ export default function BookingReceiptModal({ isOpen, onClose, booking }) {
                   <tr className="bg-slate-50/80 font-bold text-slate-900 border-t-2 border-slate-200">
                     <td className="py-3 px-4 text-sm font-black text-slate-900">Total Booking Value</td>
                     <td className="py-3 px-4 text-right text-slate-500 text-[11px]">VAT Included</td>
-                    <td className="py-3 px-4 text-right text-sm font-black text-[#0755C9] font-mono">
+                    <td className="py-3 px-4 text-right text-sm font-black text-[#EA580C] font-mono">
                       NPR {grandTotal.toLocaleString()}
                     </td>
                   </tr>
@@ -220,7 +220,7 @@ export default function BookingReceiptModal({ isOpen, onClose, booking }) {
             </div>
             <div className="p-3 rounded-2xl bg-blue-50 border border-blue-100">
               <span className="text-[10px] font-black uppercase text-blue-600 block">Remaining Due</span>
-              <span className="text-sm font-extrabold text-[#0755C9] font-mono">NPR {balanceAmount.toLocaleString()}</span>
+              <span className="text-sm font-extrabold text-[#EA580C] font-mono">NPR {balanceAmount.toLocaleString()}</span>
             </div>
           </div>
 

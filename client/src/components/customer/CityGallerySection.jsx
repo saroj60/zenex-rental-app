@@ -19,11 +19,11 @@ export default function CityGallerySection() {
     <section className="py-14 sm:py-20 bg-white border-t border-slate-200/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-2.5">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0755C9] border border-blue-200 text-[11px] font-black uppercase tracking-wider">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#EA580C] border border-blue-200 text-[11px] font-black uppercase tracking-wider">
             <MapPin className="w-3.5 h-3.5" />
             Cities We Serve Across Nepal
           </span>
-          <h2 className="text-2xl sm:text-4xl font-black text-[#10243A] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-[#0A2A43] tracking-tight">
             Explore Nepal City by City
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
@@ -65,7 +65,7 @@ export default function CityGallerySection() {
                   </div>
 
                   <div className="p-4 sm:p-5 space-y-2">
-                    <h3 className="text-sm sm:text-base font-black text-[#10243A] group-hover:text-[#0755C9] transition-colors leading-snug">
+                    <h3 className="text-sm sm:text-base font-black text-[#0A2A43] group-hover:text-[#EA580C] transition-colors leading-snug">
                       {city.title}
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -75,7 +75,7 @@ export default function CityGallerySection() {
                 </div>
 
                 <div className="px-4 sm:px-5 pb-4 pt-2 border-t border-slate-200/60 flex items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-[#0755C9] inline-flex items-center gap-1">
+                  <span className="text-xs font-extrabold text-[#EA580C] inline-flex items-center gap-1">
                     <span>Cars in {city.name}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </span>

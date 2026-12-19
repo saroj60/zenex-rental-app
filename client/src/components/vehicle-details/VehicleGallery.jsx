@@ -32,7 +32,7 @@ export default function VehicleGallery({ images = [], vehicleName = 'Fleet Vehic
         
         {/* Category Pill Tag */}
         <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
-          <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-white/95 backdrop-blur-xs text-[#0755C9] border border-blue-200 shadow-2xs">
+          <span className="px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-white/95 backdrop-blur-xs text-[#EA580C] border border-blue-200 shadow-2xs">
             {category}
           </span>
           <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -45,7 +45,7 @@ export default function VehicleGallery({ images = [], vehicleName = 'Fleet Vehic
         <button
           type="button"
           onClick={() => setIsLightboxOpen(true)}
-          className="absolute top-4 right-4 z-10 w-9 h-9 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-[#0755C9] hover:bg-white shadow-2xs transition-all cursor-pointer"
+          className="absolute top-4 right-4 z-10 w-9 h-9 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-[#EA580C] hover:bg-white shadow-2xs transition-all cursor-pointer"
           title="View Fullscreen Gallery"
         >
           <Maximize2 className="w-4 h-4" />
@@ -56,7 +56,7 @@ export default function VehicleGallery({ images = [], vehicleName = 'Fleet Vehic
           <button
             type="button"
             onClick={handlePrev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/80 flex items-center justify-center text-slate-700 hover:text-[#0755C9] hover:bg-white shadow-sm transition-all cursor-pointer"
+            className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/80 flex items-center justify-center text-slate-700 hover:text-[#EA580C] hover:bg-white shadow-sm transition-all cursor-pointer"
             aria-label="Previous photo"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -68,7 +68,7 @@ export default function VehicleGallery({ images = [], vehicleName = 'Fleet Vehic
           <button
             type="button"
             onClick={handleNext}
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/80 flex items-center justify-center text-slate-700 hover:text-[#0755C9] hover:bg-white shadow-sm transition-all cursor-pointer"
+            className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-2xl bg-white/90 backdrop-blur-xs border border-slate-200/80 flex items-center justify-center text-slate-700 hover:text-[#EA580C] hover:bg-white shadow-sm transition-all cursor-pointer"
             aria-label="Next photo"
           >
             <ChevronRight className="w-5 h-5" />
@@ -109,7 +109,7 @@ export default function VehicleGallery({ images = [], vehicleName = 'Fleet Vehic
                 onClick={() => setCurrentIndex(idx)}
                 className={`relative w-20 h-16 sm:w-24 sm:h-18 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0 border-2 transition-all cursor-pointer p-1.5 flex items-center justify-center ${
                   isActive
-                    ? 'border-[#0755C9] shadow-md ring-2 ring-blue-500/20 bg-white'
+                    ? 'border-[#EA580C] shadow-md ring-2 ring-blue-500/20 bg-white'
                     : 'border-slate-200 hover:border-slate-300 opacity-70 hover:opacity-100'
                 }`}
               >

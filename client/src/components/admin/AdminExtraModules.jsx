@@ -134,7 +134,7 @@ export default function AdminExtraModules({
             <button
               type="button"
               onClick={onSelectVehiclesTab}
-              className="px-3.5 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-black cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-black cursor-pointer"
             >
               Manage Vehicles
             </button>
@@ -150,7 +150,7 @@ export default function AdminExtraModules({
               <div key={cat} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-soft space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center">
                       <Layers className="w-4 h-4" />
                     </div>
                     <div>
@@ -158,7 +158,7 @@ export default function AdminExtraModules({
                       <p className="text-[11px] text-slate-500">{list.length} vehicles in fleet</p>
                     </div>
                   </div>
-                  <span className="text-xs font-black text-[#0755C9] font-mono">
+                  <span className="text-xs font-black text-[#EA580C] font-mono">
                     Avg NPR {avgRate.toLocaleString()}
                   </span>
                 </div>
@@ -190,7 +190,7 @@ export default function AdminExtraModules({
             <div key={p.city} className="bg-white rounded-2xl p-5 border border-slate-100 shadow-soft space-y-3">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 text-sm font-black text-slate-900">
-                  <MapPin className="w-4 h-4 text-[#0755C9]" />
+                  <MapPin className="w-4 h-4 text-[#EA580C]" />
                   {p.city}
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -225,7 +225,7 @@ export default function AdminExtraModules({
       <div className="space-y-6">
         <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-soft space-y-4">
           <div className="flex items-center gap-2">
-            <Percent className="w-5 h-5 text-[#0755C9]" />
+            <Percent className="w-5 h-5 text-[#EA580C]" />
             <h2 className="text-base font-black text-slate-900">Intercity Route-Based Surcharges</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -235,7 +235,7 @@ export default function AdminExtraModules({
                   <p className="text-xs font-black text-slate-900">{t.route}</p>
                   <p className="text-[11px] text-slate-500">{t.distance}</p>
                 </div>
-                <span className="text-xs font-black text-[#0755C9] font-mono">{t.fee}</span>
+                <span className="text-xs font-black text-[#EA580C] font-mono">{t.fee}</span>
               </div>
             ))}
           </div>
@@ -259,7 +259,7 @@ export default function AdminExtraModules({
                     <td className="py-2.5 px-3 font-bold text-slate-900">{v.name}</td>
                     <td className="py-2.5 px-3 text-slate-500">{v.category}</td>
                     <td className="py-2.5 px-3 font-mono font-bold">NPR {(v.pricing?.dailySelfDrive || 0).toLocaleString()}</td>
-                    <td className="py-2.5 px-3 font-mono font-bold text-[#0755C9]">NPR {(v.pricing?.dailyWithDriver || 0).toLocaleString()}</td>
+                    <td className="py-2.5 px-3 font-mono font-bold text-[#EA580C]">NPR {(v.pricing?.dailyWithDriver || 0).toLocaleString()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -281,7 +281,7 @@ export default function AdminExtraModules({
               placeholder="e.g. MUSTANG15"
               value={newCoupon.code}
               onChange={(e) => setNewCoupon((p) => ({ ...p, code: e.target.value }))}
-              className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0755C9]"
+              className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#EA580C]"
             />
           </div>
           <div className="flex-1 w-full">
@@ -291,10 +291,10 @@ export default function AdminExtraModules({
               placeholder="e.g. 15% Off"
               value={newCoupon.discount}
               onChange={(e) => setNewCoupon((p) => ({ ...p, discount: e.target.value }))}
-              className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0755C9]"
+              className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#EA580C]"
             />
           </div>
-          <button type="submit" className="px-4 py-2.5 rounded-xl bg-[#0755C9] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shrink-0">
+          <button type="submit" className="px-4 py-2.5 rounded-xl bg-[#EA580C] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shrink-0">
             <Plus className="w-4 h-4" />
             Add Coupon
           </button>
@@ -305,7 +305,7 @@ export default function AdminExtraModules({
             <div key={c.code} className="bg-white rounded-2xl p-4 border border-slate-100 shadow-soft flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <Tag className="w-4 h-4 text-[#0755C9]" />
+                  <Tag className="w-4 h-4 text-[#EA580C]" />
                   <span className="font-mono font-black text-sm text-slate-900">{c.code}</span>
                 </div>
                 <p className="text-xs font-bold text-emerald-600 mt-1">{c.discount}</p>
@@ -365,7 +365,7 @@ export default function AdminExtraModules({
     return (
       <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-soft space-y-3">
         <div className="flex items-center gap-2">
-          <Bell className="w-5 h-5 text-[#0755C9]" />
+          <Bell className="w-5 h-5 text-[#EA580C]" />
           <h2 className="text-base font-black text-slate-900">System Alerts &amp; Activity Logs</h2>
         </div>
         {items.map((a) => (
@@ -399,7 +399,7 @@ export default function AdminExtraModules({
           <button
             type="button"
             onClick={handleDownloadCsv}
-            className="px-4 py-2 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-4 h-4" />
             Export Fleet CSV
@@ -420,7 +420,7 @@ export default function AdminExtraModules({
     <form onSubmit={handleSaveSettings} className="bg-white rounded-2xl p-6 border border-slate-100 shadow-soft space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <SettingsIcon className="w-5 h-5 text-[#0755C9]" />
+          <SettingsIcon className="w-5 h-5 text-[#EA580C]" />
           <h2 className="text-base font-black text-slate-900">Nepal On Wheel Platform Settings</h2>
         </div>
         {savedNotice && (
@@ -437,7 +437,7 @@ export default function AdminExtraModules({
             type="text"
             value={settings.businessName}
             onChange={(e) => setSettings((s) => ({ ...s, businessName: e.target.value }))}
-            className="w-full bg-white border border-slate-200 rounded-lg p-2 font-bold text-slate-900 outline-none focus:border-[#0755C9]"
+            className="w-full bg-white border border-slate-200 rounded-lg p-2 font-bold text-slate-900 outline-none focus:border-[#EA580C]"
           />
         </div>
         <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
@@ -446,7 +446,7 @@ export default function AdminExtraModules({
             type="text"
             value={settings.whatsapp}
             onChange={(e) => setSettings((s) => ({ ...s, whatsapp: e.target.value }))}
-            className="w-full bg-white border border-slate-200 rounded-lg p-2 font-mono font-bold text-slate-900 outline-none focus:border-[#0755C9]"
+            className="w-full bg-white border border-slate-200 rounded-lg p-2 font-mono font-bold text-slate-900 outline-none focus:border-[#EA580C]"
           />
         </div>
         <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
@@ -455,7 +455,7 @@ export default function AdminExtraModules({
             type="text"
             value={settings.currency}
             onChange={(e) => setSettings((s) => ({ ...s, currency: e.target.value }))}
-            className="w-full bg-white border border-slate-200 rounded-lg p-2 font-bold text-slate-900 outline-none focus:border-[#0755C9]"
+            className="w-full bg-white border border-slate-200 rounded-lg p-2 font-bold text-slate-900 outline-none focus:border-[#EA580C]"
           />
         </div>
         <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
@@ -464,14 +464,14 @@ export default function AdminExtraModules({
             type="text"
             value={settings.driverAllowance}
             onChange={(e) => setSettings((s) => ({ ...s, driverAllowance: e.target.value }))}
-            className="w-full bg-white border border-slate-200 rounded-lg p-2 font-bold text-slate-900 outline-none focus:border-[#0755C9]"
+            className="w-full bg-white border border-slate-200 rounded-lg p-2 font-bold text-slate-900 outline-none focus:border-[#EA580C]"
           />
         </div>
       </div>
 
       <button
         type="submit"
-        className="px-5 py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-black cursor-pointer"
+        className="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-black cursor-pointer"
       >
         Save Settings
       </button>

@@ -153,7 +153,7 @@ export default function RegisterScreen() {
       <div className="max-w-6xl mx-auto w-full flex items-center justify-between pb-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-[#0755C9] transition-colors bg-white px-3.5 py-2 rounded-xl shadow-xs border border-slate-200/80"
+          className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-[#EA580C] transition-colors bg-white px-3.5 py-2 rounded-xl shadow-xs border border-slate-200/80"
         >
           <ChevronLeft className="w-4 h-4" />
           <span>Back to Home</span>
@@ -163,7 +163,7 @@ export default function RegisterScreen() {
           <span>Already registered?</span>
           <Link
             to={redirectPath !== '/' ? `/login?redirect=${encodeURIComponent(redirectPath)}` : '/login'}
-            className="text-[#0755C9] font-bold hover:underline"
+            className="text-[#EA580C] font-bold hover:underline"
           >
             Sign In
           </Link>
@@ -174,7 +174,7 @@ export default function RegisterScreen() {
       <div className="max-w-4xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden my-auto">
         
         {/* Left Visual Highlight Panel (Desktop only) */}
-        <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-[#10243A] via-[#0D3B75] to-[#0755C9] p-8 text-white flex-col justify-between relative overflow-hidden">
+        <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-[#0A2A43] via-[#0D3B75] to-[#EA580C] p-8 text-white flex-col justify-between relative overflow-hidden">
           <div className="relative z-10">
             <NepalLogo size="md" />
             <div className="mt-12 space-y-3">
@@ -231,7 +231,7 @@ export default function RegisterScreen() {
         {/* Right Form Panel */}
         <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
           <div className="mb-6">
-            <h1 className="text-2xl sm:text-3xl font-black text-[#10243A] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#0A2A43] tracking-tight">
               Create Account
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -274,7 +274,7 @@ export default function RegisterScreen() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="e.g. Ramesh Karki"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
                 />
               </div>
             </div>
@@ -295,7 +295,7 @@ export default function RegisterScreen() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="name@example.com"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
                 />
               </div>
             </div>
@@ -316,7 +316,7 @@ export default function RegisterScreen() {
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder="98XXXXXXXX or +977 98XXXXXXXX"
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400 font-mono"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400 font-mono"
                 />
               </div>
               <p className="text-[11px] text-slate-400 mt-1">
@@ -340,7 +340,7 @@ export default function RegisterScreen() {
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="Create a strong password"
-                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
+                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
                 />
                 <button
                   type="button"
@@ -387,7 +387,7 @@ export default function RegisterScreen() {
                   value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder="Repeat your password"
-                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
+                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
                 />
                 <button
                   type="button"
@@ -425,15 +425,15 @@ export default function RegisterScreen() {
                   required
                   checked={formData.agreeTerms}
                   onChange={handleChange}
-                  className="w-4 h-4 mt-0.5 text-[#0755C9] rounded-md border-slate-300 focus:ring-[#0755C9] cursor-pointer"
+                  className="w-4 h-4 mt-0.5 text-[#EA580C] rounded-md border-slate-300 focus:ring-[#EA580C] cursor-pointer"
                 />
                 <span className="text-xs text-slate-600 leading-snug">
                   I agree to the{' '}
-                  <a href="#terms" className="text-[#0755C9] font-bold hover:underline">
+                  <a href="#terms" className="text-[#EA580C] font-bold hover:underline">
                     Terms & Conditions
                   </a>{' '}
                   and{' '}
-                  <a href="#privacy" className="text-[#0755C9] font-bold hover:underline">
+                  <a href="#privacy" className="text-[#EA580C] font-bold hover:underline">
                     Rental Policy
                   </a>{' '}
                   of Nepal On Wheel.
@@ -445,7 +445,7 @@ export default function RegisterScreen() {
             <button
               type="submit"
               disabled={loading || success}
-              className="w-full py-3 px-4 rounded-xl bg-[#0755C9] hover:bg-blue-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-3"
+              className="w-full py-3 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-3"
             >
               {loading ? (
                 <>
@@ -471,7 +471,7 @@ export default function RegisterScreen() {
             Already have an account?{' '}
             <Link
               to={redirectPath !== '/' ? `/login?redirect=${encodeURIComponent(redirectPath)}` : '/login'}
-              className="text-[#0755C9] font-bold hover:underline"
+              className="text-[#EA580C] font-bold hover:underline"
             >
               Sign In
             </Link>

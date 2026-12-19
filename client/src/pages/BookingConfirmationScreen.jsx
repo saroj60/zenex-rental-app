@@ -106,7 +106,7 @@ const BookingConfirmationScreen = () => {
 
         {/* Date Row */}
         <div className="flex items-center gap-3 text-xs">
-          <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center flex-shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center flex-shrink-0">
             <Calendar className="w-4 h-4" />
           </div>
           <div>
@@ -144,7 +144,7 @@ const BookingConfirmationScreen = () => {
         <button
           type="button"
           onClick={copyBookingId}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-blue-50/70 border border-blue-200/60 text-[#0755C9] font-bold text-xs sm:text-sm hover:bg-blue-100/70 transition-all shadow-2xs"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-blue-50/70 border border-blue-200/60 text-[#EA580C] font-bold text-xs sm:text-sm hover:bg-blue-100/70 transition-all shadow-2xs"
         >
           <span>Booking ID: {bookingIdDisplay}</span>
           {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
@@ -156,7 +156,7 @@ const BookingConfirmationScreen = () => {
         <button
           type="button"
           onClick={() => navigate('/bookings')}
-          className="w-full py-4 rounded-2xl bg-[#0755C9] text-white font-bold text-sm shadow-md shadow-blue-600/25 hover:bg-[#053E94] active:scale-[0.99] transition-all"
+          className="w-full py-4 rounded-2xl bg-[#EA580C] text-white font-bold text-sm shadow-md shadow-blue-600/25 hover:bg-[#053E94] active:scale-[0.99] transition-all"
         >
           View Booking
         </button>

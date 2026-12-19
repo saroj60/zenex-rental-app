@@ -57,7 +57,7 @@ const BookingFilterToolbar = ({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search by Booking ID, customer name, phone number..."
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0755C9] focus:bg-white transition-all"
+            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white transition-all"
           />
           {searchQuery && (
             <button
@@ -79,7 +79,7 @@ const BookingFilterToolbar = ({
               onClick={() => onViewModeChange('table')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 viewMode === 'table'
-                  ? 'bg-white text-[#0755C9] shadow-sm'
+                  ? 'bg-white text-[#EA580C] shadow-sm'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -91,7 +91,7 @@ const BookingFilterToolbar = ({
               onClick={() => onViewModeChange('calendar')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 viewMode === 'calendar'
-                  ? 'bg-white text-[#0755C9] shadow-sm'
+                  ? 'bg-white text-[#EA580C] shadow-sm'
                   : 'text-slate-500 hover:text-slate-900'
               }`}
             >
@@ -104,7 +104,7 @@ const BookingFilterToolbar = ({
           <button
             type="button"
             onClick={onExportCSV}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-50 border border-slate-200 text-slate-700 hover:text-[#0755C9] hover:border-blue-200 hover:bg-blue-50/50 rounded-xl text-xs font-black transition-all shadow-sm"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-50 border border-slate-200 text-slate-700 hover:text-[#EA580C] hover:border-blue-200 hover:bg-blue-50/50 rounded-xl text-xs font-black transition-all shadow-sm"
             title="Download CSV report of bookings"
           >
             <Download className="w-3.5 h-3.5 text-slate-500" />
@@ -123,7 +123,7 @@ const BookingFilterToolbar = ({
           <select
             value={statusFilter}
             onChange={(e) => onStatusChange(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           >
             <option value="all">All Statuses</option>
             <option value="pending">Pending</option>
@@ -143,7 +143,7 @@ const BookingFilterToolbar = ({
           <select
             value={paymentFilter}
             onChange={(e) => onPaymentChange(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           >
             <option value="all">All Payments</option>
             <option value="paid">Paid</option>
@@ -164,7 +164,7 @@ const BookingFilterToolbar = ({
           <select
             value={vehicleFilter}
             onChange={(e) => onVehicleChange(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9] truncate"
+            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C] truncate"
           >
             <option value="all">All Vehicles</option>
             {vehicles.map((v) => (
@@ -183,7 +183,7 @@ const BookingFilterToolbar = ({
           <select
             value={rentalTypeFilter}
             onChange={(e) => onRentalTypeChange(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           >
             <option value="all">All Types</option>
             <option value="with_driver">With Driver</option>
@@ -200,7 +200,7 @@ const BookingFilterToolbar = ({
             type="date"
             value={startDateFilter || ''}
             onChange={(e) => onStartDateChange(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           />
         </div>
 
@@ -212,7 +212,7 @@ const BookingFilterToolbar = ({
           <select
             value={sortBy}
             onChange={(e) => onSortByChange(e.target.value)}
-            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+            className="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg font-bold text-slate-700 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -230,7 +230,7 @@ const BookingFilterToolbar = ({
             Showing <strong className="text-slate-900">{totalResults}</strong> reservations
           </span>
           {hasActiveFilters && (
-            <span className="text-[11px] bg-blue-50 text-[#0755C9] font-bold px-2 py-0.5 rounded-full">
+            <span className="text-[11px] bg-blue-50 text-[#EA580C] font-bold px-2 py-0.5 rounded-full">
               Filtered
             </span>
           )}

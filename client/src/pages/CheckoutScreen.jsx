@@ -95,7 +95,7 @@ export default function CheckoutScreen() {
     return (
       <div className="min-h-[70vh] bg-[#F5F8FC] flex items-center justify-center p-6">
         <div className="flex flex-col items-center gap-3 text-slate-500">
-          <Loader2 className="w-8 h-8 animate-spin text-[#0755C9]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#EA580C]" />
           <span className="text-sm font-bold">Loading vehicle details...</span>
         </div>
       </div>
@@ -107,7 +107,7 @@ export default function CheckoutScreen() {
       <div className="max-w-4xl mx-auto space-y-6">
         <Link
           to="/cars"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#0755C9] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 hover:text-[#EA580C] transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
           <span>Back to Available Cars</span>
@@ -150,7 +150,7 @@ export default function CheckoutScreen() {
                   onClick={() => setRentalType('self_drive')}
                   className={`py-2.5 px-3 rounded-xl border text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     rentalType === 'self_drive'
-                      ? 'bg-[#0755C9] text-white border-[#0755C9] shadow-sm'
+                      ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -162,7 +162,7 @@ export default function CheckoutScreen() {
                   onClick={() => setRentalType('with_driver')}
                   className={`py-2.5 px-3 rounded-xl border text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                     rentalType === 'with_driver'
-                      ? 'bg-[#0755C9] text-white border-[#0755C9] shadow-sm'
+                      ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-sm'
                       : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -176,13 +176,13 @@ export default function CheckoutScreen() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#0755C9]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#EA580C]" />
                   <span>Pickup Location</span>
                 </label>
                 <select
                   value={pickupLocation}
                   onChange={(e) => setPickupLocation(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
                 >
                   {NEPAL_CITIES.map((city) => (
                     <option key={city} value={city}>
@@ -200,7 +200,7 @@ export default function CheckoutScreen() {
                 <select
                   value={dropoffLocation}
                   onChange={(e) => setDropoffLocation(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
                 >
                   {NEPAL_CITIES.map((city) => (
                     <option key={city} value={city}>
@@ -215,7 +215,7 @@ export default function CheckoutScreen() {
             <div className="grid grid-cols-2 gap-3.5">
               <div>
                 <label className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-[#0755C9]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#EA580C]" />
                   <span>Pickup Date</span>
                 </label>
                 <input
@@ -223,19 +223,19 @@ export default function CheckoutScreen() {
                   min={todayStr}
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
                 />
               </div>
 
               <div>
                 <label className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-slate-600 mb-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#0755C9]" />
+                  <Clock className="w-3.5 h-3.5 text-[#EA580C]" />
                   <span>Pickup Time</span>
                 </label>
                 <select
                   value={pickupTime}
                   onChange={(e) => setPickupTime(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
                 >
                   {BOOKING_TIME_OPTIONS.map((t) => (
                     <option key={t} value={t}>
@@ -255,7 +255,7 @@ export default function CheckoutScreen() {
                   min={startDate || todayStr}
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
                 />
               </div>
 
@@ -267,7 +267,7 @@ export default function CheckoutScreen() {
                 <select
                   value={returnTime}
                   onChange={(e) => setReturnTime(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
                 >
                   {BOOKING_TIME_OPTIONS.map((t) => (
                     <option key={t} value={t}>
@@ -297,7 +297,7 @@ export default function CheckoutScreen() {
                 className="w-20 h-14 object-cover rounded-xl bg-slate-100 shrink-0"
               />
               <div className="min-w-0">
-                <span className="text-[10px] font-black uppercase tracking-wider text-[#0755C9]">
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#EA580C]">
                   {vehicle?.category || 'Vehicle'}
                 </span>
                 <h2 className="text-base font-black text-slate-900 truncate">
@@ -334,7 +334,7 @@ export default function CheckoutScreen() {
               )}
               <div className="pt-3 border-t border-slate-200 flex justify-between items-baseline">
                 <span className="font-black text-slate-900 text-sm">Estimated Total</span>
-                <span className="text-xl font-black text-[#0755C9] font-mono">
+                <span className="text-xl font-black text-[#EA580C] font-mono">
                   NPR {totalPrice.toLocaleString()}
                 </span>
               </div>

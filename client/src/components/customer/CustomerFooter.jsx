@@ -16,7 +16,7 @@ export default function CustomerFooter() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#10243A] text-slate-300 pt-16 pb-12 border-t border-slate-800">
+    <footer className="bg-[#0A2A43] text-slate-300 pt-16 pb-12 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Main 4-Column Grid */}
@@ -43,7 +43,7 @@ export default function CustomerFooter() {
                 href="https://facebook.com"
                 target="_blank"
                 rel="noreferrer"
-                className="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-[#0755C9] text-white flex items-center justify-center transition-colors shadow-xs"
+                className="w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-[#EA580C] text-white flex items-center justify-center transition-colors shadow-xs"
                 aria-label="Facebook"
               >
                 <FacebookIcon className="w-4 h-4" />
@@ -108,7 +108,7 @@ export default function CustomerFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/admin" rel="nofollow" className="text-[#0755C9] font-bold hover:underline">
+                <Link to="/admin" rel="nofollow" className="text-[#EA580C] font-bold hover:underline">
                   Admin Portal
                 </Link>
               </li>

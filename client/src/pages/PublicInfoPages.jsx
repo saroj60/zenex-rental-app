@@ -30,12 +30,12 @@ import SeoHead from '../components/common/SeoHead';
 const PageBreadcrumb = ({ items }) => (
   <nav className="bg-slate-100/80 border-b border-slate-200 py-3 px-4 sm:px-6">
     <div className="max-w-7xl mx-auto flex items-center gap-2 text-xs font-semibold text-slate-500">
-      <Link to="/" className="hover:text-[#0755C9] transition-colors">Home</Link>
+      <Link to="/" className="hover:text-[#EA580C] transition-colors">Home</Link>
       {items.map((item, idx) => (
         <React.Fragment key={idx}>
           <span>/</span>
           {item.link ? (
-            <Link to={item.link} className="hover:text-[#0755C9] transition-colors">{item.label}</Link>
+            <Link to={item.link} className="hover:text-[#EA580C] transition-colors">{item.label}</Link>
           ) : (
             <span className="text-slate-900 font-bold">{item.label}</span>
           )}
@@ -47,7 +47,7 @@ const PageBreadcrumb = ({ items }) => (
 
 // Common Hero Banner
 const PageHero = ({ title, subtitle, badge }) => (
-  <div className="bg-gradient-to-br from-[#10243A] via-[#0D1D2F] to-[#0755C9] text-white py-14 px-4 sm:px-6 relative overflow-hidden">
+  <div className="bg-gradient-to-br from-[#0A2A43] via-[#0D1D2F] to-[#EA580C] text-white py-14 px-4 sm:px-6 relative overflow-hidden">
     <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
     <div className="max-w-4xl mx-auto text-center relative z-10 space-y-3">
       {badge && (
@@ -86,7 +86,7 @@ export const AboutUsPage = () => {
           {/* Mission & Stats */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div className="space-y-4">
-              <span className="text-xs font-black text-[#0755C9] uppercase tracking-wider">Our Journey</span>
+              <span className="text-xs font-black text-[#EA580C] uppercase tracking-wider">Our Journey</span>
               <h2 className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight">
                 Empowering Travelers & Locals with Seamless Wheels in Nepal
               </h2>
@@ -97,7 +97,7 @@ export const AboutUsPage = () => {
                 Whether you need a compact electric hatchback for navigating Kathmandu's historic alleyways, an executive chauffeur-driven sedan for diplomatic meetings, or a rugged 4x4 Mahindra Scorpio for the high-altitude trails of Mustang and Manang, our certified fleet delivers unmatched reliability.
               </p>
               <div className="pt-2 flex flex-wrap gap-4">
-                <Link to="/cars" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0755C9] text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-md">
+                <Link to="/cars" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#EA580C] text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-md">
                   Explore Verified Fleet <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link to="/contact" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-50 transition-colors">
@@ -109,7 +109,7 @@ export const AboutUsPage = () => {
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-2 gap-4">
               <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-                <span className="text-3xl font-black text-[#0755C9]">12,500+</span>
+                <span className="text-3xl font-black text-[#EA580C]">12,500+</span>
                 <p className="text-xs font-bold text-slate-500 mt-1">Trips Completed Safely</p>
               </div>
               <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
@@ -136,7 +136,7 @@ export const AboutUsPage = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <h4 className="text-base font-bold text-slate-900">Comprehensive Insurance</h4>
@@ -230,7 +230,7 @@ export const HowItWorksPage = () => {
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <span className="text-3xl font-black text-slate-200">{st.num}</span>
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>
                     </div>
@@ -245,7 +245,7 @@ export const HowItWorksPage = () => {
           {/* Rental Modes Explained */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
-              <span className="px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-blue-50 text-[#0755C9]">Option A</span>
+              <span className="px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-blue-50 text-[#EA580C]">Option A</span>
               <h4 className="text-lg font-bold text-slate-900">Self-Drive Experience</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Enjoy total freedom across Nepal's scenic highways. Requires a valid driving licence (minimum 2 years old) and a refundable security deposit of NPR 25,000 returned upon vehicle check-in.
@@ -307,7 +307,7 @@ export const ContactPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Contact Details Card */}
             <div className="space-y-6">
-              <div className="p-6 rounded-2xl bg-[#10243A] text-white space-y-5 shadow-lg">
+              <div className="p-6 rounded-2xl bg-[#0A2A43] text-white space-y-5 shadow-lg">
                 <h3 className="text-lg font-black">Headquarters & Hubs</h3>
 
                 <div className="space-y-4 text-xs">
@@ -364,7 +364,7 @@ export const ContactPage = () => {
                   </p>
                   <button
                     onClick={() => { setSubmitted(false); setForm({ name: '', email: '', phone: '', message: '' }); }}
-                    className="px-5 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-bold hover:bg-blue-700 transition-colors"
+                    className="px-5 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold hover:bg-blue-700 transition-colors"
                   >
                     Send Another Message
                   </button>
@@ -385,7 +385,7 @@ export const ContactPage = () => {
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder="e.g. Ramesh Adhikari"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#0755C9] focus:outline-hidden"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#EA580C] focus:outline-hidden"
                       />
                     </div>
                     <div>
@@ -396,7 +396,7 @@ export const ContactPage = () => {
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="98XXXXXXXX"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#0755C9] focus:outline-hidden"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#EA580C] focus:outline-hidden"
                       />
                     </div>
                   </div>
@@ -409,7 +409,7 @@ export const ContactPage = () => {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="your.email@example.com"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#0755C9] focus:outline-hidden"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#EA580C] focus:outline-hidden"
                     />
                   </div>
 
@@ -421,13 +421,13 @@ export const ContactPage = () => {
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
                       placeholder="Describe preferred dates, destinations (e.g. Pokhara, Muktinath), vehicle type, or specific questions..."
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#0755C9] focus:outline-hidden"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#EA580C] focus:outline-hidden"
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0755C9] text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-md cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#EA580C] text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-md cursor-pointer"
                   >
                     <Send className="w-4 h-4" /> Submit Inquiry
                   </button>
@@ -505,7 +505,7 @@ export const FaqPage = () => {
                   className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50/80 transition-colors"
                 >
                   <span className="text-sm font-bold text-slate-900">{f.q}</span>
-                  <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform ${isOpen ? 'rotate-180 text-[#0755C9]' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform ${isOpen ? 'rotate-180 text-[#EA580C]' : ''}`} />
                 </button>
                 {isOpen && (
                   <div className="px-5 pb-5 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100">
@@ -517,10 +517,10 @@ export const FaqPage = () => {
           })}
 
           <div className="p-6 rounded-2xl bg-blue-50 border border-blue-100 text-center space-y-2 mt-8">
-            <h4 className="text-sm font-bold text-[#0755C9]">Still have questions?</h4>
+            <h4 className="text-sm font-bold text-[#EA580C]">Still have questions?</h4>
             <p className="text-xs text-slate-600">Our customer support agents are standing by to guide you through your booking.</p>
             <div className="pt-2">
-              <Link to="/contact" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-bold hover:bg-blue-700 transition-colors">
+              <Link to="/contact" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold hover:bg-blue-700 transition-colors">
                 Contact Customer Care <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -708,7 +708,7 @@ export const CancellationPolicyPage = () => {
             <h3 className="text-sm font-bold text-slate-900">Refund Processing Timeline</h3>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <RefreshCw className="w-4 h-4 text-[#0755C9] shrink-0 mt-0.5" />
+                <RefreshCw className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-slate-800">eSewa & Khalti Wallets</p>
                   <p className="text-slate-500">Processed within 24 business hours directly back to the originating wallet identifier.</p>
@@ -716,7 +716,7 @@ export const CancellationPolicyPage = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <RefreshCw className="w-4 h-4 text-[#0755C9] shrink-0 mt-0.5" />
+                <RefreshCw className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-slate-800">Bank Wire / Fonepay Transactions</p>
                   <p className="text-slate-500">Credited to customer bank accounts within 2 to 3 Nepal banking days.</p>
@@ -724,7 +724,7 @@ export const CancellationPolicyPage = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <RefreshCw className="w-4 h-4 text-[#0755C9] shrink-0 mt-0.5" />
+                <RefreshCw className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-slate-800">Cash on Pickup Bookings</p>
                   <p className="text-slate-500">No advance charge is deducted; booking is simply released back into the available pool.</p>

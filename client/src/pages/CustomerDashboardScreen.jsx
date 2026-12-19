@@ -388,10 +388,10 @@ export default function CustomerDashboardScreen() {
               <Menu className="w-5 h-5" />
             </button>
             <Link to="/" className="flex items-center gap-2">
-              <span className="text-sm sm:text-base font-black text-[#10243A]">
+              <span className="text-sm sm:text-base font-black text-[#0A2A43]">
                 Customer Dashboard
               </span>
-              <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-blue-100 text-[#0755C9]">
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-blue-100 text-[#EA580C]">
                 Nepal Fleet
               </span>
             </Link>
@@ -400,7 +400,7 @@ export default function CustomerDashboardScreen() {
           <div className="flex items-center gap-3">
             <Link
               to="/cars"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-bold hover:bg-blue-700 transition-all shadow-xs"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold hover:bg-blue-700 transition-all shadow-xs"
             >
               <Car className="w-3.5 h-3.5" />
               <span>Explore Cars</span>
@@ -455,7 +455,7 @@ export default function CustomerDashboardScreen() {
                     onClick={() => handleTabChange(item.id)}
                     className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#0755C9] text-white shadow-md shadow-blue-600/25 font-black'
+                        ? 'bg-[#EA580C] text-white shadow-md shadow-blue-600/25 font-black'
                         : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                     }`}
                   >
@@ -466,7 +466,7 @@ export default function CustomerDashboardScreen() {
                     {item.badge !== undefined && item.badge > 0 && (
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                          isActive ? 'bg-white text-[#0755C9]' : 'bg-blue-50 text-[#0755C9]'
+                          isActive ? 'bg-white text-[#EA580C]' : 'bg-blue-50 text-[#EA580C]'
                         }`}
                       >
                         {item.badge}
@@ -523,7 +523,7 @@ export default function CustomerDashboardScreen() {
                           onClick={() => handleTabChange(item.id)}
                           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold ${
                             isActive
-                              ? 'bg-[#0755C9] text-white shadow-sm'
+                              ? 'bg-[#EA580C] text-white shadow-sm'
                               : 'text-slate-600 hover:bg-slate-50'
                           }`}
                         >
@@ -567,7 +567,7 @@ export default function CustomerDashboardScreen() {
               <div className="space-y-6 animate-in fade-in">
                 
                 {/* Welcome Card */}
-                <div className="bg-gradient-to-r from-[#10243A] via-[#0D3B75] to-[#0755C9] rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-slate-200/50">
+                <div className="bg-gradient-to-r from-[#0A2A43] via-[#0D3B75] to-[#EA580C] rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl shadow-slate-200/50">
                   <div className="relative z-10 max-w-xl space-y-2">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-blue-200 text-xs font-bold border border-white/10">
                       <Sparkles className="w-3.5 h-3.5 text-amber-300" />
@@ -589,7 +589,7 @@ export default function CustomerDashboardScreen() {
                     <span className="text-[10px] sm:text-[11px] font-black uppercase text-slate-400 tracking-wider">
                       Total Bookings
                     </span>
-                    <p className="text-2xl sm:text-3xl font-black text-[#10243A]">
+                    <p className="text-2xl sm:text-3xl font-black text-[#0A2A43]">
                       {dashboardData?.stats?.totalBookings ?? 8}
                     </p>
                     <span className="text-[10px] text-blue-600 font-bold">All-time rentals</span>
@@ -631,7 +631,7 @@ export default function CustomerDashboardScreen() {
                   <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-soft space-y-4">
                     <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                       <div className="flex items-center gap-2">
-                        <Clock className="w-4 h-4 text-[#0755C9]" />
+                        <Clock className="w-4 h-4 text-[#EA580C]" />
                         <span className="text-xs font-black uppercase tracking-wider text-slate-700">
                           Latest Vehicle Reservation
                         </span>
@@ -652,7 +652,7 @@ export default function CustomerDashboardScreen() {
 
                       <div className="flex-1 space-y-1 text-center sm:text-left">
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                          <span className="font-mono text-xs font-black text-[#0755C9]">
+                          <span className="font-mono text-xs font-black text-[#EA580C]">
                             {dashboardData.latestBooking.bookingId}
                           </span>
                           <span className="text-xs text-slate-400">•</span>
@@ -675,7 +675,7 @@ export default function CustomerDashboardScreen() {
                         <button
                           type="button"
                           onClick={() => setSelectedBookingForDetails(dashboardData.latestBooking)}
-                          className="px-4 py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-bold text-center transition-all cursor-pointer shadow-xs"
+                          className="px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold text-center transition-all cursor-pointer shadow-xs"
                         >
                           View Details & Timeline
                         </button>
@@ -695,7 +695,7 @@ export default function CustomerDashboardScreen() {
                 <div className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-soft space-y-4">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2">
-                      <Bell className="w-4 h-4 text-[#0755C9]" />
+                      <Bell className="w-4 h-4 text-[#EA580C]" />
                       <span className="text-xs font-black uppercase tracking-wider text-slate-700">
                         Recent Activity Notifications
                       </span>
@@ -703,7 +703,7 @@ export default function CustomerDashboardScreen() {
                     <button
                       type="button"
                       onClick={() => handleTabChange('notifications')}
-                      className="text-xs font-bold text-[#0755C9] hover:underline"
+                      className="text-xs font-bold text-[#EA580C] hover:underline"
                     >
                       View All
                     </button>
@@ -717,7 +717,7 @@ export default function CustomerDashboardScreen() {
                           n.isRead ? 'bg-slate-50/60 border-slate-100' : 'bg-blue-50/50 border-blue-200'
                         }`}
                       >
-                        <div className="w-2 h-2 rounded-full bg-[#0755C9] mt-1.5 shrink-0" />
+                        <div className="w-2 h-2 rounded-full bg-[#EA580C] mt-1.5 shrink-0" />
                         <div className="flex-1">
                           <p className="font-bold text-slate-900">{n.title}</p>
                           <p className="text-slate-500 text-[11px] mt-0.5">{n.message}</p>
@@ -739,12 +739,12 @@ export default function CustomerDashboardScreen() {
                 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
                   <div>
-                    <h2 className="text-lg font-black text-[#10243A]">My Booking Reservations</h2>
+                    <h2 className="text-lg font-black text-[#0A2A43]">My Booking Reservations</h2>
                     <p className="text-xs text-slate-500">Manage all your self-drive and chauffeur trips.</p>
                   </div>
                   <Link
                     to="/cars"
-                    className="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                    className="self-start sm:self-auto px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold flex items-center gap-1.5 shadow-xs"
                   >
                     <Car className="w-3.5 h-3.5" />
                     <span>New Reservation</span>
@@ -764,7 +764,7 @@ export default function CustomerDashboardScreen() {
                         }}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize transition-all cursor-pointer whitespace-nowrap ${
                           bookingFilterStatus === st
-                            ? 'bg-[#0755C9] text-white shadow-2xs font-black'
+                            ? 'bg-[#EA580C] text-white shadow-2xs font-black'
                             : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                         }`}
                       >
@@ -783,7 +783,7 @@ export default function CustomerDashboardScreen() {
                         setBookingPage(1);
                       }}
                       placeholder="Search booking ID / city..."
-                      className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold focus:bg-white focus:border-[#0755C9] outline-none"
+                      className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold focus:bg-white focus:border-[#EA580C] outline-none"
                     />
                   </div>
                 </div>
@@ -810,7 +810,7 @@ export default function CustomerDashboardScreen() {
                       >
                         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-black text-[#0755C9]">
+                            <span className="font-mono text-xs font-black text-[#EA580C]">
                               {b.bookingId}
                             </span>
                             <span className="text-slate-300">•</span>
@@ -825,7 +825,7 @@ export default function CustomerDashboardScreen() {
                                 b.status === 'confirmed'
                                   ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                   : b.status === 'ongoing'
-                                  ? 'bg-blue-50 text-[#0755C9] border border-blue-200'
+                                  ? 'bg-blue-50 text-[#EA580C] border border-blue-200'
                                   : b.status === 'completed'
                                   ? 'bg-slate-100 text-slate-700'
                                   : b.status === 'cancelled'
@@ -872,7 +872,7 @@ export default function CustomerDashboardScreen() {
                           <div className="sm:col-span-4 flex flex-col sm:items-end justify-center space-y-2">
                             <div className="text-left sm:text-right">
                               <span className="text-[10px] text-slate-400 font-bold uppercase block">Total Payable</span>
-                              <span className="text-base font-black text-[#0755C9] font-mono">
+                              <span className="text-base font-black text-[#EA580C] font-mono">
                                 NPR {(b.totalAmount || b.pricingBreakdown?.grandTotal || 0).toLocaleString()}
                               </span>
                             </div>
@@ -881,7 +881,7 @@ export default function CustomerDashboardScreen() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedBookingForDetails(b)}
-                                className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#0755C9] hover:bg-blue-100 text-xs font-bold transition-colors cursor-pointer"
+                                className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#EA580C] hover:bg-blue-100 text-xs font-bold transition-colors cursor-pointer"
                               >
                                 View Details
                               </button>
@@ -891,7 +891,7 @@ export default function CustomerDashboardScreen() {
                                 className="p-1.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer"
                                 title="Download Receipt"
                               >
-                                <Printer className="w-4 h-4 text-[#0755C9]" />
+                                <Printer className="w-4 h-4 text-[#EA580C]" />
                               </button>
                             </div>
                           </div>
@@ -933,7 +933,7 @@ export default function CustomerDashboardScreen() {
             {activeTab === 'payments' && (
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xl shadow-slate-200/50 space-y-6 animate-in fade-in">
                 <div className="pb-4 border-b border-slate-100">
-                  <h2 className="text-lg font-black text-[#10243A]">Payment Transaction Logs</h2>
+                  <h2 className="text-lg font-black text-[#0A2A43]">Payment Transaction Logs</h2>
                   <p className="text-xs text-slate-500">Track all digital wallet and cash transactions.</p>
                 </div>
 
@@ -969,7 +969,7 @@ export default function CustomerDashboardScreen() {
 
                           <div className="flex items-center justify-between text-slate-500 text-[11px]">
                             <span>
-                              Booking: <b className="text-[#0755C9] font-mono">{p.booking?.bookingId || 'NCR-10458'}</b>
+                              Booking: <b className="text-[#EA580C] font-mono">{p.booking?.bookingId || 'NCR-10458'}</b>
                             </span>
                             <span className="uppercase font-bold text-slate-700">{p.paymentMethod || 'Cash'}</span>
                           </div>
@@ -1005,7 +1005,7 @@ export default function CustomerDashboardScreen() {
                               <td className="py-3.5 px-4 font-mono font-bold text-slate-800">
                                 {p.transactionId}
                               </td>
-                              <td className="py-3.5 px-4 font-mono font-bold text-[#0755C9]">
+                              <td className="py-3.5 px-4 font-mono font-bold text-[#EA580C]">
                                 {p.booking?.bookingId || 'NCR-10458'}
                               </td>
                               <td className="py-3.5 px-4 uppercase text-[11px] font-bold text-slate-600">
@@ -1044,7 +1044,7 @@ export default function CustomerDashboardScreen() {
             {activeTab === 'documents' && (
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xl shadow-slate-200/50 space-y-6 animate-in fade-in">
                 <div className="pb-4 border-b border-slate-100">
-                  <h2 className="text-lg font-black text-[#10243A]">Regulatory Driving & Identity Documents</h2>
+                  <h2 className="text-lg font-black text-[#0A2A43]">Regulatory Driving & Identity Documents</h2>
                   <p className="text-xs text-slate-500">Government documents required for self-drive and tourist fleet rentals.</p>
                 </div>
 
@@ -1060,7 +1060,7 @@ export default function CustomerDashboardScreen() {
                   <div className="p-5 rounded-3xl border border-slate-200 space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center">
+                        <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center">
                           <FileText className="w-5 h-5" />
                         </div>
                         <div>
@@ -1105,7 +1105,7 @@ export default function CustomerDashboardScreen() {
                   <div className="p-5 rounded-3xl border border-slate-200 space-y-4">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center">
+                        <div className="w-9 h-9 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center">
                           <ShieldCheck className="w-5 h-5" />
                         </div>
                         <div>
@@ -1153,7 +1153,7 @@ export default function CustomerDashboardScreen() {
             {activeTab === 'reviews' && (
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xl shadow-slate-200/50 space-y-6 animate-in fade-in">
                 <div className="pb-4 border-b border-slate-100">
-                  <h2 className="text-lg font-black text-[#10243A]">Trip Reviews & Ratings</h2>
+                  <h2 className="text-lg font-black text-[#0A2A43]">Trip Reviews & Ratings</h2>
                   <p className="text-xs text-slate-500">Rate completed vehicles and help fellow travelers in Nepal.</p>
                 </div>
 
@@ -1226,14 +1226,14 @@ export default function CustomerDashboardScreen() {
                         value={reviewFormData.comment}
                         onChange={(e) => setReviewFormData({ ...reviewFormData, comment: e.target.value })}
                         placeholder="Share your driving experience, vehicle condition, or chauffeur professionalism..."
-                        className="w-full p-3 bg-white rounded-xl border border-slate-200 text-xs outline-none focus:border-[#0755C9]"
+                        className="w-full p-3 bg-white rounded-xl border border-slate-200 text-xs outline-none focus:border-[#EA580C]"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={submittingReview}
-                      className="px-5 py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-black shadow-xs cursor-pointer disabled:opacity-50"
+                      className="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-black shadow-xs cursor-pointer disabled:opacity-50"
                     >
                       {submittingReview ? 'Submitting...' : 'Publish Verified Review'}
                     </button>
@@ -1275,7 +1275,7 @@ export default function CustomerDashboardScreen() {
             {activeTab === 'profile' && (
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xl shadow-slate-200/50 space-y-6 animate-in fade-in">
                 <div className="pb-4 border-b border-slate-100">
-                  <h2 className="text-lg font-black text-[#10243A]">Profile & Security Settings</h2>
+                  <h2 className="text-lg font-black text-[#0A2A43]">Profile & Security Settings</h2>
                   <p className="text-xs text-slate-500">Update personal contact details and change password.</p>
                 </div>
 
@@ -1305,7 +1305,7 @@ export default function CustomerDashboardScreen() {
                         required
                         value={profileForm.name}
                         onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:bg-white focus:border-[#0755C9]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:bg-white focus:border-[#EA580C]"
                       />
                     </div>
 
@@ -1316,7 +1316,7 @@ export default function CustomerDashboardScreen() {
                         required
                         value={profileForm.phone}
                         onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold font-mono text-slate-900 outline-none focus:bg-white focus:border-[#0755C9]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold font-mono text-slate-900 outline-none focus:bg-white focus:border-[#EA580C]"
                       />
                     </div>
                   </div>
@@ -1328,7 +1328,7 @@ export default function CustomerDashboardScreen() {
                       value={profileForm.address}
                       onChange={(e) => setProfileForm({ ...profileForm, address: e.target.value })}
                       placeholder="e.g. Thamel, Kathmandu, Nepal"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:bg-white focus:border-[#0755C9]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-900 outline-none focus:bg-white focus:border-[#EA580C]"
                     />
                   </div>
 
@@ -1346,7 +1346,7 @@ export default function CustomerDashboardScreen() {
                           value={profileForm.currentPassword}
                           onChange={(e) => setProfileForm({ ...profileForm, currentPassword: e.target.value })}
                           placeholder="Current password"
-                          className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 text-xs outline-none focus:bg-white focus:border-[#0755C9]"
+                          className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 text-xs outline-none focus:bg-white focus:border-[#EA580C]"
                         />
                       </div>
 
@@ -1357,7 +1357,7 @@ export default function CustomerDashboardScreen() {
                           value={profileForm.newPassword}
                           onChange={(e) => setProfileForm({ ...profileForm, newPassword: e.target.value })}
                           placeholder="Min 6 characters"
-                          className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 text-xs outline-none focus:bg-white focus:border-[#0755C9]"
+                          className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 text-xs outline-none focus:bg-white focus:border-[#EA580C]"
                         />
                       </div>
 
@@ -1368,7 +1368,7 @@ export default function CustomerDashboardScreen() {
                           value={profileForm.confirmPassword}
                           onChange={(e) => setProfileForm({ ...profileForm, confirmPassword: e.target.value })}
                           placeholder="Repeat new password"
-                          className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 text-xs outline-none focus:bg-white focus:border-[#0755C9]"
+                          className="w-full px-3 py-2 bg-slate-50 rounded-xl border border-slate-200 text-xs outline-none focus:bg-white focus:border-[#EA580C]"
                         />
                       </div>
                     </div>
@@ -1377,7 +1377,7 @@ export default function CustomerDashboardScreen() {
                   <button
                     type="submit"
                     disabled={savingProfile}
-                    className="px-6 py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-black shadow-md shadow-blue-600/25 transition-all cursor-pointer disabled:opacity-50"
+                    className="px-6 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-black shadow-md shadow-blue-600/25 transition-all cursor-pointer disabled:opacity-50"
                   >
                     {savingProfile ? 'Saving...' : 'Save Profile Changes'}
                   </button>
@@ -1390,13 +1390,13 @@ export default function CustomerDashboardScreen() {
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xl shadow-slate-200/50 space-y-6 animate-in fade-in">
                 <div className="flex items-center justify-between pb-4 border-b border-slate-100">
                   <div>
-                    <h2 className="text-lg font-black text-[#10243A]">Notification Center</h2>
+                    <h2 className="text-lg font-black text-[#0A2A43]">Notification Center</h2>
                     <p className="text-xs text-slate-500">Trip updates, payment receipts, and compliance alerts.</p>
                   </div>
                   <button
                     type="button"
                     onClick={handleMarkAllNotifsRead}
-                    className="text-xs font-bold text-[#0755C9] hover:underline"
+                    className="text-xs font-bold text-[#EA580C] hover:underline"
                   >
                     Mark All as Read
                   </button>
@@ -1415,7 +1415,7 @@ export default function CustomerDashboardScreen() {
                       >
                         <div
                           className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${
-                            n.isRead ? 'bg-slate-300' : 'bg-[#0755C9]'
+                            n.isRead ? 'bg-slate-300' : 'bg-[#EA580C]'
                           }`}
                         />
                         <div className="flex-1 space-y-1">
@@ -1436,16 +1436,16 @@ export default function CustomerDashboardScreen() {
             {activeTab === 'support' && (
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-xl shadow-slate-200/50 space-y-6 animate-in fade-in">
                 <div className="pb-4 border-b border-slate-100">
-                  <h2 className="text-lg font-black text-[#10243A]">Customer Help & 24/7 Roadside Support</h2>
+                  <h2 className="text-lg font-black text-[#0A2A43]">Customer Help & 24/7 Roadside Support</h2>
                   <p className="text-xs text-slate-500">Get in touch with our operations team or browse quick answers.</p>
                 </div>
 
                 {/* 24/7 Helpline Channels */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-100 text-xs space-y-1">
-                    <Phone className="w-4 h-4 text-[#0755C9]" />
+                    <Phone className="w-4 h-4 text-[#EA580C]" />
                     <p className="font-bold text-slate-900">Direct Operations Desk</p>
-                    <a href="tel:+977014422334" className="font-mono text-[#0755C9] font-bold block">
+                    <a href="tel:+977014422334" className="font-mono text-[#EA580C] font-bold block">
                       +977 01-4422334
                     </a>
                   </div>
@@ -1490,7 +1490,7 @@ export default function CustomerDashboardScreen() {
                         value={supportForm.subject}
                         onChange={(e) => setSupportForm({ ...supportForm, subject: e.target.value })}
                         placeholder="e.g. Schedule extension, Airport pickup gate change..."
-                        className="w-full px-3 py-2 bg-white rounded-xl border border-slate-200 text-xs font-bold outline-none focus:border-[#0755C9]"
+                        className="w-full px-3 py-2 bg-white rounded-xl border border-slate-200 text-xs font-bold outline-none focus:border-[#EA580C]"
                       />
                     </div>
 
@@ -1523,14 +1523,14 @@ export default function CustomerDashboardScreen() {
                       value={supportForm.message}
                       onChange={(e) => setSupportForm({ ...supportForm, message: e.target.value })}
                       placeholder="Please explain how our fleet operations team can help..."
-                      className="w-full p-3 bg-white rounded-xl border border-slate-200 text-xs outline-none focus:border-[#0755C9]"
+                      className="w-full p-3 bg-white rounded-xl border border-slate-200 text-xs outline-none focus:border-[#EA580C]"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submittingSupport}
-                    className="px-5 py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{submittingSupport ? 'Submitting...' : 'Submit Support Request'}</span>

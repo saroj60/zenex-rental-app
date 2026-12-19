@@ -30,7 +30,7 @@ const BottomNavigation = () => {
               to={item.to}
               className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all relative ${
                 isActive
-                  ? 'text-[#0755C9] font-bold'
+                  ? 'text-[#EA580C] font-bold'
                   : 'text-slate-400 hover:text-slate-600'
               }`}
             >
@@ -42,7 +42,7 @@ const BottomNavigation = () => {
                   </span>
                 )}
               </div>
-              <span className={`text-[11px] mt-1 ${isActive ? 'font-bold text-[#0755C9]' : 'font-medium'}`}>
+              <span className={`text-[11px] mt-1 ${isActive ? 'font-bold text-[#EA580C]' : 'font-medium'}`}>
                 {item.label}
               </span>
             </NavLink>

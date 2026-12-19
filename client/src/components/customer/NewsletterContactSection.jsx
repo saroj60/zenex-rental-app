@@ -66,11 +66,11 @@ export default function NewsletterContactSection() {
           {/* Left Column: Direct Contact & Help Desk */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0755C9] text-xs font-black uppercase tracking-wider">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#EA580C] text-xs font-black uppercase tracking-wider">
                 <PhoneCall className="w-3.5 h-3.5" />
                 <span>24/7 Road & Booking Helpline</span>
               </div>
-              <h2 className="text-3xl font-black text-[#10243A] tracking-tight">
+              <h2 className="text-3xl font-black text-[#0A2A43] tracking-tight">
                 Need Assistance With Your Rental?
               </h2>
               <p className="text-sm text-slate-500 font-medium">
@@ -83,12 +83,12 @@ export default function NewsletterContactSection() {
               {/* Phone & Hotline */}
               <div className="p-4 rounded-2xl bg-[#F5F8FC] border border-slate-200/80 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-100/80 text-[#0755C9] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-blue-100/80 text-[#EA580C] flex items-center justify-center">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <span className="text-[10px] uppercase font-bold text-slate-400 block">Direct Hotline</span>
-                    <a href={`tel:${businessInfo.phone}`} className="font-black text-slate-900 text-sm hover:text-[#0755C9]">
+                    <a href={`tel:${businessInfo.phone}`} className="font-black text-slate-900 text-sm hover:text-[#EA580C]">
                       {businessInfo.phone}
                     </a>
                   </div>
@@ -128,7 +128,7 @@ export default function NewsletterContactSection() {
                 </div>
                 <div>
                   <span className="text-[10px] uppercase font-bold text-slate-400 block">Email Inquiries</span>
-                  <a href={`mailto:${businessInfo.email}`} className="font-bold text-slate-900 text-xs hover:text-[#0755C9]">
+                  <a href={`mailto:${businessInfo.email}`} className="font-bold text-slate-900 text-xs hover:text-[#EA580C]">
                     {businessInfo.email}
                   </a>
                 </div>
@@ -151,7 +151,7 @@ export default function NewsletterContactSection() {
 
           {/* Right Column: Newsletter & Member Club Box */}
           <div className="lg:col-span-7">
-            <div className="bg-gradient-to-br from-[#10243A] to-[#0755C9] text-white p-8 sm:p-10 rounded-3xl shadow-xl shadow-blue-900/10 relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#0A2A43] to-[#EA580C] text-white p-8 sm:p-10 rounded-3xl shadow-xl shadow-blue-900/10 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
 
               <div className="relative z-10 space-y-6">
@@ -209,16 +209,16 @@ export default function NewsletterContactSection() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-[#0755C9] font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-[#EA580C] font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {submitting ? (
                       <>
-                        <Loader2 className="w-4 h-4 animate-spin text-[#0755C9]" />
+                        <Loader2 className="w-4 h-4 animate-spin text-[#EA580C]" />
                         <span>Subscribing...</span>
                       </>
                     ) : (
                       <>
-                        <Send className="w-4 h-4 text-[#0755C9]" />
+                        <Send className="w-4 h-4 text-[#EA580C]" />
                         <span>Subscribe to Nepal On Wheel</span>
                       </>
                     )}

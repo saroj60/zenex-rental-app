@@ -93,7 +93,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
             }}
             className={`flex-1 py-3 transition-colors ${
               mode === 'login'
-                ? 'text-[#0755C9] border-b-2 border-[#0755C9] font-black bg-blue-50/50'
+                ? 'text-[#EA580C] border-b-2 border-[#EA580C] font-black bg-blue-50/50'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -107,7 +107,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
             }}
             className={`flex-1 py-3 transition-colors ${
               mode === 'register'
-                ? 'text-[#0755C9] border-b-2 border-[#0755C9] font-black bg-blue-50/50'
+                ? 'text-[#EA580C] border-b-2 border-[#EA580C] font-black bg-blue-50/50'
                 : 'text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -142,7 +142,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="e.g. Saroj Shrestha"
-                  className="w-full pl-9 pr-3 py-2.5 text-xs font-medium border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                  className="w-full pl-9 pr-3 py-2.5 text-xs font-medium border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
                 />
               </div>
             </div>
@@ -158,7 +158,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="customer@nepalonwheel.com"
-                className="w-full pl-9 pr-3 py-2.5 text-xs font-medium border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                className="w-full pl-9 pr-3 py-2.5 text-xs font-medium border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
               />
             </div>
           </div>
@@ -174,7 +174,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   placeholder="+977 98XXXXXXXX"
-                  className="w-full pl-9 pr-3 py-2.5 text-xs font-medium border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                  className="w-full pl-9 pr-3 py-2.5 text-xs font-medium border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
                 />
               </div>
             </div>
@@ -190,7 +190,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2.5 text-xs font-medium border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                className="w-full pl-9 pr-3 py-2.5 text-xs font-medium border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
               />
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white font-black text-xs shadow-md shadow-blue-600/20 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-black text-xs shadow-md shadow-orange-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
           >
             {loading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -219,7 +219,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'login' }) {
               <button
                 type="button"
                 onClick={() => handleQuickLogin('customer')}
-                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-[#0755C9] text-slate-700 text-[11px] font-bold transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-blue-50 hover:text-[#EA580C] text-slate-700 text-[11px] font-bold transition-colors"
               >
                 Customer: Saroj
               </button>

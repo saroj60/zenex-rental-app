@@ -235,7 +235,7 @@ export default function SeoDashboard() {
                 type="button"
                 onClick={() => setRange(opt.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
-                  range === opt.id ? 'bg-white text-[#0755C9] shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+                  range === opt.id ? 'bg-white text-[#EA580C] shadow-2xs' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {opt.label}
@@ -254,7 +254,7 @@ export default function SeoDashboard() {
           <button
             type="button"
             onClick={exportCsv}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-bold hover:bg-blue-700 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold hover:bg-blue-700 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             Export CSV
@@ -347,7 +347,7 @@ export default function SeoDashboard() {
         {kpiCards.map((card) => (
           <div key={card.label} className="bg-white rounded-2xl border border-slate-200 p-5 space-y-1">
             <div className="text-xs font-bold text-slate-500">{card.label}</div>
-            <div className="text-2xl font-black text-[#10243A]">{card.value}</div>
+            <div className="text-2xl font-black text-[#0A2A43]">{card.value}</div>
             <div className="text-[11px] text-slate-400">{card.sub}</div>
           </div>
         ))}
@@ -359,7 +359,7 @@ export default function SeoDashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
           {funnelSteps.map((step, i) => (
             <div key={step.label} className="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center space-y-1">
-              <div className="text-[10px] uppercase font-black text-[#0755C9]">Step {i + 1}</div>
+              <div className="text-[10px] uppercase font-black text-[#EA580C]">Step {i + 1}</div>
               <div className="text-xl font-black text-slate-900">{step.value}</div>
               <div className="text-xs font-bold text-slate-700">{step.label}</div>
               <div className="text-[10px] text-slate-400">{step.note}</div>
@@ -399,7 +399,7 @@ export default function SeoDashboard() {
                       href={k.targetPage}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#0755C9] font-mono hover:underline inline-flex items-center gap-1"
+                      className="text-[#EA580C] font-mono hover:underline inline-flex items-center gap-1"
                     >
                       {k.targetPage}
                       <ExternalLink className="w-3 h-3" />
@@ -459,7 +459,7 @@ export default function SeoDashboard() {
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white font-bold cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold cursor-pointer"
           >
             Log Check
           </button>
@@ -496,7 +496,7 @@ export default function SeoDashboard() {
                         {log.mentioned}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-[#0755C9] font-mono">{log.citedUrl || '—'}</td>
+                    <td className="px-3 py-2 text-[#EA580C] font-mono">{log.citedUrl || '—'}</td>
                     <td className="px-3 py-2 text-slate-500">{log.checkedDate}</td>
                     <td className="px-3 py-2 text-right">
                       <button
@@ -538,7 +538,7 @@ export default function SeoDashboard() {
         {auditReport && (
           <div className="space-y-4">
             <div className="flex flex-wrap gap-3 text-xs font-bold">
-              <span className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#0755C9]">
+              <span className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#EA580C]">
                 Health Score: {auditReport.score}/100
               </span>
               <span className="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700">
@@ -641,7 +641,7 @@ export default function SeoDashboard() {
                 {a.severity === 'warning' ? (
                   <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
                 ) : (
-                  <Info className="w-4 h-4 text-[#0755C9] shrink-0" />
+                  <Info className="w-4 h-4 text-[#EA580C] shrink-0" />
                 )}
                 {a.title}
               </div>

@@ -111,7 +111,7 @@ export default function LoginScreen() {
       <div className="max-w-6xl mx-auto w-full flex items-center justify-between pb-6">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-[#0755C9] transition-colors bg-white px-3.5 py-2 rounded-xl shadow-xs border border-slate-200/80"
+          className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-[#EA580C] transition-colors bg-white px-3.5 py-2 rounded-xl shadow-xs border border-slate-200/80"
         >
           <ChevronLeft className="w-4 h-4" />
           <span>Back to Home</span>
@@ -119,7 +119,7 @@ export default function LoginScreen() {
 
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-600">
           <span>Need help?</span>
-          <a href="tel:+977014422334" className="text-[#0755C9] font-bold hover:underline">
+          <a href="tel:+977014422334" className="text-[#EA580C] font-bold hover:underline">
             +977 01-4422334
           </a>
         </div>
@@ -129,7 +129,7 @@ export default function LoginScreen() {
       <div className="max-w-4xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden my-auto">
         
         {/* Left Visual Highlight Panel (Desktop only) */}
-        <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-[#10243A] via-[#0D3B75] to-[#0755C9] p-8 text-white flex-col justify-between relative overflow-hidden">
+        <div className="hidden lg:flex lg:col-span-5 bg-gradient-to-br from-[#0A2A43] via-[#0D3B75] to-[#EA580C] p-8 text-white flex-col justify-between relative overflow-hidden">
           <div className="relative z-10">
             <NepalLogo size="md" />
             <div className="mt-12 space-y-3">
@@ -176,7 +176,7 @@ export default function LoginScreen() {
         {/* Right Form Panel */}
         <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
           <div className="mb-6">
-            <h1 className="text-2xl sm:text-3xl font-black text-[#10243A] tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#0A2A43] tracking-tight">
               Customer Sign In
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -210,7 +210,7 @@ export default function LoginScreen() {
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder="e.g. customer@nepalonwheel.com or 9815769007"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
                 />
               </div>
             </div>
@@ -224,7 +224,7 @@ export default function LoginScreen() {
                 <button
                   type="button"
                   onClick={() => setForgotModalOpen(true)}
-                  className="text-xs font-semibold text-[#0755C9] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#EA580C] hover:underline cursor-pointer"
                 >
                   Forgot password?
                 </button>
@@ -239,7 +239,7 @@ export default function LoginScreen() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
+                  className="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-3 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium placeholder:text-slate-400"
                 />
                 <button
                   type="button"
@@ -260,7 +260,7 @@ export default function LoginScreen() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 text-[#0755C9] rounded-md border-slate-300 focus:ring-[#0755C9] cursor-pointer"
+                  className="w-4 h-4 text-[#EA580C] rounded-md border-slate-300 focus:ring-[#EA580C] cursor-pointer"
                 />
                 <span className="text-xs font-semibold text-slate-600">Remember me on this browser</span>
               </label>
@@ -270,7 +270,7 @@ export default function LoginScreen() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 px-4 rounded-xl bg-[#0755C9] hover:bg-blue-700 active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-2"
+              className="w-full py-3.5 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-blue-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 mt-2"
             >
               {loading ? (
                 <>
@@ -289,7 +289,7 @@ export default function LoginScreen() {
           {/* Quick Demo Credentials for Reviewers & Testers */}
           <div className="mt-6 pt-5 border-t border-slate-100">
             <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-              <KeyRound className="w-3.5 h-3.5 text-[#0755C9]" />
+              <KeyRound className="w-3.5 h-3.5 text-[#EA580C]" />
               Quick Demo Logins
             </p>
             <div className="grid grid-cols-2 gap-2 text-xs">
@@ -298,7 +298,7 @@ export default function LoginScreen() {
                 onClick={() => fillCredentials('customer_phone')}
                 className="p-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-blue-50 hover:border-blue-200 text-left transition-colors cursor-pointer group"
               >
-                <div className="font-bold text-slate-800 group-hover:text-[#0755C9]">Saroj (Mobile)</div>
+                <div className="font-bold text-slate-800 group-hover:text-[#EA580C]">Saroj (Mobile)</div>
                 <div className="text-[10px] text-slate-500 font-mono">9815769007</div>
               </button>
 
@@ -307,7 +307,7 @@ export default function LoginScreen() {
                 onClick={() => fillCredentials('customer_email')}
                 className="p-2 rounded-xl bg-slate-50 border border-slate-200/80 hover:bg-blue-50 hover:border-blue-200 text-left transition-colors cursor-pointer group"
               >
-                <div className="font-bold text-slate-800 group-hover:text-[#0755C9]">Saroj (Email)</div>
+                <div className="font-bold text-slate-800 group-hover:text-[#EA580C]">Saroj (Email)</div>
                 <div className="text-[10px] text-slate-500 font-mono truncate">customer@nepalonwheel.com</div>
               </button>
             </div>
@@ -318,7 +318,7 @@ export default function LoginScreen() {
             Don't have an account yet?{' '}
             <Link
               to={redirectPath !== '/' ? `/register?redirect=${encodeURIComponent(redirectPath)}` : '/register'}
-              className="text-[#0755C9] font-bold hover:underline"
+              className="text-[#EA580C] font-bold hover:underline"
             >
               Create Account
             </Link>

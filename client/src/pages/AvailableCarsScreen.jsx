@@ -164,7 +164,7 @@ export default function AvailableCarsScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between selection:bg-[#0755C9] selection:text-white">
+    <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between selection:bg-[#EA580C] selection:text-white">
       <SeoHead
         title="Explore Rental Cars in Nepal | Self Drive, Jeep & SUV Fleet — Nepal On Wheel"
         description="Browse our full fleet of rental cars in Nepal: hatchbacks, sedans, 4WD jeeps, SUVs, EVs, and vans for self drive or with driver across Kathmandu, Pokhara, and Chitwan."
@@ -177,16 +177,16 @@ export default function AvailableCarsScreen() {
         {/* 1. Breadcrumbs & Title */}
         <div className="mb-6">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 mb-1">
-            <span onClick={() => navigate('/')} className="hover:text-[#0755C9] cursor-pointer">
+            <span onClick={() => navigate('/')} className="hover:text-[#EA580C] cursor-pointer">
               Home
             </span>
             <span>/</span>
-            <span className="text-[#0755C9] font-bold">Explore Cars</span>
+            <span className="text-[#EA580C] font-bold">Explore Cars</span>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#10243A] tracking-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0A2A43] tracking-tight">
                 Explore Available Cars in Nepal
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
@@ -196,7 +196,7 @@ export default function AvailableCarsScreen() {
 
             {/* Quick Fleet Counter Pill */}
             <div className="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 text-xs font-bold text-slate-700 shadow-2xs">
-              <span className="font-black text-[#0755C9]">{totalCount}</span> Available Vehicles
+              <span className="font-black text-[#EA580C]">{totalCount}</span> Available Vehicles
             </div>
           </div>
         </div>
@@ -236,12 +236,12 @@ export default function AvailableCarsScreen() {
                   Showing {vehicles.length} of {totalCount} vehicles
                 </span>
                 {filters.category !== 'all' && (
-                  <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[#0755C9] text-[11px] font-black uppercase">
+                  <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[#EA580C] text-[11px] font-black uppercase">
                     {filters.category}
                   </span>
                 )}
                 {filters.occasion && filters.occasion !== 'all' && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0755C9]/10 text-[#0755C9] border border-blue-200 text-xs font-black">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EA580C]/10 text-[#EA580C] border border-blue-200 text-xs font-black">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Occasion: <b>{filters.occasion.replace('-', ' ')}</b></span>
                     <button
@@ -263,7 +263,7 @@ export default function AvailableCarsScreen() {
                   <select
                     value={sort}
                     onChange={(e) => setSort(e.target.value)}
-                    className="pl-3 pr-8 py-2 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none cursor-pointer appearance-none"
+                    className="pl-3 pr-8 py-2 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none cursor-pointer appearance-none"
                   >
                     <option value="recommended">Recommended (Top Rated)</option>
                     <option value="price_asc">Price: Low to High</option>
@@ -288,7 +288,7 @@ export default function AvailableCarsScreen() {
                 <span className="text-[11px] font-bold text-slate-400">Active Filters:</span>
 
                 {filters.category !== 'all' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#0755C9] text-xs font-bold border border-blue-200">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#EA580C] text-xs font-bold border border-blue-200">
                     Category: {filters.category}
                     <X
                       onClick={() => setFilters({ ...filters, category: 'all' })}
@@ -298,7 +298,7 @@ export default function AvailableCarsScreen() {
                 )}
 
                 {filters.transmission !== 'all' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#0755C9] text-xs font-bold border border-blue-200">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#EA580C] text-xs font-bold border border-blue-200">
                     {filters.transmission}
                     <X
                       onClick={() => setFilters({ ...filters, transmission: 'all' })}
@@ -308,7 +308,7 @@ export default function AvailableCarsScreen() {
                 )}
 
                 {filters.fuelType !== 'all' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#0755C9] text-xs font-bold border border-blue-200">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#EA580C] text-xs font-bold border border-blue-200">
                     Fuel: {filters.fuelType}
                     <X
                       onClick={() => setFilters({ ...filters, fuelType: 'all' })}
@@ -318,7 +318,7 @@ export default function AvailableCarsScreen() {
                 )}
 
                 {filters.seats !== 'all' && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#0755C9] text-xs font-bold border border-blue-200">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#EA580C] text-xs font-bold border border-blue-200">
                     {filters.seats} Seats
                     <X
                       onClick={() => setFilters({ ...filters, seats: 'all' })}
@@ -330,7 +330,7 @@ export default function AvailableCarsScreen() {
                 {filters.features?.map((f) => (
                   <span
                     key={f}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#0755C9] text-xs font-bold border border-blue-200"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#EA580C] text-xs font-bold border border-blue-200"
                   >
                     {f}
                     <X
@@ -346,7 +346,7 @@ export default function AvailableCarsScreen() {
                 ))}
 
                 {filters.maxPrice < 30000 && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#0755C9] text-xs font-bold border border-blue-200">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-[#EA580C] text-xs font-bold border border-blue-200">
                     Under NPR {filters.maxPrice.toLocaleString()}
                     <X
                       onClick={() => setFilters({ ...filters, maxPrice: 30000 })}
@@ -391,11 +391,11 @@ export default function AvailableCarsScreen() {
             ) : vehicles.length === 0 ? (
               /* 5. Professional Empty State */
               <div className="bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 text-center max-w-lg mx-auto shadow-soft space-y-4 my-8">
-                <div className="w-16 h-16 rounded-2xl bg-blue-50 text-[#0755C9] flex items-center justify-center mx-auto shadow-xs">
+                <div className="w-16 h-16 rounded-2xl bg-blue-50 text-[#EA580C] flex items-center justify-center mx-auto shadow-xs">
                   <Car className="w-8 h-8" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-[#10243A]">
+                  <h3 className="text-lg font-black text-[#0A2A43]">
                     No Vehicles Match Your Search
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1 leading-relaxed">
@@ -407,7 +407,7 @@ export default function AvailableCarsScreen() {
                   <button
                     type="button"
                     onClick={handleResetFilters}
-                    className="px-6 py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white font-black text-xs shadow-md shadow-blue-600/20 inline-flex items-center gap-2 transition-all cursor-pointer"
+                    className="px-6 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-black text-xs shadow-md shadow-orange-600/25 inline-flex items-center gap-2 transition-all cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Reset All Filters</span>
@@ -444,7 +444,7 @@ export default function AvailableCarsScreen() {
                       onClick={() => setPage(pNum)}
                       className={`w-9 h-9 rounded-xl text-xs font-black transition-all ${
                         isActive
-                          ? 'bg-[#0755C9] text-white shadow-sm'
+                          ? 'bg-[#EA580C] text-white shadow-sm'
                           : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
                       }`}
                     >

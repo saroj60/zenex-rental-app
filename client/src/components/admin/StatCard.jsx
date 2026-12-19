@@ -13,8 +13,8 @@ const StatCard = ({
 }) => {
   const colorMap = {
     blue: {
-      iconBg: 'bg-blue-50 text-[#0755C9] border-blue-100',
-      badge: 'bg-blue-50 text-[#0755C9]',
+      iconBg: 'bg-blue-50 text-[#EA580C] border-blue-100',
+      badge: 'bg-blue-50 text-[#EA580C]',
     },
     emerald: {
       iconBg: 'bg-emerald-50 text-emerald-600 border-emerald-100',

@@ -102,7 +102,7 @@ const AdminSidebar = ({
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 h-screen z-50 flex flex-col bg-[#10243A] text-slate-300 transition-all duration-300 shadow-2xl border-r border-[#1B3550] ${
+        className={`fixed lg:sticky top-0 left-0 h-screen z-50 flex flex-col bg-[#0A2A43] text-slate-300 transition-all duration-300 shadow-2xl border-r border-[#1B3550] ${
           collapsed ? 'w-20' : 'w-64'
         } ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
@@ -112,7 +112,7 @@ const AdminSidebar = ({
         <div className="h-16 flex items-center justify-between px-4 border-b border-[#1B3550] flex-shrink-0">
           {!collapsed ? (
             <div className="flex items-center gap-3 overflow-hidden">
-              <div className="w-9 h-9 rounded-xl bg-[#0755C9] flex items-center justify-center text-white shadow-md flex-shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#EA580C] flex items-center justify-center text-white shadow-md flex-shrink-0">
                 <Car className="w-5 h-5 stroke-[2.2]" />
               </div>
               <div className="flex flex-col leading-tight">
@@ -126,7 +126,7 @@ const AdminSidebar = ({
             </div>
           ) : (
             <div className="w-full flex items-center justify-center">
-              <div className="w-9 h-9 rounded-xl bg-[#0755C9] flex items-center justify-center text-white shadow-md">
+              <div className="w-9 h-9 rounded-xl bg-[#EA580C] flex items-center justify-center text-white shadow-md">
                 <Car className="w-5 h-5 stroke-[2.2]" />
               </div>
             </div>
@@ -167,7 +167,7 @@ const AdminSidebar = ({
                     title={collapsed ? item.label : undefined}
                     className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-bold transition-all relative group ${
                       isActive
-                        ? 'bg-[#0755C9] text-white shadow-md'
+                        ? 'bg-[#EA580C] text-white shadow-md'
                         : 'text-slate-300 hover:text-white hover:bg-[#16304D]'
                     }`}
                   >

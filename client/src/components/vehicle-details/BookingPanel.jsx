@@ -232,7 +232,7 @@ export default function BookingPanel({
             Rate for {durationDays} {durationDays === 1 ? 'Day' : 'Days'}
           </span>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black text-[#10243A]">
+            <span className="text-2xl font-black text-[#0A2A43]">
               NPR {baseRental.toLocaleString()}
             </span>
           </div>
@@ -245,7 +245,7 @@ export default function BookingPanel({
         <div className="text-right">
           {checkingAvailability ? (
             <div className="flex items-center gap-1.5 text-xs text-slate-400 font-bold">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0755C9]" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#EA580C]" />
               <span>Verifying...</span>
             </div>
           ) : (
@@ -299,7 +299,7 @@ export default function BookingPanel({
             onClick={() => setRentalType('self_drive')}
             className={`py-2 px-3 rounded-xl text-xs font-bold transition-all border flex items-center justify-center gap-1.5 ${
               isSelfDrive
-                ? 'bg-[#0755C9] text-white border-[#0755C9] shadow-xs'
+                ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-xs'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
             }`}
           >
@@ -311,7 +311,7 @@ export default function BookingPanel({
             onClick={() => setRentalType('with_driver')}
             className={`py-2 px-3 rounded-xl text-xs font-bold transition-all border flex items-center justify-center gap-1.5 ${
               !isSelfDrive
-                ? 'bg-[#0755C9] text-white border-[#0755C9] shadow-xs'
+                ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-xs'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
             }`}
           >
@@ -335,7 +335,7 @@ export default function BookingPanel({
               value={pickupLocation}
               onChange={(e) => setPickupLocation(e.target.value)}
               placeholder="Type city, airport, hotel, or hub..."
-              className="w-full pl-3 pr-8 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl outline-none focus:border-[#0755C9] transition-all"
+              className="w-full pl-3 pr-8 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl outline-none focus:border-[#EA580C] transition-all"
             />
             <datalist id="booking-panel-pickup-hubs">
               {NEPAL_LOCATIONS.map((loc) => (
@@ -358,7 +358,7 @@ export default function BookingPanel({
               value={dropoffLocation}
               onChange={(e) => setDropoffLocation(e.target.value)}
               placeholder="Type return city, hotel, or hub..."
-              className="w-full pl-3 pr-8 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl outline-none focus:border-[#0755C9] transition-all"
+              className="w-full pl-3 pr-8 py-2.5 text-xs font-bold text-slate-900 bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl outline-none focus:border-[#EA580C] transition-all"
             />
             <datalist id="booking-panel-dropoff-hubs">
               {NEPAL_LOCATIONS.map((loc) => (
@@ -381,7 +381,7 @@ export default function BookingPanel({
             min={getTodayString()}
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            className="w-full px-2.5 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0755C9]"
+            className="w-full px-2.5 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#EA580C]"
           />
           <select
             value={pickupTime}
@@ -405,7 +405,7 @@ export default function BookingPanel({
             min={startDate || getTodayString()}
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
-            className="w-full px-2.5 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0755C9]"
+            className="w-full px-2.5 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#EA580C]"
           />
           <select
             value={returnTime}
@@ -432,7 +432,7 @@ export default function BookingPanel({
             value={couponCode}
             onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
             placeholder="e.g. EXPLORENEPAL"
-            className="flex-1 px-3 py-2 text-xs font-mono font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0755C9]"
+            className="flex-1 px-3 py-2 text-xs font-mono font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#EA580C]"
           />
           <button
             type="submit"
@@ -480,7 +480,7 @@ export default function BookingPanel({
 
         <div className="pt-2 border-t border-slate-200 flex justify-between items-baseline font-black">
           <span className="text-slate-900">Estimated Total:</span>
-          <span className="text-lg text-[#0755C9]">NPR {estimatedTotal.toLocaleString()}</span>
+          <span className="text-lg text-[#EA580C]">NPR {estimatedTotal.toLocaleString()}</span>
         </div>
       </div>
 

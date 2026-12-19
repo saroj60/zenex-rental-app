@@ -30,7 +30,7 @@ export default function SimilarVehiclesSection({ vehicleId, rentalType = 'with_d
     <div className="space-y-4 pt-6">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-xl font-black text-[#10243A] tracking-tight">
+          <h3 className="text-xl font-black text-[#0A2A43] tracking-tight">
             Similar Rental Vehicles You May Like
           </h3>
           <p className="text-xs text-slate-500 font-semibold">
@@ -41,7 +41,7 @@ export default function SimilarVehiclesSection({ vehicleId, rentalType = 'with_d
         <button
           type="button"
           onClick={() => navigate('/cars')}
-          className="text-xs font-black text-[#0755C9] hover:underline flex items-center gap-1"
+          className="text-xs font-black text-[#EA580C] hover:underline flex items-center gap-1"
         >
           <span>View All</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -50,7 +50,7 @@ export default function SimilarVehiclesSection({ vehicleId, rentalType = 'with_d
 
       {loading ? (
         <div className="py-8 flex items-center justify-center text-slate-400 gap-2">
-          <Loader2 className="w-5 h-5 animate-spin text-[#0755C9]" />
+          <Loader2 className="w-5 h-5 animate-spin text-[#EA580C]" />
           <span className="text-xs font-bold">Finding comparable cars...</span>
         </div>
       ) : (
@@ -71,7 +71,7 @@ export default function SimilarVehiclesSection({ vehicleId, rentalType = 'with_d
                 className="bg-white rounded-3xl p-4 border border-slate-200/80 shadow-soft hover:shadow-xl hover:border-blue-200 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
               >
                 <div className="relative h-40 bg-slate-50 rounded-2xl p-3 flex items-center justify-center overflow-hidden mb-3">
-                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-white/90 text-[#0755C9] border border-blue-200">
+                  <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-white/90 text-[#EA580C] border border-blue-200">
                     {v.category}
                   </span>
                   <img
@@ -86,7 +86,7 @@ export default function SimilarVehiclesSection({ vehicleId, rentalType = 'with_d
 
                 <div className="space-y-2">
                   <div className="flex items-baseline justify-between">
-                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#0755C9] transition-colors truncate">
+                    <h4 className="text-sm font-black text-slate-900 group-hover:text-[#EA580C] transition-colors truncate">
                       {v.name}
                     </h4>
                     <span className="text-[11px] font-semibold text-slate-400">
@@ -134,7 +134,7 @@ export default function SimilarVehiclesSection({ vehicleId, rentalType = 'with_d
                       </a>
                       <button
                         type="button"
-                        className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#0755C9] group-hover:bg-[#0755C9] group-hover:text-white font-extrabold text-[11px] transition-colors"
+                        className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#EA580C] group-hover:bg-[#EA580C] group-hover:text-white font-extrabold text-[11px] transition-colors"
                       >
                         View
                       </button>

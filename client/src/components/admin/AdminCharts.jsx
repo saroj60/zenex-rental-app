@@ -85,7 +85,7 @@ const AdminCharts = ({
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#0755C9]"></span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C]"></span>
               <h3 className="font-black text-slate-900 text-sm sm:text-base">
                 Monthly Revenue (NPR)
               </h3>
@@ -94,7 +94,7 @@ const AdminCharts = ({
               Gross rental income collected over the last 7 months
             </p>
           </div>
-          <span className="text-[10px] font-extrabold text-[#0755C9] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
+          <span className="text-[10px] font-extrabold text-[#EA580C] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
             NPR 15.04L YTD
           </span>
         </div>
@@ -104,8 +104,8 @@ const AdminCharts = ({
             <AreaChart data={monthlyRevenue} margin={{ top: 10, right: 10, left: -15, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#0755C9" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#0755C9" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#EA580C" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="#EA580C" stopOpacity={0.0} />
                 </linearGradient>
                 <linearGradient id="colorTarget" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#10B981" stopOpacity={0.2} />
@@ -120,7 +120,7 @@ const AdminCharts = ({
                 type="monotone"
                 dataKey="revenue"
                 name="Revenue"
-                stroke="#0755C9"
+                stroke="#EA580C"
                 strokeWidth={3}
                 fillOpacity={1}
                 fill="url(#colorRevenue)"
@@ -155,8 +155,8 @@ const AdminCharts = ({
             </p>
           </div>
           <div className="flex items-center gap-2 text-[10px] font-bold">
-            <span className="flex items-center gap-1 text-[#0755C9]">
-              <span className="w-2 h-2 rounded-full bg-[#0755C9]"></span> With Driver
+            <span className="flex items-center gap-1 text-[#EA580C]">
+              <span className="w-2 h-2 rounded-full bg-[#EA580C]"></span> With Driver
             </span>
             <span className="flex items-center gap-1 text-sky-500">
               <span className="w-2 h-2 rounded-full bg-sky-400"></span> Self Drive
@@ -171,7 +171,7 @@ const AdminCharts = ({
               <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#64748B' }} />
               <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#64748B' }} />
               <Tooltip content={<CountTooltip />} />
-              <Bar dataKey="withDriver" name="With Driver" fill="#0755C9" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="withDriver" name="With Driver" fill="#EA580C" radius={[4, 4, 0, 0]} />
               <Bar dataKey="selfDrive" name="Self Drive" fill="#38BDF8" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>

@@ -52,7 +52,7 @@ export default function VehicleCard({ vehicle, onBookNow }) {
       <div className="relative h-36 sm:h-52 bg-slate-900 overflow-hidden">
         {/* Top Badges */}
         <div className="absolute top-2 left-2 sm:top-3.5 sm:left-3.5 flex items-center gap-1 z-10">
-          <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#0755C9] shadow-xs">
+          <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-white/95 backdrop-blur-md text-[#EA580C] shadow-xs">
             {vehicle.category}
           </span>
           {vehicle.isFeatured && (
@@ -116,7 +116,7 @@ export default function VehicleCard({ vehicle, onBookNow }) {
         {/* Title, Brand & Registration */}
         <div>
           <div className="flex items-baseline justify-between gap-1">
-            <h3 className="text-xs sm:text-base font-black text-slate-900 group-hover:text-[#0755C9] transition-colors truncate">
+            <h3 className="text-xs sm:text-base font-black text-slate-900 group-hover:text-[#EA580C] transition-colors truncate">
               {vehicle.name}
             </h3>
             <span className="hidden sm:inline text-xs font-semibold text-slate-400 flex-shrink-0 ml-2">
@@ -143,7 +143,7 @@ export default function VehicleCard({ vehicle, onBookNow }) {
             <span className="truncate">{vehicle.fuelType || 'Petrol'}</span>
           </div>
           <div className="hidden sm:flex p-1.5 bg-slate-50 rounded-xl flex-col items-center justify-center">
-            <Snowflake className="w-3.5 h-3.5 text-[#0755C9] mb-1" />
+            <Snowflake className="w-3.5 h-3.5 text-[#EA580C] mb-1" />
             <span>{vehicle.hasAC !== false ? 'AC' : 'Non-AC'}</span>
           </div>
         </div>
@@ -151,7 +151,7 @@ export default function VehicleCard({ vehicle, onBookNow }) {
         {/* Rental Mode Indicator */}
         <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-bold text-slate-500">
           <span className="text-slate-400 font-medium">Rental Mode:</span>
-          <span className="text-[#0755C9] font-black capitalize">
+          <span className="text-[#EA580C] font-black capitalize">
             {rentalType === 'self_drive' ? 'Self Drive' : 'With Driver'}
           </span>
           <span className="text-slate-300">•</span>
@@ -195,7 +195,7 @@ export default function VehicleCard({ vehicle, onBookNow }) {
                 e.stopPropagation();
                 if (onBookNow) onBookNow(vehicle);
               }}
-              className="flex-1 sm:flex-none px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-[11px] sm:text-xs font-black shadow-md shadow-blue-600/20 flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 sm:flex-none px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-[11px] sm:text-xs font-black shadow-md shadow-orange-600/25 flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <span>Book</span>
               <span className="hidden sm:inline">Now</span>

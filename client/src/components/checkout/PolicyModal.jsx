@@ -7,7 +7,7 @@ export default function PolicyModal({ isOpen, onClose, policyType = 'terms' }) {
   const contentMap = {
     terms: {
       title: 'Rental Terms & Conditions',
-      icon: <FileText className="w-5 h-5 text-[#0755C9]" />,
+      icon: <FileText className="w-5 h-5 text-[#EA580C]" />,
       body: (
         <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
           <p className="font-semibold text-slate-800">
@@ -35,7 +35,7 @@ export default function PolicyModal({ isOpen, onClose, policyType = 'terms' }) {
     },
     cancellation: {
       title: 'Cancellation & Rescheduling Policy',
-      icon: <RotateCcw className="w-5 h-5 text-[#0755C9]" />,
+      icon: <RotateCcw className="w-5 h-5 text-[#EA580C]" />,
       body: (
         <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
           <p className="font-semibold text-slate-800">
@@ -60,7 +60,7 @@ export default function PolicyModal({ isOpen, onClose, policyType = 'terms' }) {
     },
     refund: {
       title: 'Refund & Deposit Policy',
-      icon: <ShieldCheck className="w-5 h-5 text-[#0755C9]" />,
+      icon: <ShieldCheck className="w-5 h-5 text-[#EA580C]" />,
       body: (
         <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
           <p className="font-semibold text-slate-800">
@@ -85,7 +85,7 @@ export default function PolicyModal({ isOpen, onClose, policyType = 'terms' }) {
     },
     privacy: {
       title: 'Privacy & Identity Protection Policy',
-      icon: <Lock className="w-5 h-5 text-[#0755C9]" />,
+      icon: <Lock className="w-5 h-5 text-[#EA580C]" />,
       body: (
         <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
           <p className="font-semibold text-slate-800">
@@ -119,7 +119,7 @@ export default function PolicyModal({ isOpen, onClose, policyType = 'terms' }) {
               {active.icon}
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-[#10243A]">{active.title}</h3>
+              <h3 className="text-base sm:text-lg font-bold text-[#0A2A43]">{active.title}</h3>
               <p className="text-[11px] text-slate-400">Nepal On Wheel Official Regulatory Policy</p>
             </div>
           </div>
@@ -142,7 +142,7 @@ export default function PolicyModal({ isOpen, onClose, policyType = 'terms' }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-[#0755C9] text-white text-xs font-bold hover:bg-blue-700 transition-all cursor-pointer shadow-xs"
+            className="px-5 py-2.5 rounded-xl bg-[#EA580C] text-white text-xs font-bold hover:bg-blue-700 transition-all cursor-pointer shadow-xs"
           >
             Understood & Close
           </button>

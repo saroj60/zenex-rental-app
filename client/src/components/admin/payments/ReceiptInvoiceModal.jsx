@@ -71,7 +71,7 @@ export default function ReceiptInvoiceModal({ isOpen, onClose, payment }) {
         {/* Header toolbar (Hidden on Print) */}
         <div className="no-print flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50">
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-blue-100 text-[#0755C9]">
+            <span className="p-1.5 rounded-lg bg-blue-100 text-[#EA580C]">
               <ReceiptIcon className="w-5 h-5" />
             </span>
             <div>
@@ -82,7 +82,7 @@ export default function ReceiptInvoiceModal({ isOpen, onClose, payment }) {
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="px-3.5 py-1.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm shadow-blue-500/20"
+              className="px-3.5 py-1.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold flex items-center gap-1.5 shadow-sm shadow-blue-500/20"
             >
               <Printer className="w-4 h-4" /> Print / PDF
             </button>
@@ -101,11 +101,11 @@ export default function ReceiptInvoiceModal({ isOpen, onClose, payment }) {
           {/* Company & Invoice Header */}
           <div className="flex justify-between items-start border-b border-slate-200 pb-6">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-[#0755C9] text-white flex items-center justify-center font-black text-xl shadow-md">
+              <div className="w-12 h-12 rounded-xl bg-[#EA580C] text-white flex items-center justify-center font-black text-xl shadow-md">
                 <Car className="w-7 h-7" />
               </div>
               <div>
-                <h1 className="text-xl font-black text-[#10243A] tracking-tight">Nepal On Wheel</h1>
+                <h1 className="text-xl font-black text-[#0A2A43] tracking-tight">Nepal On Wheel</h1>
                 <p className="text-xs font-semibold text-slate-500">Government Approved Fleet Operations</p>
                 <p className="text-[11px] text-slate-400 mt-0.5">
                   PAN / VAT: <span className="font-mono font-bold text-slate-600">609821445</span> • Ward No. 3, Lazimpat, Kathmandu
@@ -146,7 +146,7 @@ export default function ReceiptInvoiceModal({ isOpen, onClose, payment }) {
               <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
                 Reservation Details:
               </span>
-              <p className="font-mono font-bold text-[#0755C9]">
+              <p className="font-mono font-bold text-[#EA580C]">
                 Booking ID: {booking.bookingId || `#${booking._id?.slice(-6) || 'NCR-10456'}`}
               </p>
               <p className="text-slate-700 font-semibold mt-0.5">
@@ -249,7 +249,7 @@ export default function ReceiptInvoiceModal({ isOpen, onClose, payment }) {
             </div>
 
             <div className="text-right">
-              <p className="font-bold text-[#0755C9]">For Nepal On Wheel Services Pvt. Ltd.</p>
+              <p className="font-bold text-[#EA580C]">For Nepal On Wheel Services Pvt. Ltd.</p>
               <div className="h-10 border-b border-dashed border-slate-300 w-44 ml-auto mt-4 flex items-end justify-end">
                 <span className="font-serif italic font-bold text-slate-400 text-xs">Authorized Signatory</span>
               </div>

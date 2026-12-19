@@ -38,7 +38,7 @@ export default function SpecialOffersSection() {
   };
 
   return (
-    <section id="offers" className="py-20 bg-gradient-to-br from-[#0F2236] via-[#10243A] to-[#0755C9] text-white relative overflow-hidden">
+    <section id="offers" className="py-20 bg-gradient-to-br from-[#0F2236] via-[#0A2A43] to-[#EA580C] text-white relative overflow-hidden">
       {/* Decorative ambient elements */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -64,7 +64,7 @@ export default function SpecialOffersSection() {
             <button
               type="button"
               onClick={() => navigate('/cars')}
-              className="px-6 py-3 rounded-2xl bg-[#0755C9] hover:bg-blue-600 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-blue-700/30 inline-flex items-center gap-2 transition-all cursor-pointer"
+              className="px-6 py-3 rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-orange-700/30 inline-flex items-center gap-2 transition-all cursor-pointer"
             >
               <span>Explore Offers</span>
               <ArrowRight className="w-4 h-4" />
@@ -116,7 +116,7 @@ export default function SpecialOffersSection() {
                   <button
                     type="button"
                     onClick={() => handleCopyCode(coupon.code)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-[#10243A] hover:bg-amber-400 font-black text-xs transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white text-[#0A2A43] hover:bg-amber-400 font-black text-xs transition-colors cursor-pointer"
                   >
                     {copiedCode === coupon.code ? (
                       <>

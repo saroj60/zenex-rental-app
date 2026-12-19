@@ -78,7 +78,7 @@ const WelcomeScreen = () => {
         {/* Carousel Pagination dots matching screenshot (Center dot active royal blue) */}
         <div className="flex items-center gap-2 mt-6">
           <span className="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-          <span className="w-7 h-2.5 rounded-full bg-[#0755C9] transition-all shadow-xs"></span>
+          <span className="w-7 h-2.5 rounded-full bg-[#EA580C] transition-all shadow-xs"></span>
           <span className="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
         </div>
       </div>
@@ -88,7 +88,7 @@ const WelcomeScreen = () => {
         <button
           type="button"
           onClick={handleGetStarted}
-          className="w-full py-4 rounded-2xl bg-[#0755C9] text-white font-extrabold text-base shadow-lg shadow-blue-600/30 hover:bg-[#053E94] active:scale-[0.99] transition-all flex items-center justify-center gap-2 group"
+          className="w-full py-4 rounded-2xl bg-[#EA580C] text-white font-extrabold text-base shadow-lg shadow-orange-600/30 hover:bg-[#053E94] active:scale-[0.99] transition-all flex items-center justify-center gap-2 group"
         >
           <span>Get Started</span>
           <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -134,7 +134,7 @@ const WelcomeScreen = () => {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                      className="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                       required
                     />
                   </div>
@@ -144,7 +144,7 @@ const WelcomeScreen = () => {
                       type="text"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                      className="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                       required
                     />
                   </div>
@@ -157,7 +157,7 @@ const WelcomeScreen = () => {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                  className="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                   required
                 />
               </div>
@@ -168,7 +168,7 @@ const WelcomeScreen = () => {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                  className="w-full mt-1 px-3 py-2 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                   required
                 />
               </div>
@@ -184,7 +184,7 @@ const WelcomeScreen = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 py-2.5 rounded-xl bg-[#0755C9] text-white text-xs font-bold shadow-md hover:bg-blue-700 disabled:opacity-50"
+                  className="flex-1 py-2.5 rounded-xl bg-[#EA580C] text-white text-xs font-bold shadow-md hover:bg-blue-700 disabled:opacity-50"
                 >
                   {loading ? 'Processing...' : authMode === 'login' ? 'Login' : 'Sign Up'}
                 </button>

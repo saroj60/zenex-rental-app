@@ -33,8 +33,8 @@ const METHOD_CONFIG = {
   },
   cash: {
     label: 'Cash',
-    badge: 'bg-blue-50 text-[#0755C9] border-blue-200',
-    dot: 'bg-[#0755C9]',
+    badge: 'bg-blue-50 text-[#EA580C] border-blue-200',
+    dot: 'bg-[#EA580C]',
   },
   bank_transfer: {
     label: 'Bank Transfer',
@@ -137,7 +137,7 @@ const PaymentTableView = ({
   if (loading) {
     return (
       <div className="bg-white rounded-2xl p-12 border border-slate-100 shadow-soft text-center space-y-3">
-        <div className="w-8 h-8 border-3 border-[#0755C9] border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="w-8 h-8 border-3 border-[#EA580C] border-t-transparent rounded-full animate-spin mx-auto" />
         <p className="text-xs font-bold text-slate-500">Loading Nepal On Wheel transactions...</p>
       </div>
     );
@@ -174,7 +174,7 @@ const PaymentTableView = ({
               {/* Header: Transaction ID & Status */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold font-mono text-[#0755C9] text-xs">
+                  <span className="font-extrabold font-mono text-[#EA580C] text-xs">
                     {p.transactionId}
                   </span>
                   <button
@@ -217,7 +217,7 @@ const PaymentTableView = ({
                 <button
                   type="button"
                   onClick={() => onViewDetails(p)}
-                  className="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-blue-50 text-[#0755C9] font-bold text-xs flex items-center gap-1"
+                  className="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-blue-50 text-[#EA580C] font-bold text-xs flex items-center gap-1"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>View</span>
@@ -290,7 +290,7 @@ const PaymentTableView = ({
                   {/* 1. Transaction ID */}
                   <td className="py-3 px-3.5 whitespace-nowrap">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-extrabold font-mono text-[#0755C9]">
+                      <span className="font-extrabold font-mono text-[#EA580C]">
                         {p.transactionId}
                       </span>
                       <button
@@ -319,7 +319,7 @@ const PaymentTableView = ({
                     <button
                       type="button"
                       onClick={() => onViewBooking(booking)}
-                      className="font-mono font-bold text-slate-800 hover:text-[#0755C9] hover:underline"
+                      className="font-mono font-bold text-slate-800 hover:text-[#EA580C] hover:underline"
                     >
                       {booking.bookingId || 'NCR-Trip'}
                     </button>
@@ -407,7 +407,7 @@ const PaymentTableView = ({
                         type="button"
                         onClick={() => onViewDetails(p)}
                         title="View Complete Transaction Breakdown"
-                        className="p-1.5 bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-[#0755C9] rounded-lg transition-colors border border-slate-200"
+                        className="p-1.5 bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-[#EA580C] rounded-lg transition-colors border border-slate-200"
                       >
                         <Eye className="w-3.5 h-3.5" />
                       </button>

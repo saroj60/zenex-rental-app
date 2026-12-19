@@ -79,14 +79,14 @@ export default function OccasionBlogPage() {
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col">
       {/* Article Hero */}
-      <section className="relative bg-[#0E1F33] text-white overflow-hidden">
+      <section className="relative bg-[#071E30] text-white overflow-hidden">
         <div className="absolute inset-0 opacity-35">
           <img
             src={heroImage}
             alt={blog.title}
             className="w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1F33] via-[#0E1F33]/80 to-[#0E1F33]/50" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071E30] via-[#071E30]/80 to-[#071E30]/50" />
         </div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10 space-y-4">
@@ -117,7 +117,7 @@ export default function OccasionBlogPage() {
             <button
               type="button"
               onClick={() => navigate(`/cars?occasion=${blog.id}`)}
-              className="px-5 py-3 rounded-xl bg-[#0755C9] hover:bg-blue-600 text-white text-xs sm:text-sm font-black shadow-lg flex items-center gap-2 transition-all cursor-pointer"
+              className="px-5 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-black shadow-lg flex items-center gap-2 transition-all cursor-pointer"
             >
               <Car className="w-4 h-4" />
               <span>Browse Matching Vehicles</span>
@@ -154,7 +154,7 @@ export default function OccasionBlogPage() {
 
           {blog.sections.map((sec) => (
             <div key={sec.heading} className="space-y-2">
-              <h2 className="text-lg sm:text-xl font-black text-[#10243A]">
+              <h2 className="text-lg sm:text-xl font-black text-[#0A2A43]">
                 {sec.heading}
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">{sec.body}</p>
@@ -163,7 +163,7 @@ export default function OccasionBlogPage() {
 
           {/* Recommended Fleet */}
           <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 border border-blue-100 space-y-2.5">
-            <h3 className="text-xs font-black uppercase tracking-wider text-[#0755C9]">
+            <h3 className="text-xs font-black uppercase tracking-wider text-[#EA580C]">
               Recommended Nepal On Wheel Fleet
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -172,7 +172,7 @@ export default function OccasionBlogPage() {
                   key={car}
                   type="button"
                   onClick={() => navigate(`/cars?occasion=${blog.id}`)}
-                  className="px-3 py-1.5 rounded-xl bg-white border border-blue-200 text-xs font-bold text-slate-800 hover:text-[#0755C9] transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-white border border-blue-200 text-xs font-bold text-slate-800 hover:text-[#EA580C] transition-colors cursor-pointer"
                 >
                   {car}
                 </button>
@@ -182,7 +182,7 @@ export default function OccasionBlogPage() {
 
           {/* FAQs */}
           <div className="space-y-3 pt-2 border-t border-slate-100">
-            <h2 className="text-lg font-black text-[#10243A]">
+            <h2 className="text-lg font-black text-[#0A2A43]">
               Frequently Asked Questions
             </h2>
             {blog.faqs.map((faq) => (
@@ -210,12 +210,12 @@ export default function OccasionBlogPage() {
               <Link
                 key={item.id}
                 to={`/occasions/${item.id}`}
-                className="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-[#0755C9] flex items-center justify-between gap-3 transition-colors"
+                className="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-[#EA580C] flex items-center justify-between gap-3 transition-colors"
               >
                 <span className="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1">
                   {item.title}
                 </span>
-                <ArrowRight className="w-4 h-4 text-[#0755C9] shrink-0" />
+                <ArrowRight className="w-4 h-4 text-[#EA580C] shrink-0" />
               </Link>
             ))}
           </div>

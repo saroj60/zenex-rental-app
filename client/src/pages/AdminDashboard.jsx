@@ -290,7 +290,7 @@ const AdminDashboard = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#0E1F33] flex items-center justify-center p-6 text-white">
+      <div className="min-h-screen bg-[#071E30] flex items-center justify-center p-6 text-white">
         <Loader2 className="w-8 h-8 animate-spin text-sky-400" />
       </div>
     );
@@ -298,10 +298,10 @@ const AdminDashboard = () => {
 
   if (!isAdmin) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#0E1F33] via-[#10243A] to-[#0755C9] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-[#071E30] via-[#0A2A43] to-[#EA580C] flex items-center justify-center p-4">
         <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-100 p-6 sm:p-8 space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0755C9] flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#EA580C] flex items-center justify-center mx-auto">
               <Lock className="w-6 h-6" />
             </div>
             <h1 className="text-xl font-black text-slate-900">Nepal On Wheel Admin Login</h1>
@@ -326,7 +326,7 @@ const AdminDashboard = () => {
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
                 placeholder="admin@nepalonwheel.com"
-                className="w-full px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                className="w-full px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
               />
             </div>
 
@@ -340,14 +340,14 @@ const AdminDashboard = () => {
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#0755C9] outline-none"
+                className="w-full px-3.5 py-2.5 text-sm font-bold text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:border-[#EA580C] outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={loggingIn}
-              className="w-full py-3 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-sm font-black shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
+              className="w-full py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-black shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-60"
             >
               {loggingIn ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lock className="w-4 h-4" />}
               <span>{loggingIn ? 'Signing in...' : 'Sign In to Admin Panel'}</span>
@@ -367,7 +367,7 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F8FC] flex text-[#0E1726]">
+    <div className="min-h-screen bg-[#F5F8FC] flex text-[#0A2A43]">
       {/* 1. LEFT SIDEBAR */}
       <AdminSidebar
         activeTab={activeTab}
@@ -427,10 +427,10 @@ const AdminDashboard = () => {
                   <button
                     type="button"
                     onClick={fetchAdminData}
-                    className="p-2 text-slate-600 hover:text-[#0755C9] bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors shadow-2xs"
+                    className="p-2 text-slate-600 hover:text-[#EA580C] bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors shadow-2xs"
                     title="Refresh KPI statistics"
                   >
-                    <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#0755C9]' : ''}`} />
+                    <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#EA580C]' : ''}`} />
                   </button>
                 </div>
 
@@ -585,7 +585,7 @@ const AdminDashboard = () => {
                 <button
                   type="button"
                   onClick={() => setShowAddVehicleModal(true)}
-                  className="px-4 py-2 bg-[#0755C9] text-white rounded-xl text-xs font-black shadow-md flex items-center gap-1.5 hover:bg-[#053e94] transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-[#EA580C] text-white rounded-xl text-xs font-black shadow-md flex items-center gap-1.5 hover:bg-[#053e94] transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add Vehicle</span>
@@ -623,7 +623,7 @@ const AdminDashboard = () => {
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="font-extrabold text-sm text-slate-900 truncate">{v.name}</h3>
-                        <span className="text-[10px] font-black uppercase text-[#0755C9] bg-blue-50 px-2 py-0.5 rounded-full shrink-0">
+                        <span className="text-[10px] font-black uppercase text-[#EA580C] bg-blue-50 px-2 py-0.5 rounded-full shrink-0">
                           {v.category}
                         </span>
                       </div>
@@ -692,7 +692,7 @@ const AdminDashboard = () => {
                       <div key={c._id} className="p-4 space-y-2.5 text-xs">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-full bg-blue-50 text-[#0755C9] font-black flex items-center justify-center text-xs">
+                            <div className="w-8 h-8 rounded-full bg-blue-50 text-[#EA580C] font-black flex items-center justify-center text-xs">
                               {c.name ? c.name.charAt(0).toUpperCase() : 'C'}
                             </div>
                             <div>
@@ -812,7 +812,7 @@ const AdminDashboard = () => {
                     className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none"
                   />
                 </div>
-                <button type="submit" className="px-4 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shrink-0">
+                <button type="submit" className="px-4 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shrink-0">
                   <Plus className="w-4 h-4" /> Log Service
                 </button>
               </form>

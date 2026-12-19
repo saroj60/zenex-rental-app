@@ -154,7 +154,7 @@ export default function VehicleDetailsScreen() {
         </p>
         <button
           onClick={() => navigate('/cars')}
-          className="px-6 py-2.5 bg-[#0755C9] hover:bg-blue-700 text-white font-black text-xs rounded-xl shadow-md shadow-blue-600/20"
+          className="px-6 py-2.5 bg-[#EA580C] hover:bg-[#C2410C] text-white font-black text-xs rounded-xl shadow-md shadow-orange-600/25"
         >
           Back to Available Cars
         </button>
@@ -165,7 +165,7 @@ export default function VehicleDetailsScreen() {
   const isFav = isFavorite(vehicle._id);
 
   return (
-    <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between selection:bg-[#0755C9] selection:text-white">
+    <div className="min-h-screen bg-[#F5F8FC] flex flex-col justify-between selection:bg-[#EA580C] selection:text-white">
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20 w-full flex-1">
         
@@ -173,11 +173,11 @@ export default function VehicleDetailsScreen() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           {/* Breadcrumb Navigation */}
           <nav className="flex items-center gap-2 text-xs font-semibold text-slate-400 overflow-x-auto whitespace-nowrap">
-            <Link to="/" className="hover:text-[#0755C9] transition-colors">
+            <Link to="/" className="hover:text-[#EA580C] transition-colors">
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <Link to="/cars" className="hover:text-[#0755C9] transition-colors">
+            <Link to="/cars" className="hover:text-[#EA580C] transition-colors">
               Explore Cars
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -191,7 +191,7 @@ export default function VehicleDetailsScreen() {
             <button
               type="button"
               onClick={handleShare}
-              className="relative px-3 py-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs text-xs font-bold text-slate-700 hover:text-[#0755C9] hover:bg-slate-50 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="relative px-3 py-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs text-xs font-bold text-slate-700 hover:text-[#EA580C] hover:bg-slate-50 transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>Share</span>
@@ -224,7 +224,7 @@ export default function VehicleDetailsScreen() {
             {/* Title & Review Summary Header */}
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-50 text-[#0755C9] border border-blue-200">
+                <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-blue-50 text-[#EA580C] border border-blue-200">
                   {vehicle.category}
                 </span>
                 <span className="text-xs text-slate-400 font-bold">•</span>
@@ -233,7 +233,7 @@ export default function VehicleDetailsScreen() {
                 <span className="text-xs text-slate-500 font-semibold">{vehicle.modelYear || 2024}</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#10243A] tracking-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0A2A43] tracking-tight">
                 {vehicle.name}
               </h1>
 

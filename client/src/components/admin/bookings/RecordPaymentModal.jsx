@@ -94,7 +94,7 @@ const RecordPaymentModal = ({ booking, onClose, onRecordPayment }) => {
             <button
               type="button"
               onClick={() => setAmount(remainingDue)}
-              className="flex-1 py-1.5 px-2 bg-blue-50 text-[#0755C9] border border-blue-200 rounded-lg text-[10px] font-bold hover:bg-blue-100 transition-colors"
+              className="flex-1 py-1.5 px-2 bg-blue-50 text-[#EA580C] border border-blue-200 rounded-lg text-[10px] font-bold hover:bg-blue-100 transition-colors"
             >
               Full Due (NPR {remainingDue.toLocaleString()})
             </button>
@@ -118,7 +118,7 @@ const RecordPaymentModal = ({ booking, onClose, onRecordPayment }) => {
               required
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
-              className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
+              className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold font-mono text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
             />
           </div>
 
@@ -130,7 +130,7 @@ const RecordPaymentModal = ({ booking, onClose, onRecordPayment }) => {
             <select
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value)}
-              className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
+              className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
             >
               <option value="cash">Cash on Hand</option>
               <option value="esewa">eSewa Mobile Wallet</option>
@@ -148,7 +148,7 @@ const RecordPaymentModal = ({ booking, onClose, onRecordPayment }) => {
             <select
               value={paymentStatus}
               onChange={(e) => setPaymentStatus(e.target.value)}
-              className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
+              className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
             >
               <option value="paid">Paid in Full</option>
               <option value="partially_paid">Partially Paid</option>
@@ -167,7 +167,7 @@ const RecordPaymentModal = ({ booking, onClose, onRecordPayment }) => {
               placeholder="e.g. ESW-889104, KHL-30192, Bank Voucher #401"
               value={transactionRef}
               onChange={(e) => setTransactionRef(e.target.value)}
-              className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
+              className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
             />
           </div>
 
@@ -181,7 +181,7 @@ const RecordPaymentModal = ({ booking, onClose, onRecordPayment }) => {
               placeholder="e.g. Verified by accountant, 50% paid in Kathmandu depot"
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
-              className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
+              className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
             />
           </div>
 

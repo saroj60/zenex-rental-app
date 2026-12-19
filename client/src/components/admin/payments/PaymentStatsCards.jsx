@@ -25,8 +25,8 @@ const PaymentStatsCards = ({ stats, activeFilter, onSelectStatus, onUpdateStat }
       subtext: 'Gross collected minus refunds',
       icon: TrendingUp,
       color: 'blue',
-      badgeBg: 'bg-blue-50 text-[#0755C9] border-blue-200',
-      activeRing: 'ring-2 ring-[#0755C9] bg-blue-50/40',
+      badgeBg: 'bg-blue-50 text-[#EA580C] border-blue-200',
+      activeRing: 'ring-2 ring-[#EA580C] bg-blue-50/40',
       iconBg: 'bg-blue-600 text-white',
     },
     {
@@ -138,7 +138,7 @@ const PaymentStatsCards = ({ stats, activeFilter, onSelectStatus, onUpdateStat }
                     type="button"
                     onClick={(e) => startEdit(e, card)}
                     title={`Edit ${card.title}`}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-[#0755C9] hover:bg-blue-50 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-[#EA580C] hover:bg-blue-50 transition-colors cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                   </button>
@@ -165,7 +165,7 @@ const PaymentStatsCards = ({ stats, activeFilter, onSelectStatus, onUpdateStat }
                       if (e.key === 'Enter') saveEdit(e, card.statKey);
                       if (e.key === 'Escape') setEditingKey(null);
                     }}
-                    className="w-full px-2 py-1 text-sm font-black font-mono text-slate-900 bg-slate-50 border border-[#0755C9] rounded-lg outline-none"
+                    className="w-full px-2 py-1 text-sm font-black font-mono text-slate-900 bg-slate-50 border border-[#EA580C] rounded-lg outline-none"
                   />
                   <button
                     type="button"

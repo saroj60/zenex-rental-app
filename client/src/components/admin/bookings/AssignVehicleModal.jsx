@@ -37,7 +37,7 @@ const AssignVehicleModal = ({
         {/* Header */}
         <div className="px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-100 text-[#0755C9] flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-blue-100 text-[#EA580C] flex items-center justify-center">
               <Car className="w-5 h-5" />
             </div>
             <div>
@@ -77,7 +77,7 @@ const AssignVehicleModal = ({
                   key={v._id}
                   className={`flex items-center justify-between p-3.5 rounded-2xl border transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-[#0755C9] bg-blue-50/50 ring-2 ring-blue-500/20'
+                      ? 'border-[#EA580C] bg-blue-50/50 ring-2 ring-blue-500/20'
                       : 'border-slate-200 hover:border-slate-300 bg-white'
                   }`}
                 >
@@ -88,7 +88,7 @@ const AssignVehicleModal = ({
                       value={v._id}
                       checked={isSelected}
                       onChange={() => setSelectedVehicleId(v._id)}
-                      className="text-[#0755C9] focus:ring-[#0755C9]"
+                      className="text-[#EA580C] focus:ring-[#EA580C]"
                     />
                     <div className="w-14 h-10 bg-slate-50 rounded-lg p-0.5 border border-slate-200 flex items-center justify-center shrink-0">
                       <img
@@ -148,7 +148,7 @@ const AssignVehicleModal = ({
             type="button"
             disabled={!selectedVehicleId || submitting}
             onClick={handleSubmit}
-            className="px-5 py-2 bg-[#0755C9] hover:bg-[#053e94] text-white rounded-xl text-xs font-black shadow-md disabled:opacity-50 transition-colors"
+            className="px-5 py-2 bg-[#EA580C] hover:bg-[#053e94] text-white rounded-xl text-xs font-black shadow-md disabled:opacity-50 transition-colors"
           >
             {submitting ? 'Updating...' : 'Assign Vehicle'}
           </button>

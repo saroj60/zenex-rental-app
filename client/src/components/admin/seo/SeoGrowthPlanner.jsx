@@ -35,7 +35,7 @@ const DEFAULT_TASKS = [
 const PRIORITY_STYLE = {
   Critical: 'bg-rose-50 text-rose-700',
   High: 'bg-amber-50 text-amber-700',
-  Medium: 'bg-blue-50 text-[#0755C9]',
+  Medium: 'bg-blue-50 text-[#EA580C]',
   Low: 'bg-slate-100 text-slate-600',
 };
 
@@ -212,7 +212,7 @@ export default function SeoGrowthPlanner() {
           <button
             type="button"
             onClick={generateMonthlyReport}
-            className="px-4 py-2 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white font-bold cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold cursor-pointer"
           >
             Generate Report
           </button>
@@ -241,7 +241,7 @@ export default function SeoGrowthPlanner() {
                     <td className="px-3 py-2.5">{rep.totalEnquiries}</td>
                     <td className="px-3 py-2.5">{rep.confirmedBookings}</td>
                     <td className="px-3 py-2.5">{rep.publishedBlogGuides}</td>
-                    <td className="px-3 py-2.5 font-bold text-[#0755C9]">{rep.completedPlanTasks}</td>
+                    <td className="px-3 py-2.5 font-bold text-[#EA580C]">{rep.completedPlanTasks}</td>
                     <td className="px-3 py-2.5 text-slate-600 max-w-xs">{rep.notes}</td>
                     <td className="px-4 py-2.5 text-right print:hidden">
                       <div className="inline-flex items-center gap-1.5">
@@ -249,7 +249,7 @@ export default function SeoGrowthPlanner() {
                           type="button"
                           onClick={() => exportReportCsv(rep)}
                           title="Export CSV"
-                          className="p-1.5 rounded-lg border border-slate-200 text-[#0755C9] hover:bg-blue-50 cursor-pointer"
+                          className="p-1.5 rounded-lg border border-slate-200 text-[#EA580C] hover:bg-blue-50 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                         </button>
@@ -308,7 +308,7 @@ export default function SeoGrowthPlanner() {
           </select>
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-[#0755C9] text-white font-bold cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-[#EA580C] text-white font-bold cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Add
@@ -318,7 +318,7 @@ export default function SeoGrowthPlanner() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
           {months.map((month) => (
             <div key={month} className="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-3">
-              <h4 className="text-xs font-black uppercase tracking-wider text-[#10243A]">{month}</h4>
+              <h4 className="text-xs font-black uppercase tracking-wider text-[#0A2A43]">{month}</h4>
               <div className="space-y-2">
                 {tasks
                   .filter((t) => t.month === month)

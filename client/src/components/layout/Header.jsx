@@ -81,7 +81,7 @@ const Header = ({ isMobileView, setIsMobileView }) => {
             <div className="flex items-center shrink-0">
               <Link
                 to="/"
-                className="flex items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0755C9]"
+                className="flex items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EA580C]"
               >
                 <NepalLogo size="md" />
               </Link>
@@ -100,7 +100,7 @@ const Header = ({ isMobileView, setIsMobileView }) => {
                     to={item.to}
                     className={`px-3.5 py-1.5 rounded-xl text-xs xl:text-[13px] font-bold whitespace-nowrap transition-all duration-150 ${
                       active
-                        ? 'bg-white text-[#0755C9] shadow-sm'
+                        ? 'bg-white text-[#EA580C] shadow-sm'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
                     }`}
                   >
@@ -132,7 +132,7 @@ const Header = ({ isMobileView, setIsMobileView }) => {
                   onClick={() => setIsMobileView(!isMobileView)}
                   className={`hidden sm:flex items-center justify-center p-2 rounded-xl border transition-colors cursor-pointer ${
                     isMobileView
-                      ? 'bg-blue-50 text-[#0755C9] border-blue-200'
+                      ? 'bg-blue-50 text-[#EA580C] border-blue-200'
                       : 'border-slate-200 text-slate-600 hover:bg-slate-50'
                   }`}
                   title={isMobileView ? 'Switch to Full Web View' : 'Switch to Phone Simulator Frame'}
@@ -176,12 +176,12 @@ const Header = ({ isMobileView, setIsMobileView }) => {
                       onClick={() => setMobileMenuOpen(false)}
                       className={`py-2.5 px-3 rounded-xl flex items-center justify-between transition-colors ${
                         active
-                          ? 'bg-blue-50 text-[#0755C9]'
+                          ? 'bg-blue-50 text-[#EA580C]'
                           : 'hover:bg-slate-50 text-slate-700'
                       }`}
                     >
                       <span>{item.mobileLabel || item.label}</span>
-                      <ArrowRight className={`w-4 h-4 ${active ? 'text-[#0755C9]' : 'text-slate-400'}`} />
+                      <ArrowRight className={`w-4 h-4 ${active ? 'text-[#EA580C]' : 'text-slate-400'}`} />
                     </Link>
                   );
                 })}
@@ -190,7 +190,7 @@ const Header = ({ isMobileView, setIsMobileView }) => {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`py-2.5 px-3 rounded-xl flex items-center justify-between transition-colors ${
                     location.pathname === '/faq'
-                      ? 'bg-blue-50 text-[#0755C9]'
+                      ? 'bg-blue-50 text-[#EA580C]'
                       : 'hover:bg-slate-50 text-slate-600'
                   }`}
                 >
@@ -216,10 +216,10 @@ const Header = ({ isMobileView, setIsMobileView }) => {
               {/* Quick 24/7 Helpline */}
               <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                 <span className="font-semibold flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-[#0755C9]" />
+                  <Phone className="w-3.5 h-3.5 text-[#EA580C]" />
                   24/7 Roadside Hotline
                 </span>
-                <a href="tel:+9779815769007" className="font-mono font-bold text-[#0755C9] hover:underline">
+                <a href="tel:+9779815769007" className="font-mono font-bold text-[#EA580C] hover:underline">
                   +977 9815769007
                 </a>
               </div>

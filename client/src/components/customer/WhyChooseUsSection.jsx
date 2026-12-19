@@ -31,7 +31,7 @@ export default function WhyChooseUsSection() {
       icon: CalendarCheck,
       title: 'Flexible Booking',
       description: 'Choose between pure self-drive freedom or licensed local chauffeur-assisted rentals with airport delivery and one-way drop-off.',
-      color: 'text-[#0755C9] bg-blue-50 border-blue-200',
+      color: 'text-[#EA580C] bg-blue-50 border-blue-200',
       tag: 'Self Drive & Chauffeur',
     },
     {
@@ -50,11 +50,11 @@ export default function WhyChooseUsSection() {
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#0755C9] text-xs font-black uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-[#EA580C] text-xs font-black uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>The Nepal On Wheel Advantage</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#10243A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#0A2A43] tracking-tight">
             Why Choose Us For Your Journey
           </h2>
           <p className="text-slate-500 text-sm sm:text-base font-medium">
@@ -81,7 +81,7 @@ export default function WhyChooseUsSection() {
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-black text-[#10243A] mb-2 group-hover:text-[#0755C9] transition-colors">
+                  <h3 className="text-lg font-black text-[#0A2A43] mb-2 group-hover:text-[#EA580C] transition-colors">
                     {f.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
@@ -89,7 +89,7 @@ export default function WhyChooseUsSection() {
                   </p>
                 </div>
 
-                <div className="pt-6 mt-4 border-t border-slate-200/60 flex items-center gap-1.5 text-xs font-bold text-slate-400 group-hover:text-[#0755C9] transition-colors">
+                <div className="pt-6 mt-4 border-t border-slate-200/60 flex items-center gap-1.5 text-xs font-bold text-slate-400 group-hover:text-[#EA580C] transition-colors">
                   <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[3]" />
                   <span>Guaranteed Standards</span>
                 </div>

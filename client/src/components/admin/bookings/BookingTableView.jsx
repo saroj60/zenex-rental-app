@@ -31,8 +31,8 @@ const STATUS_CONFIG = {
   },
   ongoing: {
     label: 'Ongoing',
-    badge: 'bg-blue-50 text-[#0755C9] border-blue-200 ring-blue-500/20',
-    dot: 'bg-[#0755C9]',
+    badge: 'bg-blue-50 text-[#EA580C] border-blue-200 ring-blue-500/20',
+    dot: 'bg-[#EA580C]',
   },
   completed: {
     label: 'Completed',
@@ -120,7 +120,7 @@ const BookingTableView = ({
   if (loading) {
     return (
       <div className="bg-white rounded-2xl p-12 border border-slate-100 shadow-soft text-center space-y-3">
-        <div className="w-8 h-8 border-3 border-[#0755C9] border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="w-8 h-8 border-3 border-[#EA580C] border-t-transparent rounded-full animate-spin mx-auto" />
         <p className="text-xs font-bold text-slate-500">Loading Nepal On Wheel reservations...</p>
       </div>
     );
@@ -155,7 +155,7 @@ const BookingTableView = ({
               {/* Header: ID, Type & Status */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="font-extrabold text-[#0755C9] font-mono">
+                  <span className="font-extrabold text-[#EA580C] font-mono">
                     {b.bookingId}
                   </span>
                   <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-slate-100 text-slate-700">
@@ -210,7 +210,7 @@ const BookingTableView = ({
                 <button
                   type="button"
                   onClick={() => onViewDetails(b)}
-                  className="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-blue-50 text-[#0755C9] font-bold text-xs flex items-center gap-1"
+                  className="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-blue-50 text-[#EA580C] font-bold text-xs flex items-center gap-1"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>View</span>
@@ -252,7 +252,7 @@ const BookingTableView = ({
                   <button
                     type="button"
                     onClick={() => onMarkOngoing(b)}
-                    className="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-blue-50 text-[#0755C9] font-bold text-xs flex items-center gap-1 border border-blue-200"
+                    className="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-blue-50 text-[#EA580C] font-bold text-xs flex items-center gap-1 border border-blue-200"
                   >
                     <PlayCircle className="w-3.5 h-3.5" />
                     <span>Start Trip</span>
@@ -314,7 +314,7 @@ const BookingTableView = ({
                   {/* 1. Booking ID */}
                   <td className="py-3 px-3.5 whitespace-nowrap">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-extrabold text-[#0755C9] font-mono tracking-tight">
+                      <span className="font-extrabold text-[#EA580C] font-mono tracking-tight">
                         {b.bookingId}
                       </span>
                       <button
@@ -385,7 +385,7 @@ const BookingTableView = ({
                       className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
                         b.rentalType === 'self_drive'
                           ? 'bg-purple-50 text-purple-700 border border-purple-200'
-                          : 'bg-blue-50 text-[#0755C9] border border-blue-200'
+                          : 'bg-blue-50 text-[#EA580C] border border-blue-200'
                       }`}
                     >
                       {b.rentalType === 'self_drive' ? 'Self Drive' : 'With Chauffeur'}
@@ -457,7 +457,7 @@ const BookingTableView = ({
                         type="button"
                         onClick={() => onViewDetails(b)}
                         title="View Full Booking Details"
-                        className="p-1.5 bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-[#0755C9] rounded-lg transition-colors border border-slate-200"
+                        className="p-1.5 bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-[#EA580C] rounded-lg transition-colors border border-slate-200"
                       >
                         <Eye className="w-3.5 h-3.5" />
                       </button>
@@ -511,7 +511,7 @@ const BookingTableView = ({
                           type="button"
                           onClick={() => onMarkOngoing(b)}
                           title="Trip Started / Handover Vehicle"
-                          className="p-1.5 bg-blue-50 hover:bg-blue-100 text-[#0755C9] rounded-lg transition-colors border border-blue-200"
+                          className="p-1.5 bg-blue-50 hover:bg-blue-100 text-[#EA580C] rounded-lg transition-colors border border-blue-200"
                         >
                           <PlayCircle className="w-3.5 h-3.5" />
                         </button>

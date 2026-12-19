@@ -58,7 +58,7 @@ const PaymentCharts = ({
               Gross collection vs net after refunds across Nepal regions
             </p>
           </div>
-          <span className="text-[10px] font-black uppercase text-[#0755C9] bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
+          <span className="text-[10px] font-black uppercase text-[#EA580C] bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200">
             Monthly P&L
           </span>
         </div>
@@ -68,8 +68,8 @@ const PaymentCharts = ({
             <AreaChart data={monthlyRevenue} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorGross" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#0755C9" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#0755C9" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#EA580C" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="#EA580C" stopOpacity={0.0} />
                 </linearGradient>
                 <linearGradient id="colorNet" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#10B981" stopOpacity={0.25} />
@@ -80,7 +80,7 @@ const PaymentCharts = ({
               <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#64748B' }} />
               <YAxis tickFormatter={formatNPR} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#64748B' }} width={65} />
               <Tooltip content={<CustomTooltip />} />
-              <Area type="monotone" dataKey="gross" name="Gross Inflow" stroke="#0755C9" strokeWidth={2.5} fillOpacity={1} fill="url(#colorGross)" />
+              <Area type="monotone" dataKey="gross" name="Gross Inflow" stroke="#EA580C" strokeWidth={2.5} fillOpacity={1} fill="url(#colorGross)" />
               <Area type="monotone" dataKey="net" name="Net Revenue" stroke="#10B981" strokeWidth={2.5} fillOpacity={1} fill="url(#colorNet)" />
             </AreaChart>
           </ResponsiveContainer>
@@ -110,7 +110,7 @@ const PaymentCharts = ({
               <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: '#64748B' }} />
               <YAxis tickFormatter={formatNPR} tickLine={false} axisLine={false} tick={{ fontSize: 10, fill: '#64748B' }} width={65} />
               <Tooltip content={<CustomTooltip />} />
-              <Bar dataKey="amount" name="Collected Amount" fill="#0755C9" radius={[8, 8, 0, 0]} />
+              <Bar dataKey="amount" name="Collected Amount" fill="#EA580C" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

@@ -298,7 +298,7 @@ export default function PaymentManagement() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-100 shadow-soft">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center font-black">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center font-black">
               <CreditCard className="w-5 h-5" />
             </div>
             <div>
@@ -318,7 +318,7 @@ export default function PaymentManagement() {
             className="p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors flex items-center gap-1.5 text-xs font-bold"
             title="Refresh payments and statistics"
           >
-            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-[#0755C9]' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-[#EA580C]' : ''}`} />
             <span className="hidden sm:inline">Refresh</span>
           </button>
 
@@ -441,7 +441,7 @@ export default function PaymentManagement() {
                 ) : (
                   refundPayments.map((p) => (
                     <tr key={p._id} className="hover:bg-slate-50 transition-colors">
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#0755C9]">{p.transactionId}</td>
+                      <td className="py-3.5 px-4 font-mono font-bold text-[#EA580C]">{p.transactionId}</td>
                       <td className="py-3.5 px-4 font-mono text-slate-700">{p.booking?.bookingId || p.booking?._id?.slice(-6) || 'N/A'}</td>
                       <td className="py-3.5 px-4 font-bold text-slate-900">{p.customer?.name || p.customerName}</td>
                       <td className="py-3.5 px-4 text-slate-600">NPR {p.amount?.toLocaleString()}</td>
@@ -493,13 +493,13 @@ export default function PaymentManagement() {
         <div className="bg-white rounded-2xl border border-slate-100 shadow-soft overflow-hidden">
           <div className="p-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#0755C9]" />
+              <ShieldCheck className="w-4 h-4 text-[#EA580C]" />
               <h3 className="text-xs font-black text-slate-800 uppercase tracking-wider">
                 Vehicle Security Deposits & Guarantee Funds ({filteredDeposits.length})
               </h3>
             </div>
             <span className="text-[11px] text-slate-500 font-semibold">
-              Refund Formula: <code className="bg-slate-100 px-1.5 py-0.5 rounded text-[#0755C9] font-mono">Deposit Refund = Received - Deductions</code>
+              Refund Formula: <code className="bg-slate-100 px-1.5 py-0.5 rounded text-[#EA580C] font-mono">Deposit Refund = Received - Deductions</code>
             </span>
           </div>
 
@@ -536,7 +536,7 @@ export default function PaymentManagement() {
 
                     return (
                       <tr key={dep._id} className="hover:bg-slate-50 transition-colors">
-                        <td className="py-3.5 px-4 font-mono font-bold text-[#0755C9]">{dep.transactionId}</td>
+                        <td className="py-3.5 px-4 font-mono font-bold text-[#EA580C]">{dep.transactionId}</td>
                         <td className="py-3.5 px-4 font-mono text-slate-700">{dep.booking?.bookingId || dep.booking?._id?.slice(-6) || 'N/A'}</td>
                         <td className="py-3.5 px-4 font-bold text-slate-900">{dep.customer?.name || dep.customerName}</td>
                         <td className="py-3.5 px-4 text-slate-700 font-semibold">{dep.vehicle?.name || dep.vehicleName || 'Fleet Car'}</td>
@@ -562,7 +562,7 @@ export default function PaymentManagement() {
                           {statusVal === 'held' ? (
                             <button
                               onClick={() => handleOpenSettle(dep)}
-                              className="px-3 py-1 rounded-lg bg-[#0755C9] hover:bg-blue-700 text-white text-[11px] font-bold shadow-sm"
+                              className="px-3 py-1 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-[11px] font-bold shadow-sm"
                             >
                               Settle Deposit
                             </button>

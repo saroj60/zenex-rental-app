@@ -126,7 +126,7 @@ const PaymentDetailsModal = ({
             {/* Customer Details */}
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
               <div className="flex items-center gap-2 font-bold text-slate-900 text-xs">
-                <User className="w-4 h-4 text-[#0755C9]" />
+                <User className="w-4 h-4 text-[#EA580C]" />
                 <span>Customer Information</span>
               </div>
               <div className="space-y-1 text-slate-600">
@@ -140,7 +140,7 @@ const PaymentDetailsModal = ({
             {/* Booking & Vehicle Details */}
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
               <div className="flex items-center gap-2 font-bold text-slate-900 text-xs">
-                <Car className="w-4 h-4 text-[#0755C9]" />
+                <Car className="w-4 h-4 text-[#EA580C]" />
                 <span>Trip & Vehicle Info</span>
               </div>
               <div className="space-y-1 text-slate-600">

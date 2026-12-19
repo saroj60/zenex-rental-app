@@ -16,8 +16,8 @@ const DriverStatsCards = ({ stats, activeFilter, onSelectStatus }) => {
       value: stats?.totalDrivers || 0,
       subtext: 'Registered chauffeurs',
       icon: Users,
-      badgeBg: 'bg-blue-50 text-[#0755C9] border-blue-200',
-      activeRing: 'ring-2 ring-[#0755C9] bg-blue-50/40',
+      badgeBg: 'bg-blue-50 text-[#EA580C] border-blue-200',
+      activeRing: 'ring-2 ring-[#EA580C] bg-blue-50/40',
       iconBg: 'bg-blue-600 text-white',
     },
     {

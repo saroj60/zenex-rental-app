@@ -97,7 +97,7 @@ export default function VehicleSpecsGrid({ vehicle }) {
     <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-soft space-y-5">
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div>
-          <h3 className="text-base font-black text-[#10243A]">
+          <h3 className="text-base font-black text-[#0A2A43]">
             Technical Specifications & Details
           </h3>
           <p className="text-xs text-slate-500 font-semibold">
@@ -108,7 +108,7 @@ export default function VehicleSpecsGrid({ vehicle }) {
         {/* Nepal Registration Number Badge */}
         {vehicle.registrationNumber && (
           <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono font-black text-slate-800">
-            <span className="text-[10px] text-[#0755C9] font-sans font-black">NEP</span>
+            <span className="text-[10px] text-[#EA580C] font-sans font-black">NEP</span>
             <span>{vehicle.registrationNumber}</span>
           </div>
         )}

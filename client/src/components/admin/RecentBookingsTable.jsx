@@ -21,8 +21,8 @@ const STATUS_BADGES = {
     label: 'Confirmed',
   },
   ongoing: {
-    bg: 'bg-blue-50 text-[#0755C9] border-blue-200',
-    dot: 'bg-[#0755C9]',
+    bg: 'bg-blue-50 text-[#EA580C] border-blue-200',
+    dot: 'bg-[#EA580C]',
     label: 'Ongoing',
   },
   completed: {
@@ -83,7 +83,7 @@ const RecentBookingsTable = ({
       <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#0755C9]"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C]"></span>
             <h3 className="font-black text-slate-900 text-sm sm:text-base">
               Recent Bookings
             </h3>
@@ -102,7 +102,7 @@ const RecentBookingsTable = ({
               onClick={() => setFilterStatus(status)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold capitalize transition-colors flex-shrink-0 ${
                 filterStatus === status
-                  ? 'bg-[#0755C9] text-white shadow-2xs'
+                  ? 'bg-[#EA580C] text-white shadow-2xs'
                   : 'bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-200/60'
               }`}
             >
@@ -113,7 +113,7 @@ const RecentBookingsTable = ({
             <button
               type="button"
               onClick={onViewAll}
-              className="text-xs font-extrabold text-[#0755C9] hover:underline px-2 py-1 flex items-center gap-0.5 flex-shrink-0"
+              className="text-xs font-extrabold text-[#EA580C] hover:underline px-2 py-1 flex items-center gap-0.5 flex-shrink-0"
             >
               <span>View All</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -144,7 +144,7 @@ const RecentBookingsTable = ({
                 className="p-4 space-y-3 text-xs hover:bg-slate-50 transition-colors cursor-pointer"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-black font-mono text-[#0755C9] text-xs">
+                  <span className="font-black font-mono text-[#EA580C] text-xs">
                     {b.bookingId || '#NCR-10458'}
                   </span>
                   <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase border ${statusMeta.bg}`}>
@@ -247,14 +247,14 @@ const RecentBookingsTable = ({
                     onClick={() => onViewBooking && onViewBooking(b)}
                   >
                     {/* 1. Booking ID */}
-                    <td className="py-3 px-3 sm:px-4 font-black text-[#0755C9] whitespace-nowrap">
+                    <td className="py-3 px-3 sm:px-4 font-black text-[#EA580C] whitespace-nowrap">
                       {b.bookingId || '#NCR-10458'}
                     </td>
 
                     {/* 2. Customer Name */}
                     <td className="py-3 px-3 sm:px-4">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-blue-50 text-[#0755C9] flex items-center justify-center font-bold text-[11px] flex-shrink-0">
+                        <div className="w-7 h-7 rounded-full bg-blue-50 text-[#EA580C] flex items-center justify-center font-bold text-[11px] flex-shrink-0">
                           {b.customer?.name ? b.customer.name.charAt(0) : 'S'}
                         </div>
                         <div className="min-w-0">
@@ -331,7 +331,7 @@ const RecentBookingsTable = ({
                         <button
                           type="button"
                           onClick={() => onViewBooking && onViewBooking(b)}
-                          className="p-1.5 text-slate-600 hover:text-[#0755C9] hover:bg-blue-50 rounded-lg transition-colors"
+                          className="p-1.5 text-slate-600 hover:text-[#EA580C] hover:bg-blue-50 rounded-lg transition-colors"
                           title="View booking details"
                         >
                           <Eye className="w-4 h-4" />

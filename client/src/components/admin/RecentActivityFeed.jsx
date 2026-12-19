@@ -13,7 +13,7 @@ import {
 const TYPE_ICONS = {
   booking: {
     icon: CalendarCheck,
-    bg: 'bg-blue-50 text-[#0755C9] border-blue-100',
+    bg: 'bg-blue-50 text-[#EA580C] border-blue-100',
   },
   payment: {
     icon: CreditCard,
@@ -101,7 +101,7 @@ const RecentActivityFeed = ({ activities = [] }) => {
       <div className="pt-3 mt-3 border-t border-slate-50 text-center">
         <button
           type="button"
-          className="text-[11px] font-bold text-[#0755C9] hover:underline inline-flex items-center gap-1"
+          className="text-[11px] font-bold text-[#EA580C] hover:underline inline-flex items-center gap-1"
         >
           <span>View Audit History Log</span>
           <ArrowRight className="w-3 h-3" />

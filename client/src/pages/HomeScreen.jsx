@@ -20,7 +20,7 @@ export default function HomeScreen() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F5F8FC] flex flex-col w-full selection:bg-[#0755C9] selection:text-white">
+    <div className="min-h-screen bg-[#F5F8FC] flex flex-col w-full selection:bg-[#EA580C] selection:text-white">
       <SeoHead
         title="Car Rental in Nepal | Self Drive, SUV & With Driver — Nepal On Wheel"
         description="Book reliable car rental in Nepal with Nepal On Wheel. Self drive car rental, jeep & SUV rental, car rental with driver, and Kathmandu airport transfer at transparent NPR rates."

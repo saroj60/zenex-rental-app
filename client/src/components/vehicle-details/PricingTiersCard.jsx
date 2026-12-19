@@ -41,7 +41,7 @@ export default function PricingTiersCard({ vehicle, activeRentalType, onSelectRe
       {/* Header & Mode Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
         <div>
-          <h3 className="text-base font-black text-[#10243A]">
+          <h3 className="text-base font-black text-[#0A2A43]">
             Transparent Rental Pricing Tiers
           </h3>
           <p className="text-xs text-slate-500 font-semibold">
@@ -56,7 +56,7 @@ export default function PricingTiersCard({ vehicle, activeRentalType, onSelectRe
             onClick={() => onSelectRentalType('self_drive')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               isSelfDrive
-                ? 'bg-[#0755C9] text-white shadow-xs'
+                ? 'bg-[#EA580C] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -68,7 +68,7 @@ export default function PricingTiersCard({ vehicle, activeRentalType, onSelectRe
             onClick={() => onSelectRentalType('with_driver')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
               !isSelfDrive
-                ? 'bg-[#0755C9] text-white shadow-xs'
+                ? 'bg-[#EA580C] text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -84,7 +84,7 @@ export default function PricingTiersCard({ vehicle, activeRentalType, onSelectRe
         {/* Hourly Rate */}
         <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-200 transition-colors">
           <div className="flex items-center gap-1.5 text-slate-500 text-[10px] font-bold uppercase mb-1">
-            <Clock className="w-3.5 h-3.5 text-[#0755C9]" />
+            <Clock className="w-3.5 h-3.5 text-[#EA580C]" />
             <span>Hourly Rental</span>
           </div>
           <div className="text-lg font-black text-slate-900">
@@ -95,14 +95,14 @@ export default function PricingTiersCard({ vehicle, activeRentalType, onSelectRe
 
         {/* Daily Rate (Primary Highlight) */}
         <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 shadow-2xs relative">
-          <span className="absolute -top-2 right-3 px-2 py-0.5 rounded-full bg-[#0755C9] text-white text-[9px] font-black uppercase tracking-wider">
+          <span className="absolute -top-2 right-3 px-2 py-0.5 rounded-full bg-[#EA580C] text-white text-[9px] font-black uppercase tracking-wider">
             Popular
           </span>
-          <div className="flex items-center gap-1.5 text-[#0755C9] text-[10px] font-bold uppercase mb-1">
+          <div className="flex items-center gap-1.5 text-[#EA580C] text-[10px] font-bold uppercase mb-1">
             <Calendar className="w-3.5 h-3.5" />
             <span>Daily Rate</span>
           </div>
-          <div className="text-xl font-black text-[#0755C9]">
+          <div className="text-xl font-black text-[#EA580C]">
             NPR {dailyRate.toLocaleString()}
           </div>
           <p className="text-[10px] text-slate-500 mt-0.5">Standard 24-hr calendar</p>

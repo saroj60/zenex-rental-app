@@ -98,10 +98,10 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
         <div className="p-6 sm:p-8">
           {/* Header */}
           <div className="text-center mb-6">
-            <div className="w-12 h-12 bg-blue-50 text-[#0755C9] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner">
+            <div className="w-12 h-12 bg-blue-50 text-[#EA580C] rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner">
               <ShieldCheck className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-extrabold text-[#10243A]">
+            <h3 className="text-xl font-extrabold text-[#0A2A43]">
               {step === 3 ? 'Password Reset Complete' : 'Reset Your Password'}
             </h3>
             <p className="text-xs text-slate-500 mt-1">
@@ -136,7 +136,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="customer@example.com or 98XXXXXXXX"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 transition-all outline-hidden font-medium"
                   />
                 </div>
                 <p className="text-[11px] text-slate-400 mt-1.5">
@@ -147,7 +147,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 px-4 rounded-xl bg-[#0755C9] hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                className="w-full py-3 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-orange-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
               >
                 {loading ? (
                   <>
@@ -185,7 +185,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
                   value={resetCode}
                   onChange={(e) => setResetCode(e.target.value)}
                   placeholder="6-digit OTP (e.g. 882244)"
-                  className="w-full px-4 py-3 text-center tracking-widest text-lg font-mono font-bold rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-2 focus:ring-blue-100 outline-hidden"
+                  className="w-full px-4 py-3 text-center tracking-widest text-lg font-mono font-bold rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-blue-100 outline-hidden"
                 />
               </div>
 
@@ -203,7 +203,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Minimum 6 characters"
-                    className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 outline-hidden font-medium"
+                    className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 outline-hidden font-medium"
                   />
                   <button
                     type="button"
@@ -229,7 +229,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repeat new password"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#0755C9] focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 outline-hidden font-medium"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#EA580C] focus:ring-2 focus:ring-blue-100 text-sm text-slate-900 outline-hidden font-medium"
                   />
                 </div>
               </div>
@@ -237,7 +237,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 px-4 rounded-xl bg-[#0755C9] hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+                className="w-full py-3 px-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-orange-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
               >
                 {loading ? (
                   <>
@@ -269,7 +269,7 @@ export default function ForgotPasswordModal({ isOpen, onClose, onSwitchToLogin }
                   handleClose();
                   if (onSwitchToLogin) onSwitchToLogin();
                 }}
-                className="w-full py-3 rounded-xl bg-[#0755C9] text-white text-sm font-bold shadow-md shadow-blue-600/20 hover:bg-blue-700 transition-all"
+                className="w-full py-3 rounded-xl bg-[#EA580C] text-white text-sm font-bold shadow-md shadow-orange-600/25 hover:bg-blue-700 transition-all"
               >
                 Return to Login
               </button>

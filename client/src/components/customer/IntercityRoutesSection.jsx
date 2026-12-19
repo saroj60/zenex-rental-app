@@ -76,7 +76,7 @@ export default function IntercityRoutesSection() {
           <button
             type="button"
             onClick={() => navigate('/cars?trip=intercity')}
-            className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-[#0755C9] hover:underline cursor-pointer"
+            className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-[#EA580C] hover:underline cursor-pointer"
           >
             <span>Explore All Routes</span>
             <ArrowRight className="w-4 h-4" />
@@ -96,7 +96,7 @@ export default function IntercityRoutesSection() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-50 text-[#0755C9] border border-blue-100">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-50 text-[#EA580C] border border-blue-100">
                       {route.tag}
                     </span>
                     <span className="text-xs font-black text-slate-900">
@@ -105,7 +105,7 @@ export default function IntercityRoutesSection() {
                   </div>
 
                   <div className="flex items-center gap-2 text-sm sm:text-base font-black text-slate-900">
-                    <MapPin className="w-4 h-4 text-[#0755C9] shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#EA580C] shrink-0" />
                     <span>{route.from}</span>
                     <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
                     <span>{route.to}</span>
@@ -125,7 +125,7 @@ export default function IntercityRoutesSection() {
                   <button
                     type="button"
                     onClick={() => handleBookRoute(route)}
-                    className="flex-1 py-2 px-3 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                    className="flex-1 py-2 px-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   >
                     <span>Book Route</span>
                     <ArrowRight className="w-3.5 h-3.5" />

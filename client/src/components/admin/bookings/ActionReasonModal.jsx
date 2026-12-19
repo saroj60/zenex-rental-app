@@ -137,7 +137,7 @@ const ActionReasonModal = ({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               placeholder={`Enter detailed reason for ${type === 'reject' ? 'declining' : 'cancelling'} this booking...`}
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
             />
           </div>
 

@@ -32,8 +32,8 @@ const STATUS_CONFIG = {
   },
   on_trip: {
     label: 'On Trip',
-    badge: 'bg-blue-50 text-[#0755C9] border-blue-200',
-    dot: 'bg-[#0755C9]',
+    badge: 'bg-blue-50 text-[#EA580C] border-blue-200',
+    dot: 'bg-[#EA580C]',
   },
   unavailable: {
     label: 'Unavailable',
@@ -99,7 +99,7 @@ const DriverTableView = ({
   if (loading) {
     return (
       <div className="bg-white rounded-2xl p-12 border border-slate-100 shadow-soft text-center space-y-3">
-        <div className="w-8 h-8 border-3 border-[#0755C9] border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="w-8 h-8 border-3 border-[#EA580C] border-t-transparent rounded-full animate-spin mx-auto" />
         <p className="text-xs font-bold text-slate-500">Loading chauffeur roster...</p>
       </div>
     );
@@ -153,7 +153,7 @@ const DriverTableView = ({
                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                       )}
                     </div>
-                    <span className="font-mono text-[10px] text-[#0755C9] font-extrabold">{d.driverId || 'DRV-100'}</span>
+                    <span className="font-mono text-[10px] text-[#EA580C] font-extrabold">{d.driverId || 'DRV-100'}</span>
                   </div>
                 </div>
 
@@ -198,7 +198,7 @@ const DriverTableView = ({
                 <button
                   type="button"
                   onClick={() => onViewProfile(d)}
-                  className="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-blue-50 text-[#0755C9] font-bold text-xs flex items-center gap-1"
+                  className="px-2.5 py-1.5 min-h-[34px] rounded-lg bg-blue-50 text-[#EA580C] font-bold text-xs flex items-center gap-1"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Profile</span>
@@ -301,7 +301,7 @@ const DriverTableView = ({
                   </td>
 
                   {/* 2. Driver ID */}
-                  <td className="py-3 px-3 whitespace-nowrap font-mono font-extrabold text-[#0755C9]">
+                  <td className="py-3 px-3 whitespace-nowrap font-mono font-extrabold text-[#EA580C]">
                     {d.driverId || 'DRV-100'}
                   </td>
 
@@ -323,7 +323,7 @@ const DriverTableView = ({
 
                   {/* 4. Phone Number */}
                   <td className="py-3 px-3 whitespace-nowrap font-mono text-[11px] text-slate-700">
-                    <a href={`tel:${d.phone}`} className="hover:text-[#0755C9] hover:underline">
+                    <a href={`tel:${d.phone}`} className="hover:text-[#EA580C] hover:underline">
                       {d.phone}
                     </a>
                   </td>
@@ -397,7 +397,7 @@ const DriverTableView = ({
                         type="button"
                         onClick={() => onViewProfile(d)}
                         title="View Complete Profile & Documents"
-                        className="p-1.5 bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-[#0755C9] rounded-lg transition-colors border border-slate-200"
+                        className="p-1.5 bg-slate-50 hover:bg-blue-50 text-slate-600 hover:text-[#EA580C] rounded-lg transition-colors border border-slate-200"
                       >
                         <Eye className="w-3.5 h-3.5" />
                       </button>

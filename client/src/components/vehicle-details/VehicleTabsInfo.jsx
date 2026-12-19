@@ -36,7 +36,7 @@ export default function VehicleTabsInfo({ vehicle }) {
           onClick={() => setActiveTab('overview')}
           className={`px-4 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all cursor-pointer ${
             activeTab === 'overview'
-              ? 'bg-[#0755C9] text-white shadow-xs'
+              ? 'bg-[#EA580C] text-white shadow-xs'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
           }`}
         >
@@ -48,7 +48,7 @@ export default function VehicleTabsInfo({ vehicle }) {
           onClick={() => setActiveTab('features')}
           className={`px-4 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all cursor-pointer ${
             activeTab === 'features'
-              ? 'bg-[#0755C9] text-white shadow-xs'
+              ? 'bg-[#EA580C] text-white shadow-xs'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
           }`}
         >
@@ -60,7 +60,7 @@ export default function VehicleTabsInfo({ vehicle }) {
           onClick={() => setActiveTab('requirements')}
           className={`px-4 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all cursor-pointer ${
             activeTab === 'requirements'
-              ? 'bg-[#0755C9] text-white shadow-xs'
+              ? 'bg-[#EA580C] text-white shadow-xs'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
           }`}
         >
@@ -72,7 +72,7 @@ export default function VehicleTabsInfo({ vehicle }) {
           onClick={() => setActiveTab('policies')}
           className={`px-4 py-2 rounded-xl text-xs font-black whitespace-nowrap transition-all cursor-pointer ${
             activeTab === 'policies'
-              ? 'bg-[#0755C9] text-white shadow-xs'
+              ? 'bg-[#EA580C] text-white shadow-xs'
               : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
           }`}
         >
@@ -84,7 +84,7 @@ export default function VehicleTabsInfo({ vehicle }) {
       {activeTab === 'overview' && (
         <div className="space-y-4 animate-in fade-in duration-150">
           <div>
-            <h4 className="text-sm font-black text-[#10243A] mb-1">
+            <h4 className="text-sm font-black text-[#0A2A43] mb-1">
               About This Fleet Model
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
@@ -117,7 +117,7 @@ export default function VehicleTabsInfo({ vehicle }) {
       {/* 2. Features & Amenities */}
       {activeTab === 'features' && (
         <div className="space-y-3 animate-in fade-in duration-150">
-          <h4 className="text-sm font-black text-[#10243A]">
+          <h4 className="text-sm font-black text-[#0A2A43]">
             Installed Comfort & Safety Equipment
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -126,7 +126,7 @@ export default function VehicleTabsInfo({ vehicle }) {
                 key={idx}
                 className="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2 text-xs font-bold text-slate-800"
               >
-                <div className="w-5 h-5 rounded-full bg-blue-100 text-[#0755C9] flex items-center justify-center flex-shrink-0">
+                <div className="w-5 h-5 rounded-full bg-blue-100 text-[#EA580C] flex items-center justify-center flex-shrink-0">
                   <Check className="w-3.5 h-3.5 stroke-[3]" />
                 </div>
                 <span>{feat}</span>
@@ -139,12 +139,12 @@ export default function VehicleTabsInfo({ vehicle }) {
       {/* 3. Rental Requirements */}
       {activeTab === 'requirements' && (
         <div className="space-y-4 animate-in fade-in duration-150">
-          <h4 className="text-sm font-black text-[#10243A]">
+          <h4 className="text-sm font-black text-[#0A2A43]">
             Mandatory Documents for Vehicle Handover
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             <div className="p-4 rounded-2xl bg-blue-50/60 border border-blue-100 space-y-1.5">
-              <span className="text-xs font-black text-[#0755C9] block">
+              <span className="text-xs font-black text-[#EA580C] block">
                 1. Driving License
               </span>
               <p className="text-xs text-slate-600 leading-relaxed font-medium">

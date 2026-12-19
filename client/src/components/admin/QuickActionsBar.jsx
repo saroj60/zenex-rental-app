@@ -21,7 +21,7 @@ const QuickActionsBar = ({
       title: 'Add Vehicle',
       description: 'Register a new car, SUV, or Hiace',
       icon: Car,
-      color: 'bg-blue-50 text-[#0755C9] group-hover:bg-[#0755C9] group-hover:text-white',
+      color: 'bg-blue-50 text-[#EA580C] group-hover:bg-[#EA580C] group-hover:text-white',
       badge: 'Fleet',
       onClick: onAddVehicle,
     },
@@ -59,7 +59,7 @@ const QuickActionsBar = ({
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#0755C9]"></span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C]"></span>
             <h3 className="font-black text-slate-900 text-sm sm:text-base">
               Quick Actions
             </h3>
@@ -78,7 +78,7 @@ const QuickActionsBar = ({
               key={act.id}
               type="button"
               onClick={act.onClick}
-              className="p-4 rounded-2xl border border-slate-200/70 bg-[#F8FAFC] hover:bg-white hover:border-[#0755C9]/30 hover:shadow-md transition-all text-left flex items-start justify-between group cursor-pointer"
+              className="p-4 rounded-2xl border border-slate-200/70 bg-[#F8FAFC] hover:bg-white hover:border-[#EA580C]/30 hover:shadow-md transition-all text-left flex items-start justify-between group cursor-pointer"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ const QuickActionsBar = ({
                     {act.badge}
                   </span>
                 </div>
-                <h4 className="font-extrabold text-slate-900 text-sm group-hover:text-[#0755C9] transition-colors">
+                <h4 className="font-extrabold text-slate-900 text-sm group-hover:text-[#EA580C] transition-colors">
                   {act.title}
                 </h4>
                 <p className="text-[11px] text-slate-500 font-medium">

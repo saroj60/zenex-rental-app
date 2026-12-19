@@ -70,7 +70,7 @@ export default function SettleDepositModal({ isOpen, onClose, deposit, onSuccess
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-gradient-to-r from-blue-50 via-indigo-50/30 to-white">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#0755C9] text-white flex items-center justify-center shadow-md shadow-blue-600/20">
+            <div className="w-10 h-10 rounded-xl bg-[#EA580C] text-white flex items-center justify-center shadow-md shadow-orange-600/25">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -170,7 +170,7 @@ export default function SettleDepositModal({ isOpen, onClose, deposit, onSuccess
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="e.g. Rear bumper scrape during Pokhara highway stretch"
-                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
               />
             </div>
           )}
@@ -204,7 +204,7 @@ export default function SettleDepositModal({ isOpen, onClose, deposit, onSuccess
               <select
                 value={settlementMethod}
                 onChange={(e) => setSettlementMethod(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2 text-xs font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
               >
                 <option value="bank_transfer">Bank Transfer (Nepal)</option>
                 <option value="esewa">eSewa Wallet</option>
@@ -221,7 +221,7 @@ export default function SettleDepositModal({ isOpen, onClose, deposit, onSuccess
                 type="text"
                 value={settlementRef}
                 onChange={(e) => setSettlementRef(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-mono font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+                className="w-full px-3 py-2 text-xs font-mono font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
               />
             </div>
           </div>
@@ -236,7 +236,7 @@ export default function SettleDepositModal({ isOpen, onClose, deposit, onSuccess
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="e.g. Vehicle inspected upon return by Depot Manager. All checks cleared."
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none resize-none"
+              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none resize-none"
             />
           </div>
 
@@ -253,7 +253,7 @@ export default function SettleDepositModal({ isOpen, onClose, deposit, onSuccess
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-extrabold shadow-md shadow-blue-600/20 flex items-center gap-2 transition-all disabled:opacity-50"
+              className="px-5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-extrabold shadow-md shadow-orange-600/25 flex items-center gap-2 transition-all disabled:opacity-50"
             >
               {submitting ? (
                 <>

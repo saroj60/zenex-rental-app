@@ -87,7 +87,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden bg-[#0E1F33] pt-8 pb-12 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24"
+      className="relative overflow-hidden bg-[#071E30] pt-8 pb-12 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -112,7 +112,7 @@ export default function HeroSection() {
         </div>
 
         {/* Contrast & Bottom Fade Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#091627]/80 via-[#0E1F33]/60 to-[#F5F8FC]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#091627]/80 via-[#071E30]/60 to-[#F5F8FC]" />
         <div className="absolute inset-0 bg-radial from-transparent via-[#091627]/20 to-[#091627]/65" />
       </div>
 
@@ -170,7 +170,7 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={scrollToSearch}
-              className="w-full xs:w-auto px-6 py-2.5 sm:py-3 min-h-[44px] rounded-xl bg-[#0755C9] hover:bg-blue-600 active:scale-[0.98] text-white font-black text-xs sm:text-sm shadow-lg shadow-blue-700/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
+              className="w-full xs:w-auto px-6 py-2.5 sm:py-3 min-h-[44px] rounded-xl bg-[#EA580C] hover:bg-[#C2410C] active:scale-[0.98] text-white font-black text-xs sm:text-sm shadow-lg shadow-orange-700/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
               <Search className="w-3.5 h-3.5 stroke-[2.5]" />
               <span>Book Your Car</span>
@@ -298,7 +298,7 @@ export default function HeroSection() {
         {/* 6. Value Prop Micro-Highlights Below Search Card */}
         <div className="mt-6 sm:mt-8 grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 text-center">
           <div className="bg-white/80 backdrop-blur-sm p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">
-            <span className="block text-base sm:text-lg font-black text-[#10243A]">42+</span>
+            <span className="block text-base sm:text-lg font-black text-[#0A2A43]">42+</span>
             <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Fleet Vehicles</span>
           </div>
           <div className="bg-white/80 backdrop-blur-sm p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">
@@ -306,7 +306,7 @@ export default function HeroSection() {
             <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Insured Fleet</span>
           </div>
           <div className="bg-white/80 backdrop-blur-sm p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">
-            <span className="block text-base sm:text-lg font-black text-[#0755C9]">Self Drive</span>
+            <span className="block text-base sm:text-lg font-black text-[#EA580C]">Self Drive</span>
             <span className="text-[11px] sm:text-xs font-semibold text-slate-500">& With Driver</span>
           </div>
           <div className="bg-white/80 backdrop-blur-sm p-3 sm:p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">

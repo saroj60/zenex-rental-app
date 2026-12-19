@@ -177,7 +177,7 @@ export default function BacklinkTracker() {
           <button
             type="button"
             onClick={openAdd}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add Opportunity
@@ -208,7 +208,7 @@ export default function BacklinkTracker() {
                       href={r.websiteUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] text-[#0755C9] hover:underline inline-flex items-center gap-1"
+                      className="text-[11px] text-[#EA580C] hover:underline inline-flex items-center gap-1"
                     >
                       {r.websiteUrl}
                       <ExternalLink className="w-3 h-3" />
@@ -217,7 +217,7 @@ export default function BacklinkTracker() {
                   <td className="px-3 py-3.5 text-slate-600">{r.contactPerson || '—'}</td>
                   <td className="px-3 py-3.5 text-slate-600">{r.backlinkType}</td>
                   <td className="px-3 py-3.5">
-                    <span className="px-2 py-0.5 rounded-full bg-blue-50 text-[#0755C9] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-blue-50 text-[#EA580C] font-bold">
                       {r.outreachStatus}
                     </span>
                     {r.outreachDate && (
@@ -244,7 +244,7 @@ export default function BacklinkTracker() {
                         type="button"
                         onClick={() => openEdit(r)}
                         title="Edit"
-                        className="p-1.5 rounded-lg border border-slate-200 text-[#0755C9] hover:bg-blue-50 cursor-pointer"
+                        className="p-1.5 rounded-lg border border-slate-200 text-[#EA580C] hover:bg-blue-50 cursor-pointer"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
@@ -389,7 +389,7 @@ export default function BacklinkTracker() {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold cursor-pointer"
               >
                 Save Record
               </button>

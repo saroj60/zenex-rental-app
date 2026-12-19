@@ -36,7 +36,7 @@ const CancellationPolicyPage = lazy(() =>
 function RouteFallback() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center bg-[#F5F8FC]">
-      <div className="w-8 h-8 border-4 border-[#0755C9]/20 border-t-[#0755C9] rounded-full animate-spin" aria-label="Loading page" />
+      <div className="w-8 h-8 border-4 border-[#EA580C]/20 border-t-[#EA580C] rounded-full animate-spin" aria-label="Loading page" />
     </div>
   );
 }
@@ -140,7 +140,7 @@ function AppContent() {
             {/* Inner Mobile Screen Container */}
             <div className="relative flex-1 bg-[#F5F8FC] rounded-[40px] overflow-hidden flex flex-col">
               {/* Status Bar */}
-              <div className="h-10 pt-2 px-6 flex items-center justify-between text-xs font-bold text-slate-800 select-none z-30 bg-[#10243A] text-white">
+              <div className="h-10 pt-2 px-6 flex items-center justify-between text-xs font-bold text-slate-800 select-none z-30 bg-[#0A2A43] text-white">
                 <span>9:41</span>
                 <div className="flex items-center gap-1.5 text-[10px]">
                   <span>5G</span>

@@ -78,7 +78,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
         
         {/* Left summary tags */}
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50 text-[#0755C9] font-black">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50 text-[#EA580C] font-black">
             <MapPin className="w-3.5 h-3.5" />
             <span>{pickupLocation}</span>
             {dropoffLocation && dropoffLocation !== pickupLocation && (
@@ -111,7 +111,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
             onClick={() => setIsMobileFilterOpen(true)}
             className="lg:hidden flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#0755C9]" />
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#EA580C]" />
             <span>Filters</span>
           </button>
 
@@ -122,7 +122,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
             className={`px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition-all cursor-pointer ${
               isExpanded
                 ? 'bg-slate-200 text-slate-800'
-                : 'bg-[#0755C9] hover:bg-blue-700 text-white shadow-sm shadow-blue-600/20'
+                : 'bg-[#EA580C] hover:bg-[#C2410C] text-white shadow-sm shadow-orange-600/25'
             }`}
           >
             <span>{isExpanded ? 'Hide Search' : 'Modify Search'}</span>
@@ -154,7 +154,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
                 onClick={() => setRentalType('self_drive')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   rentalType === 'self_drive'
-                    ? 'bg-[#0755C9] text-white shadow-xs'
+                    ? 'bg-[#EA580C] text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -166,7 +166,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
                 onClick={() => setRentalType('with_driver')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   rentalType === 'with_driver'
-                    ? 'bg-[#0755C9] text-white shadow-xs'
+                    ? 'bg-[#EA580C] text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -190,7 +190,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
                   value={pickupLocation}
                   onChange={(e) => setPickupLocation(e.target.value)}
                   placeholder="Type city, airport, hotel, or hub..."
-                  className="w-full pl-3 pr-8 py-2.5 text-xs font-bold bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none transition-all"
+                  className="w-full pl-3 pr-8 py-2.5 text-xs font-bold bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none transition-all"
                 />
                 <datalist id="explore-pickup-hubs">
                   {NEPAL_LOCATIONS.map((loc) => (
@@ -213,7 +213,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
                   value={dropoffLocation}
                   onChange={(e) => setDropoffLocation(e.target.value)}
                   placeholder="Type return city, hotel, or hub..."
-                  className="w-full pl-3 pr-8 py-2.5 text-xs font-bold bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none transition-all"
+                  className="w-full pl-3 pr-8 py-2.5 text-xs font-bold bg-slate-50 hover:bg-white focus:bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none transition-all"
                 />
                 <datalist id="explore-dropoff-hubs">
                   {NEPAL_LOCATIONS.map((loc) => (
@@ -234,7 +234,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
                 min={getTodayString()}
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0755C9]"
+                className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#EA580C]"
               />
             </div>
             <div>
@@ -242,7 +242,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
               <select
                 value={pickupTime}
                 onChange={(e) => setPickupTime(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0755C9]"
+                className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#EA580C]"
               >
                 {TIME_OPTIONS.map((t) => (
                   <option key={t} value={t}>
@@ -258,7 +258,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
                 min={startDate || getTodayString()}
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0755C9]"
+                className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#EA580C]"
               />
             </div>
             <div>
@@ -266,7 +266,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
               <select
                 value={returnTime}
                 onChange={(e) => setReturnTime(e.target.value)}
-                className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#0755C9]"
+                className="w-full px-3 py-2 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-[#EA580C]"
               >
                 {TIME_OPTIONS.map((t) => (
                   <option key={t} value={t}>
@@ -289,7 +289,7 @@ export default function ExploreSearchPanel({ onSearch, isMobileFilterOpen, setIs
             <button
               type="submit"
               disabled={!!dateError}
-              className="px-6 py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white font-black text-xs shadow-md shadow-blue-600/20 flex items-center gap-2 cursor-pointer disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-black text-xs shadow-md shadow-orange-600/25 flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Search className="w-4 h-4" />
               <span>Update Availability</span>

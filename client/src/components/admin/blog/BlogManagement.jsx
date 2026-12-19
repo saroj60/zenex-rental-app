@@ -176,7 +176,7 @@ export default function BlogManagement() {
     <div className="space-y-6">
       <div className="bg-white rounded-3xl border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#0755C9] flex items-center justify-center">
+          <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#EA580C] flex items-center justify-center">
             <BookOpen className="w-5 h-5" />
           </div>
           <div>
@@ -198,7 +198,7 @@ export default function BlogManagement() {
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs font-bold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             New Article
@@ -227,7 +227,7 @@ export default function BlogManagement() {
                     <div className="text-[11px] text-slate-400 font-mono">/blog/{post.slug}</div>
                   </td>
                   <td className="px-4 py-3.5">
-                    <span className="px-2.5 py-1 rounded-full bg-blue-50 text-[#0755C9] font-bold">
+                    <span className="px-2.5 py-1 rounded-full bg-blue-50 text-[#EA580C] font-bold">
                       {post.category}
                     </span>
                   </td>
@@ -278,7 +278,7 @@ export default function BlogManagement() {
                         type="button"
                         title="Edit"
                         onClick={() => openEdit(post)}
-                        className="p-1.5 rounded-lg border border-slate-200 text-[#0755C9] hover:bg-blue-50 cursor-pointer"
+                        className="p-1.5 rounded-lg border border-slate-200 text-[#EA580C] hover:bg-blue-50 cursor-pointer"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
@@ -458,7 +458,7 @@ export default function BlogManagement() {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold cursor-pointer"
               >
                 Save Article
               </button>

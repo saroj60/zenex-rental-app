@@ -37,11 +37,11 @@ export default function CustomerReviewsSection() {
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/70 text-[#0755C9] text-xs font-black uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100/70 text-[#EA580C] text-xs font-black uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Verified Customer Stories</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#10243A] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-black text-[#0A2A43] tracking-tight">
             What Our Travelers Say
           </h2>
           <p className="text-slate-500 text-sm sm:text-base font-medium">
@@ -52,7 +52,7 @@ export default function CustomerReviewsSection() {
         {/* Content */}
         {loading ? (
           <div className="py-16 flex flex-col items-center justify-center text-slate-400 gap-2">
-            <Loader2 className="w-7 h-7 animate-spin text-[#0755C9]" />
+            <Loader2 className="w-7 h-7 animate-spin text-[#EA580C]" />
             <span className="text-xs font-bold">Loading verified customer reviews...</span>
           </div>
         ) : reviews.length === 0 ? (
@@ -120,7 +120,7 @@ export default function CustomerReviewsSection() {
                           </h4>
                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
                         </div>
-                        <p className="text-[10px] font-bold text-[#0755C9] flex items-center gap-1 truncate mt-0.5">
+                        <p className="text-[10px] font-bold text-[#EA580C] flex items-center gap-1 truncate mt-0.5">
                           <Car className="w-3 h-3 flex-shrink-0" />
                           <span>Rented: {vehicleName}</span>
                         </p>

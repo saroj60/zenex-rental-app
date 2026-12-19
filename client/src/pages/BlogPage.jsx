@@ -79,7 +79,7 @@ export default function BlogPage() {
         jsonLdId="blog-index-jsonld"
       />
 
-      <section className="bg-[#0E1F33] text-white py-14 sm:py-16">
+      <section className="bg-[#071E30] text-white py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
           <nav aria-label="Breadcrumb" className="text-xs font-semibold text-sky-200 flex items-center gap-2">
             <Link to="/" className="hover:text-white transition-colors">Home</Link>
@@ -122,8 +122,8 @@ export default function BlogPage() {
               onClick={() => handleCategoryChange(cat)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 selectedCategory === cat
-                  ? 'bg-[#0755C9] text-white shadow-sm'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:border-[#0755C9]/40'
+                  ? 'bg-[#EA580C] text-white shadow-sm'
+                  : 'bg-white text-slate-600 border border-slate-200 hover:border-[#EA580C]/40'
               }`}
             >
               {cat}
@@ -147,7 +147,7 @@ export default function BlogPage() {
                   <Sparkles className="w-3.5 h-3.5" />
                   Featured Guide
                 </span>
-                <span className="px-2.5 py-1 rounded-full bg-blue-50 text-[#0755C9]">
+                <span className="px-2.5 py-1 rounded-full bg-blue-50 text-[#EA580C]">
                   {featuredPost.category}
                 </span>
                 <span className="inline-flex items-center gap-1 text-slate-500">
@@ -155,8 +155,8 @@ export default function BlogPage() {
                   {featuredPost.readTime}
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#10243A] leading-tight">
-                <Link to={`/blog/${featuredPost.slug}`} className="hover:text-[#0755C9] transition-colors">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0A2A43] leading-tight">
+                <Link to={`/blog/${featuredPost.slug}`} className="hover:text-[#EA580C] transition-colors">
                   {featuredPost.title}
                 </Link>
               </h2>
@@ -165,7 +165,7 @@ export default function BlogPage() {
               </p>
               <Link
                 to={`/blog/${featuredPost.slug}`}
-                className="inline-flex items-center gap-2 self-start px-5 py-2.5 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 self-start px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs sm:text-sm font-bold transition-colors"
               >
                 <span>Read Featured Guide</span>
                 <ArrowRight className="w-4 h-4" />
@@ -177,7 +177,7 @@ export default function BlogPage() {
         {/* Articles Grid */}
         {paginatedPosts.length === 0 ? (
           <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-3">
-            <h2 className="text-lg font-black text-[#10243A]">No matching guides found</h2>
+            <h2 className="text-lg font-black text-[#0A2A43]">No matching guides found</h2>
             <p className="text-sm text-slate-500">Try clearing your search or choosing a different category.</p>
             <button
               type="button"
@@ -186,7 +186,7 @@ export default function BlogPage() {
                 setSelectedCategory('All');
                 setCurrentPage(1);
               }}
-              className="px-4 py-2 rounded-xl bg-[#0755C9] text-white text-xs font-bold cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold cursor-pointer"
             >
               Reset Filters
             </button>
@@ -210,7 +210,7 @@ export default function BlogPage() {
                 <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-3 text-[11px] font-bold text-slate-500">
-                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0755C9]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#EA580C]">
                         {post.category}
                       </span>
                       <span className="inline-flex items-center gap-1">
@@ -218,8 +218,8 @@ export default function BlogPage() {
                         {post.readTime}
                       </span>
                     </div>
-                    <h2 className="text-lg font-black text-[#10243A] leading-snug">
-                      <Link to={`/blog/${post.slug}`} className="hover:text-[#0755C9] transition-colors">
+                    <h2 className="text-lg font-black text-[#0A2A43] leading-snug">
+                      <Link to={`/blog/${post.slug}`} className="hover:text-[#EA580C] transition-colors">
                         {post.title}
                       </Link>
                     </h2>
@@ -229,7 +229,7 @@ export default function BlogPage() {
                   </div>
                   <Link
                     to={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0755C9] hover:gap-2.5 transition-all"
+                    className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#EA580C] hover:gap-2.5 transition-all"
                   >
                     <span>Read Guide</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -250,7 +250,7 @@ export default function BlogPage() {
                 setCurrentPage((p) => Math.max(1, p - 1));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-[#0755C9]"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-[#EA580C]"
             >
               <ChevronLeft className="w-4 h-4" />
               Prev
@@ -265,8 +265,8 @@ export default function BlogPage() {
                 }}
                 className={`w-9 h-9 rounded-xl text-xs font-black cursor-pointer transition-colors ${
                   pageNum === safePage
-                    ? 'bg-[#0755C9] text-white'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:border-[#0755C9]'
+                    ? 'bg-[#EA580C] text-white'
+                    : 'bg-white border border-slate-200 text-slate-700 hover:border-[#EA580C]'
                 }`}
               >
                 {pageNum}
@@ -279,7 +279,7 @@ export default function BlogPage() {
                 setCurrentPage((p) => Math.min(totalPages, p + 1));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-[#0755C9]"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:border-[#EA580C]"
             >
               Next
               <ChevronRight className="w-4 h-4" />

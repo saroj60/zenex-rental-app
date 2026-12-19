@@ -364,7 +364,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between flex-shrink-0 bg-white">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#0755C9] flex items-center justify-center shadow-2xs">
+            <div className="w-10 h-10 rounded-2xl bg-blue-50 text-[#EA580C] flex items-center justify-center shadow-2xs">
               <Car className="w-5 h-5 stroke-[2.2]" />
             </div>
             <div>
@@ -399,7 +399,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
               onClick={() => setActiveStep(tab.step)}
               className={`px-3 py-1.5 rounded-xl transition-all whitespace-nowrap flex-shrink-0 ${
                 activeStep === tab.step
-                  ? 'bg-[#0755C9] text-white shadow-2xs'
+                  ? 'bg-[#EA580C] text-white shadow-2xs'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
               }`}
             >
@@ -442,7 +442,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                     placeholder="e.g. Hyundai Creta SX(O)"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0755C9] focus:bg-white transition-all"
+                    className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white transition-all"
                   />
                 </div>
                 <div>
@@ -455,7 +455,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                     placeholder="e.g. Hyundai, Toyota, Suzuki"
                     value={brand}
                     onChange={(e) => setBrand(e.target.value)}
-                    className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0755C9] focus:bg-white transition-all"
+                    className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white transition-all"
                   />
                 </div>
               </div>
@@ -549,7 +549,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                       type="button"
                       onClick={() => setHasAC(true)}
                       className={`py-1 rounded-lg font-black transition-all ${
-                        hasAC ? 'bg-[#0755C9] text-white shadow-2xs' : 'text-slate-600'
+                        hasAC ? 'bg-[#EA580C] text-white shadow-2xs' : 'text-slate-600'
                       }`}
                     >
                       Yes
@@ -605,7 +605,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                         onClick={() => toggleFeature(feat)}
                         className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border transition-all ${
                           isSelected
-                            ? 'bg-blue-50 text-[#0755C9] border-[#0755C9]/40 shadow-2xs'
+                            ? 'bg-blue-50 text-[#EA580C] border-[#EA580C]/40 shadow-2xs'
                             : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
                         }`}
                       >
@@ -628,7 +628,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                       Categorize which travel events this vehicle is best suited for ({suitableFor.length} selected)
                     </span>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full bg-blue-100 text-[#0755C9] font-black text-[10px]">
+                  <span className="px-2 py-0.5 rounded-full bg-blue-100 text-[#EA580C] font-black text-[10px]">
                     {suitableFor.length}/12
                   </span>
                 </div>
@@ -642,13 +642,13 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                         onClick={() => toggleOccasion(occ.id)}
                         className={`px-2.5 py-1.5 rounded-xl text-left text-[11px] font-bold border flex items-center justify-between transition-all ${
                           isSelected
-                            ? 'bg-blue-50 text-[#0755C9] border-[#0755C9] shadow-2xs font-extrabold'
+                            ? 'bg-blue-50 text-[#EA580C] border-[#EA580C] shadow-2xs font-extrabold'
                             : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
                         }`}
                       >
                         <span className="truncate">{occ.label}</span>
                         {isSelected ? (
-                          <Check className="w-3.5 h-3.5 text-[#0755C9] shrink-0 ml-1" />
+                          <Check className="w-3.5 h-3.5 text-[#EA580C] shrink-0 ml-1" />
                         ) : (
                           <span className="text-slate-300 shrink-0 ml-1">+</span>
                         )}
@@ -666,7 +666,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Notes on vehicle condition, highway performance, luggage capacity..."
-                  className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl p-3 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
+                  className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl p-3 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
                 />
               </div>
             </div>
@@ -684,7 +684,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                       id="allowWithDriver"
                       checked={allowsWithDriver}
                       onChange={(e) => setAllowsWithDriver(e.target.checked)}
-                      className="w-4 h-4 text-[#0755C9] rounded accent-[#0755C9] cursor-pointer"
+                      className="w-4 h-4 text-[#EA580C] rounded accent-[#EA580C] cursor-pointer"
                     />
                     <label htmlFor="allowWithDriver" className="font-black text-slate-900 cursor-pointer">
                       Enable "With Driver" Bookings
@@ -762,7 +762,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                       id="allowSelfDrive"
                       checked={allowsSelfDrive}
                       onChange={(e) => setAllowsSelfDrive(e.target.checked)}
-                      className="w-4 h-4 text-[#0755C9] rounded accent-[#0755C9] cursor-pointer"
+                      className="w-4 h-4 text-[#EA580C] rounded accent-[#EA580C] cursor-pointer"
                     />
                     <label htmlFor="allowSelfDrive" className="font-black text-slate-900 cursor-pointer">
                       Enable "Self Drive" Bookings
@@ -874,8 +874,8 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                 onClick={() => fileInputRef.current?.click()}
                 className={`p-6 border-2 border-dashed rounded-3xl text-center cursor-pointer transition-all flex flex-col items-center justify-center gap-2 ${
                   dragActive
-                    ? 'border-[#0755C9] bg-blue-50/60 scale-[1.01]'
-                    : 'border-slate-200 hover:border-[#0755C9]/50 hover:bg-slate-50'
+                    ? 'border-[#EA580C] bg-blue-50/60 scale-[1.01]'
+                    : 'border-slate-200 hover:border-[#EA580C]/50 hover:bg-slate-50'
                 }`}
               >
                 <input
@@ -887,7 +887,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                   className="hidden"
                 />
 
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0755C9] flex items-center justify-center shadow-xs">
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#EA580C] flex items-center justify-center shadow-xs">
                   <Upload className="w-6 h-6 stroke-[2.2]" />
                 </div>
                 <div>
@@ -945,7 +945,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                           }}
                         />
                         {idx === 0 && (
-                          <span className="absolute top-1.5 left-1.5 bg-[#0755C9] text-white text-[9px] font-black px-1.5 py-0.2 rounded-md shadow-2xs">
+                          <span className="absolute top-1.5 left-1.5 bg-[#EA580C] text-white text-[9px] font-black px-1.5 py-0.2 rounded-md shadow-2xs">
                             Cover
                           </span>
                         )}
@@ -981,7 +981,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                       onClick={() => setOwnership(opt)}
                       className={`py-2 rounded-xl text-xs font-bold border transition-all ${
                         ownership === opt
-                          ? 'bg-[#0755C9] text-white border-[#0755C9] shadow-xs'
+                          ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-xs'
                           : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -1031,7 +1031,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                       type="file"
                       accept=".pdf,.jpg,.jpeg,.png"
                       onChange={(e) => e.target.files && handleDocUpload('registrationCertificate', e.target.files[0])}
-                      className="text-[10px] text-slate-500 mt-1 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-blue-50 file:text-[#0755C9]"
+                      className="text-[10px] text-slate-500 mt-1 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-blue-50 file:text-[#EA580C]"
                     />
                   </div>
                   <div>
@@ -1065,7 +1065,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                       type="file"
                       accept=".pdf,.jpg,.jpeg,.png"
                       onChange={(e) => e.target.files && handleDocUpload('insurance', e.target.files[0])}
-                      className="text-[10px] text-slate-500 mt-1 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-blue-50 file:text-[#0755C9]"
+                      className="text-[10px] text-slate-500 mt-1 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-blue-50 file:text-[#EA580C]"
                     />
                   </div>
                   <div>
@@ -1099,7 +1099,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                       type="file"
                       accept=".pdf,.jpg,.jpeg,.png"
                       onChange={(e) => e.target.files && handleDocUpload('taxDocument', e.target.files[0])}
-                      className="text-[10px] text-slate-500 mt-1 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-blue-50 file:text-[#0755C9]"
+                      className="text-[10px] text-slate-500 mt-1 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-[10px] file:font-bold file:bg-blue-50 file:text-[#EA580C]"
                     />
                   </div>
                   <div>
@@ -1141,7 +1141,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                       onClick={() => setStatus(st.id)}
                       className={`p-2.5 rounded-xl text-left border transition-all ${
                         status === st.id
-                          ? 'bg-white border-[#0755C9] shadow-xs ring-2 ring-[#0755C9]/20'
+                          ? 'bg-white border-[#EA580C] shadow-xs ring-2 ring-[#EA580C]/20'
                           : 'bg-white border-slate-200 hover:bg-slate-50'
                       }`}
                     >
@@ -1188,7 +1188,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
               <button
                 type="button"
                 onClick={() => setActiveStep(activeStep + 1)}
-                className="px-5 py-2 rounded-xl bg-[#0755C9] text-white font-black text-xs shadow-md hover:bg-[#053e94] transition-colors"
+                className="px-5 py-2 rounded-xl bg-[#EA580C] text-white font-black text-xs shadow-md hover:bg-[#053e94] transition-colors"
               >
                 Next Step →
               </button>
@@ -1197,7 +1197,7 @@ export const AddVehicleModal = ({ isOpen, onClose, onVehicleAdded }) => {
                 type="button"
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="px-6 py-2 rounded-xl bg-[#0755C9] text-white font-black text-xs shadow-md hover:bg-[#053e94] disabled:opacity-50 transition-all flex items-center gap-2"
+                className="px-6 py-2 rounded-xl bg-[#EA580C] text-white font-black text-xs shadow-md hover:bg-[#053e94] disabled:opacity-50 transition-all flex items-center gap-2"
               >
                 {isSubmitting ? (
                   <>
@@ -1260,7 +1260,7 @@ export const AddDriverModal = ({ isOpen, onClose, onSubmit }) => {
               placeholder="e.g. Dawa Sherpa"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
+              className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
             />
           </div>
 
@@ -1272,7 +1272,7 @@ export const AddDriverModal = ({ isOpen, onClose, onSubmit }) => {
               placeholder="+977 9815769007"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
+              className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
             />
           </div>
 
@@ -1284,7 +1284,7 @@ export const AddDriverModal = ({ isOpen, onClose, onSubmit }) => {
               placeholder="01-06-00981244"
               value={formData.licenseNumber}
               onChange={(e) => setFormData({ ...formData, licenseNumber: e.target.value })}
-              className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0755C9]"
+              className="w-full bg-[#F8FAFC] border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
             />
           </div>
 
@@ -1324,7 +1324,7 @@ export const AddDriverModal = ({ isOpen, onClose, onSubmit }) => {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#0755C9] text-white font-black shadow-md hover:bg-[#053e94] transition-colors"
+              className="px-5 py-2 rounded-xl bg-[#EA580C] text-white font-black shadow-md hover:bg-[#053e94] transition-colors"
             >
               Onboard Driver
             </button>
@@ -1346,7 +1346,7 @@ export const BookingDetailModal = ({ isOpen, booking, onClose, onUpdateStatus })
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-black text-lg text-[#0755C9]">{booking.bookingId || '#NCR-10458'}</span>
+              <span className="font-black text-lg text-[#EA580C]">{booking.bookingId || '#NCR-10458'}</span>
               <span className="text-xs font-bold text-slate-400">Order Details</span>
             </div>
             <p className="text-[11px] text-slate-500 font-semibold">Nepal On Wheel Reservation</p>
@@ -1372,7 +1372,7 @@ export const BookingDetailModal = ({ isOpen, booking, onClose, onUpdateStatus })
           </div>
           <div className="flex items-center justify-between">
             <span className="text-slate-400 font-bold">RENTAL TYPE</span>
-            <span className="font-bold text-[#0755C9]">
+            <span className="font-bold text-[#EA580C]">
               {booking.rentalType === 'self_drive' ? 'Self Drive' : 'With Driver'}
             </span>
           </div>
@@ -1416,7 +1416,7 @@ export const BookingDetailModal = ({ isOpen, booking, onClose, onUpdateStatus })
                 }}
                 className={`py-1.5 rounded-xl capitalize transition-colors ${
                   booking.status === st
-                    ? 'bg-[#0755C9] text-white shadow-xs'
+                    ? 'bg-[#EA580C] text-white shadow-xs'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >

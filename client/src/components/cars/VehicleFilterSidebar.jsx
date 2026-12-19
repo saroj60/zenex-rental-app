@@ -103,12 +103,12 @@ export default function VehicleFilterSidebar({
       {/* 1. Header with Reset */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4 text-[#0755C9]" />
+          <Filter className="w-4 h-4 text-[#EA580C]" />
           <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
             Filter Vehicles
           </h3>
           {activeFiltersCount > 0 && (
-            <span className="w-5 h-5 rounded-full bg-[#0755C9] text-white text-[10px] font-black flex items-center justify-center">
+            <span className="w-5 h-5 rounded-full bg-[#EA580C] text-white text-[10px] font-black flex items-center justify-center">
               {activeFiltersCount}
             </span>
           )}
@@ -135,7 +135,7 @@ export default function VehicleFilterSidebar({
             onClick={() => setFilters({ ...filters, rentalType: 'self_drive' })}
             className={`py-2 px-3 rounded-xl text-xs font-bold transition-all border ${
               filters.rentalType === 'self_drive'
-                ? 'bg-[#0755C9] text-white border-[#0755C9] shadow-xs'
+                ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-xs'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
             }`}
           >
@@ -146,7 +146,7 @@ export default function VehicleFilterSidebar({
             onClick={() => setFilters({ ...filters, rentalType: 'with_driver' })}
             className={`py-2 px-3 rounded-xl text-xs font-bold transition-all border ${
               filters.rentalType === 'with_driver'
-                ? 'bg-[#0755C9] text-white border-[#0755C9] shadow-xs'
+                ? 'bg-[#EA580C] text-white border-[#EA580C] shadow-xs'
                 : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
             }`}
           >
@@ -170,12 +170,12 @@ export default function VehicleFilterSidebar({
                 onClick={() => setFilters({ ...filters, category: cat.id })}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-colors text-left ${
                   isSelected
-                    ? 'bg-blue-50 text-[#0755C9] font-black'
+                    ? 'bg-blue-50 text-[#EA580C] font-black'
                     : 'text-slate-600 hover:bg-slate-50'
                 }`}
               >
                 <span>{cat.label}</span>
-                {isSelected && <Check className="w-4 h-4 text-[#0755C9]" />}
+                {isSelected && <Check className="w-4 h-4 text-[#EA580C]" />}
               </button>
             );
           })}
@@ -208,12 +208,12 @@ export default function VehicleFilterSidebar({
                 onClick={() => setFilters({ ...filters, occasion: occ.id })}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-colors text-left ${
                   isSelected
-                    ? 'bg-blue-50 text-[#0755C9] font-black'
+                    ? 'bg-blue-50 text-[#EA580C] font-black'
                     : 'text-slate-600 hover:bg-slate-50'
                 }`}
               >
                 <span>{occ.label}</span>
-                {isSelected && <Check className="w-4 h-4 text-[#0755C9]" />}
+                {isSelected && <Check className="w-4 h-4 text-[#EA580C]" />}
               </button>
             );
           })}
@@ -226,7 +226,7 @@ export default function VehicleFilterSidebar({
           <label className="text-xs font-black uppercase text-slate-700 tracking-wider">
             Daily Price Range
           </label>
-          <span className="text-xs font-black text-[#0755C9]">
+          <span className="text-xs font-black text-[#EA580C]">
             NPR {filters.minPrice?.toLocaleString()} – {filters.maxPrice?.toLocaleString()}
           </span>
         </div>
@@ -239,7 +239,7 @@ export default function VehicleFilterSidebar({
             step="1000"
             value={filters.maxPrice || 30000}
             onChange={(e) => setFilters({ ...filters, maxPrice: Number(e.target.value) })}
-            className="w-full accent-[#0755C9] cursor-pointer"
+            className="w-full accent-[#EA580C] cursor-pointer"
           />
           <div className="flex items-center justify-between text-[11px] font-bold text-slate-400">
             <span>NPR 3,000</span>
@@ -264,7 +264,7 @@ export default function VehicleFilterSidebar({
                 onClick={() => setFilters({ ...filters, seats: seat.id })}
                 className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all border ${
                   isSelected
-                    ? 'bg-[#0755C9] text-white border-[#0755C9]'
+                    ? 'bg-[#EA580C] text-white border-[#EA580C]'
                     : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                 }`}
               >
@@ -290,7 +290,7 @@ export default function VehicleFilterSidebar({
                 onClick={() => setFilters({ ...filters, transmission: t.id })}
                 className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all border ${
                   isSelected
-                    ? 'bg-[#0755C9] text-white border-[#0755C9]'
+                    ? 'bg-[#EA580C] text-white border-[#EA580C]'
                     : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                 }`}
               >
@@ -316,7 +316,7 @@ export default function VehicleFilterSidebar({
                 onClick={() => setFilters({ ...filters, fuelType: f.id })}
                 className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all border ${
                   isSelected
-                    ? 'bg-[#0755C9] text-white border-[#0755C9]'
+                    ? 'bg-[#EA580C] text-white border-[#EA580C]'
                     : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                 }`}
               >
@@ -344,7 +344,7 @@ export default function VehicleFilterSidebar({
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => handleFeatureToggle(feat.id)}
-                  className="rounded text-[#0755C9] focus:ring-0 w-4 h-4 cursor-pointer"
+                  className="rounded text-[#EA580C] focus:ring-0 w-4 h-4 cursor-pointer"
                 />
                 <span>{feat.label}</span>
               </label>
@@ -358,7 +358,7 @@ export default function VehicleFilterSidebar({
         <button
           type="button"
           onClick={onApply}
-          className="w-full py-3 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white font-black text-xs shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+          className="w-full py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-black text-xs shadow-md shadow-orange-600/25 transition-all cursor-pointer"
         >
           Apply Filters
         </button>

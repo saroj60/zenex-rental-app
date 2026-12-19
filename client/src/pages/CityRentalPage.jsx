@@ -137,7 +137,7 @@ export default function CityRentalPage() {
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col">
       {/* City SEO Hero */}
-      <section className="bg-gradient-to-br from-[#0E1F33] via-[#10243A] to-[#0755C9] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
+      <section className="bg-gradient-to-br from-[#071E30] via-[#0A2A43] to-[#EA580C] text-white py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto text-center space-y-4">
           <nav aria-label="Breadcrumb" className="text-xs font-semibold text-sky-200 flex items-center justify-center gap-2">
             <Link to="/" className="hover:text-white transition-colors">Home</Link>
@@ -169,7 +169,7 @@ export default function CityRentalPage() {
             <button
               type="button"
               onClick={() => handleBrowseCityCars('with_driver')}
-              className="px-6 py-3 rounded-xl bg-white text-[#0755C9] hover:bg-blue-50 text-xs sm:text-sm font-black shadow-lg flex items-center gap-2 transition-all cursor-pointer"
+              className="px-6 py-3 rounded-xl bg-white text-[#EA580C] hover:bg-blue-50 text-xs sm:text-sm font-black shadow-lg flex items-center gap-2 transition-all cursor-pointer"
             >
               <Car className="w-4 h-4" />
               <span>Browse Cars in {shortCity}</span>
@@ -197,7 +197,7 @@ export default function CityRentalPage() {
             onClick={() => handleBrowseCityCars('self_drive')}
             className="text-left bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-blue-300 shadow-soft transition-all cursor-pointer"
           >
-            <Car className="w-6 h-6 text-[#0755C9] mb-3" />
+            <Car className="w-6 h-6 text-[#EA580C] mb-3" />
             <h2 className="text-base font-black text-slate-900">Self Drive in {shortCity}</h2>
             <p className="text-xs text-slate-500 mt-1">
               Drive at your own pace with full insurance and 24/7 roadside support.
@@ -233,7 +233,7 @@ export default function CityRentalPage() {
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-black text-[#10243A] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-[#0A2A43] tracking-tight">
                 Available Vehicles in {shortCity}
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
@@ -241,7 +241,7 @@ export default function CityRentalPage() {
               </p>
             </div>
             <span className="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 text-xs font-bold text-slate-700 shadow-2xs">
-              <span className="font-black text-[#0755C9]">{STATIC_VEHICLES.length}</span> Vehicles Available
+              <span className="font-black text-[#EA580C]">{STATIC_VEHICLES.length}</span> Vehicles Available
             </span>
           </div>
 
@@ -263,14 +263,14 @@ export default function CityRentalPage() {
         {localContent && (
           <section className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h2 className="text-lg sm:text-xl font-black text-[#10243A]">
+              <h2 className="text-lg sm:text-xl font-black text-[#0A2A43]">
                 Popular Pickup Areas in {shortCity}
               </h2>
               <div className="flex flex-wrap gap-2">
                 {localContent.pickupZones.map((zone) => (
                   <span
                     key={zone}
-                    className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#0755C9] text-xs font-bold"
+                    className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#EA580C] text-xs font-bold"
                   >
                     {zone}
                   </span>
@@ -282,13 +282,13 @@ export default function CityRentalPage() {
             </div>
 
             <div className="space-y-3">
-              <h2 className="text-lg sm:text-xl font-black text-[#10243A]">
+              <h2 className="text-lg sm:text-xl font-black text-[#0A2A43]">
                 Top Routes From {shortCity}
               </h2>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
                 {localContent.popularRoutes.map((route) => (
                   <li key={route} className="flex items-start gap-2">
-                    <Route className="w-4 h-4 text-[#0755C9] shrink-0 mt-0.5" />
+                    <Route className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
                     <span>{route}</span>
                   </li>
                 ))}
@@ -296,13 +296,13 @@ export default function CityRentalPage() {
               <div className="flex flex-wrap gap-2 pt-2">
                 <Link
                   to="/occasions/airport-transfer"
-                  className="text-xs font-bold text-[#0755C9] hover:underline"
+                  className="text-xs font-bold text-[#EA580C] hover:underline"
                 >
                   Airport Transfer Guide →
                 </Link>
                 <Link
                   to="/blog"
-                  className="text-xs font-bold text-[#0755C9] hover:underline"
+                  className="text-xs font-bold text-[#EA580C] hover:underline"
                 >
                   Nepal Road Trip Guides →
                 </Link>
@@ -323,7 +323,7 @@ export default function CityRentalPage() {
                   {idx === 0 ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                   ) : (
-                    <ShieldCheck className="w-4 h-4 text-[#0755C9] shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-[#EA580C] shrink-0" />
                   )}
                   {faq.q}
                 </p>
@@ -343,7 +343,7 @@ export default function CityRentalPage() {
               <Link
                 key={slug}
                 to={`/car-rental-${slug}`}
-                className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#0755C9] hover:text-[#0755C9] text-xs font-bold text-slate-700 transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-[#EA580C] hover:text-[#EA580C] text-xs font-bold text-slate-700 transition-colors"
               >
                 Car Rental in {label.split('(')[0].trim()}
               </Link>

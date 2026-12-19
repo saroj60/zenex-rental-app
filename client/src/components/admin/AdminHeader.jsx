@@ -90,7 +90,7 @@ const AdminHeader = ({
         <button
           type="button"
           onClick={onOpenMobileSidebar}
-          className="lg:hidden p-2 text-slate-700 hover:text-[#0755C9] rounded-xl hover:bg-slate-100 transition-colors"
+          className="lg:hidden p-2 text-slate-700 hover:text-[#EA580C] rounded-xl hover:bg-slate-100 transition-colors"
           aria-label="Toggle menu"
         >
           <Menu className="w-5 h-5" />
@@ -101,7 +101,7 @@ const AdminHeader = ({
             <h1 className="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight">
               {activeTabTitle}
             </h1>
-            <span className="hidden sm:inline-block text-[11px] font-bold text-[#0755C9] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
+            <span className="hidden sm:inline-block text-[11px] font-bold text-[#EA580C] bg-blue-50 px-2 py-0.5 rounded-full border border-blue-100">
               Nepal Fleet
             </span>
           </div>
@@ -120,7 +120,7 @@ const AdminHeader = ({
             value={searchQuery || ''}
             onChange={(e) => setSearchQuery && setSearchQuery(e.target.value)}
             placeholder="Search bookings, vehicles, customers..."
-            className="w-full bg-[#F5F8FC] border border-slate-200 rounded-xl pl-9 pr-14 py-2 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0755C9] focus:bg-white transition-all"
+            className="w-full bg-[#F5F8FC] border border-slate-200 rounded-xl pl-9 pr-14 py-2 text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white transition-all"
           />
           <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-extrabold text-slate-400 bg-white border border-slate-200 px-1.5 py-0.5 rounded-md shadow-2xs">
             ⌘K
@@ -134,7 +134,7 @@ const AdminHeader = ({
         <button
           type="button"
           onClick={onSwitchToCustomer}
-          className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100/80 text-[#0755C9] text-xs font-extrabold transition-all border border-blue-200/60 shadow-2xs"
+          className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100/80 text-[#EA580C] text-xs font-extrabold transition-all border border-blue-200/60 shadow-2xs"
         >
           <span>Customer App</span>
           <ExternalLink className="w-3.5 h-3.5" />
@@ -145,7 +145,7 @@ const AdminHeader = ({
           <button
             type="button"
             onClick={() => setShowNotifications(!showNotifications)}
-            className="relative p-2 rounded-xl text-slate-700 hover:text-[#0755C9] hover:bg-slate-100 transition-colors"
+            className="relative p-2 rounded-xl text-slate-700 hover:text-[#EA580C] hover:bg-slate-100 transition-colors"
             aria-label="Notifications"
           >
             <Bell className="w-5 h-5" />
@@ -168,7 +168,7 @@ const AdminHeader = ({
                   <button
                     type="button"
                     onClick={markAllAsRead}
-                    className="text-xs font-bold text-[#0755C9] hover:underline flex items-center gap-1"
+                    className="text-xs font-bold text-[#EA580C] hover:underline flex items-center gap-1"
                   >
                     <CheckCheck className="w-3.5 h-3.5" />
                     <span>Mark all read</span>
@@ -208,7 +208,7 @@ const AdminHeader = ({
               </div>
 
               <div className="px-4 pt-2 border-t border-slate-100 text-center">
-                <span className="text-[11px] font-bold text-[#0755C9] hover:underline cursor-pointer">
+                <span className="text-[11px] font-bold text-[#EA580C] hover:underline cursor-pointer">
                   View all system logs →
                 </span>
               </div>
@@ -225,7 +225,7 @@ const AdminHeader = ({
           >
             {/* Avatar with online green status */}
             <div className="relative flex-shrink-0">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#0755C9] to-blue-400 flex items-center justify-center text-white font-black text-sm shadow-2xs overflow-hidden">
+              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#EA580C] to-blue-400 flex items-center justify-center text-white font-black text-sm shadow-2xs overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80"
                   alt="Saroj Bhagat"
@@ -243,7 +243,7 @@ const AdminHeader = ({
               <div className="font-black text-xs text-slate-900 flex items-center gap-1">
                 <span>Saroj Bhagat</span>
               </div>
-              <span className="text-[10px] font-bold text-[#0755C9] bg-blue-50 px-1.5 py-0.2 rounded">
+              <span className="text-[10px] font-bold text-[#EA580C] bg-blue-50 px-1.5 py-0.2 rounded">
                 Super Admin
               </span>
             </div>
@@ -269,7 +269,7 @@ const AdminHeader = ({
                 <button
                   type="button"
                   onClick={onSwitchToCustomer}
-                  className="w-full px-4 py-2 hover:bg-slate-50 flex items-center gap-2.5 text-left text-[#0755C9]"
+                  className="w-full px-4 py-2 hover:bg-slate-50 flex items-center gap-2.5 text-left text-[#EA580C]"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>Switch to Customer App</span>

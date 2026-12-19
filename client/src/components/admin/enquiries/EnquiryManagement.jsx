@@ -34,7 +34,7 @@ export default function EnquiryManagement() {
     <div className="space-y-6">
       <div className="bg-white rounded-3xl border border-slate-200 p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#0755C9] flex items-center justify-center">
+          <div className="w-11 h-11 rounded-2xl bg-blue-50 text-[#EA580C] flex items-center justify-center">
             <MessageSquare className="w-5 h-5" />
           </div>
           <div>
@@ -53,7 +53,7 @@ export default function EnquiryManagement() {
               onClick={() => setStatusFilter(s)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                 statusFilter === s
-                  ? 'bg-[#0755C9] text-white'
+                  ? 'bg-[#EA580C] text-white'
                   : 'bg-slate-50 text-slate-600 border border-slate-200'
               }`}
             >
@@ -96,7 +96,7 @@ export default function EnquiryManagement() {
                       <div className="font-bold text-slate-900">{enq.customerName}</div>
                       <a
                         href={`tel:${enq.phone}`}
-                        className="inline-flex items-center gap-1 text-[#0755C9] font-mono hover:underline"
+                        className="inline-flex items-center gap-1 text-[#EA580C] font-mono hover:underline"
                       >
                         <Phone className="w-3 h-3" />
                         {enq.phone}

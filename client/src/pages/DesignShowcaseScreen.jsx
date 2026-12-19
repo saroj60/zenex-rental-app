@@ -22,7 +22,7 @@ import {
 const PhoneMockup = ({ title, children, screenNumber }) => (
   <div className="flex flex-col items-center">
     <div className="mb-2 text-center">
-      <span className="text-[11px] font-extrabold text-[#0755C9] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100 uppercase tracking-wider">
+      <span className="text-[11px] font-extrabold text-[#EA580C] bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-100 uppercase tracking-wider">
         Screen {screenNumber}: {title}
       </span>
     </div>
@@ -63,7 +63,7 @@ const DesignShowcaseScreen = () => {
     <div className="min-h-screen bg-[#F5F8FC] py-8 px-4 sm:px-6 lg:px-8 space-y-12">
       {/* Showcase Header */}
       <div className="text-center max-w-3xl mx-auto space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0755C9] text-xs font-bold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#EA580C] text-xs font-bold">
           <Sparkles className="w-3.5 h-3.5" />
           <span>Interactive UI/UX Reference Showcase</span>
         </div>
@@ -117,7 +117,7 @@ const DesignShowcaseScreen = () => {
           <div className="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-100 shadow-soft space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div>
-                <span className="text-[10px] font-bold text-[#0755C9] uppercase tracking-wider bg-blue-50 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold text-[#EA580C] uppercase tracking-wider bg-blue-50 px-2 py-0.5 rounded">
                   Admin System
                 </span>
                 <h3 className="text-lg font-black text-slate-900 mt-1">
@@ -127,7 +127,7 @@ const DesignShowcaseScreen = () => {
               <button
                 type="button"
                 onClick={() => navigate('/admin')}
-                className="px-4 py-2 bg-[#0755C9] text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm hover:bg-blue-700 transition-all"
+                className="px-4 py-2 bg-[#EA580C] text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm hover:bg-blue-700 transition-all"
               >
                 <span>Open Full Admin Panel</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -141,8 +141,8 @@ const DesignShowcaseScreen = () => {
                 <span className="text-xl font-black text-slate-900">42</span>
               </div>
               <div className="p-3 rounded-2xl bg-blue-50/60 border border-blue-100">
-                <span className="text-[10px] text-[#0755C9] font-bold block">TOTAL BOOKINGS</span>
-                <span className="text-xl font-black text-[#0755C9]">186</span>
+                <span className="text-[10px] text-[#EA580C] font-bold block">TOTAL BOOKINGS</span>
+                <span className="text-xl font-black text-[#EA580C]">186</span>
               </div>
               <div className="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-100">
                 <span className="text-[10px] text-emerald-600 font-bold block">TOTAL REVENUE</span>
@@ -159,7 +159,7 @@ const DesignShowcaseScreen = () => {
               <div className="text-xs font-bold text-slate-700">Recent Bookings Feed</div>
               <div className="space-y-2">
                 <div className="p-2.5 rounded-xl bg-slate-50 flex items-center justify-between text-xs">
-                  <span className="font-extrabold text-[#0755C9]">#NCR-10458</span>
+                  <span className="font-extrabold text-[#EA580C]">#NCR-10458</span>
                   <span className="font-bold text-slate-800">Hyundai Creta</span>
                   <span className="font-semibold text-slate-900">NPR 17,000</span>
                   <span className="text-[10px] font-bold bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full">
@@ -167,7 +167,7 @@ const DesignShowcaseScreen = () => {
                   </span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-50 flex items-center justify-between text-xs">
-                  <span className="font-extrabold text-[#0755C9]">#NCR-10457</span>
+                  <span className="font-extrabold text-[#EA580C]">#NCR-10457</span>
                   <span className="font-bold text-slate-800">Toyota Hiace</span>
                   <span className="font-semibold text-slate-900">NPR 12,000</span>
                   <span className="text-[10px] font-bold bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full">
@@ -175,10 +175,10 @@ const DesignShowcaseScreen = () => {
                   </span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-50 flex items-center justify-between text-xs">
-                  <span className="font-extrabold text-[#0755C9]">#NCR-10456</span>
+                  <span className="font-extrabold text-[#EA580C]">#NCR-10456</span>
                   <span className="font-bold text-slate-800">Suzuki Swift</span>
                   <span className="font-semibold text-slate-900">NPR 4,500</span>
-                  <span className="text-[10px] font-bold bg-blue-50 text-[#0755C9] px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold bg-blue-50 text-[#EA580C] px-2 py-0.5 rounded-full">
                     Completed
                   </span>
                 </div>
@@ -188,63 +188,63 @@ const DesignShowcaseScreen = () => {
 
           {/* Bottom Right: Key Features Grid with Kathmandu Silhouette (5 cols - exact match!) */}
           <div className="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-100 shadow-soft relative overflow-hidden space-y-4">
-            <div className="border-l-4 border-[#0755C9] pl-3">
+            <div className="border-l-4 border-[#EA580C] pl-3">
               <h3 className="text-lg font-black text-slate-900">Key Features</h3>
               <p className="text-xs text-slate-400">Tailored for commercial operations in Nepal</p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 relative z-10">
               <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center flex-shrink-0">
                   <CalendarCheck className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-bold text-slate-800">Online Booking</span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center flex-shrink-0">
                   <Car className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-bold text-slate-800">With / Without Driver</span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center flex-shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-bold text-slate-800">Multiple Locations</span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center flex-shrink-0">
                   <CreditCard className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-bold text-slate-800">eSewa / Khalti Payment</span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center flex-shrink-0">
                   <ShieldCheck className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-bold text-slate-800">Fleet Management</span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center flex-shrink-0">
                   <UserCheck className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-bold text-slate-800">Driver Management</span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center flex-shrink-0">
                   <Wrench className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-bold text-slate-800">Vehicle Maintenance</span>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0755C9] flex items-center justify-center flex-shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#EA580C] flex items-center justify-center flex-shrink-0">
                   <BarChart3 className="w-4 h-4" />
                 </div>
                 <span className="text-xs font-bold text-slate-800">Reports & Analytics</span>
@@ -253,7 +253,7 @@ const DesignShowcaseScreen = () => {
 
             {/* Kathmandu Temple Pagoda Silhouette at the base (matches bottom right of reference screenshot!) */}
             <div className="pt-4 opacity-20 pointer-events-none">
-              <svg viewBox="0 0 600 80" className="w-full h-12 text-[#0755C9]" fill="currentColor">
+              <svg viewBox="0 0 600 80" className="w-full h-12 text-[#EA580C]" fill="currentColor">
                 <path d="M 0 80 L 100 80 L 120 50 L 110 50 L 125 30 L 120 30 L 130 15 L 140 30 L 135 30 L 150 50 L 140 50 L 160 80 L 260 80 L 280 40 L 270 40 L 290 10 L 310 40 L 300 40 L 320 80 L 420 80 L 440 45 L 430 45 L 450 20 L 470 45 L 460 45 L 480 80 L 600 80 Z" />
               </svg>
             </div>

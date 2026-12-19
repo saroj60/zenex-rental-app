@@ -68,14 +68,14 @@ const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => {
         </button>
 
         <div className="text-center mb-6">
-          <div className="w-12 h-12 bg-blue-50 text-[#0755C9] rounded-2xl flex items-center justify-center mx-auto mb-3">
+          <div className="w-12 h-12 bg-blue-50 text-[#EA580C] rounded-2xl flex items-center justify-center mx-auto mb-3">
             <CreditCard className="w-6 h-6" />
           </div>
           <h2 className="text-xl font-bold text-slate-900">Select Nepal Payment Gateway</h2>
           <p className="text-xs text-slate-500 mt-1">
             Booking ID: <span className="font-semibold text-slate-700">{booking.bookingId}</span>
           </p>
-          <div className="text-2xl font-black text-[#0755C9] mt-2">
+          <div className="text-2xl font-black text-[#EA580C] mt-2">
             NPR {totalAmount.toLocaleString()}
           </div>
         </div>
@@ -148,7 +148,7 @@ const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => {
             onClick={() => setSelectedMethod('cash')}
             className={`flex items-center justify-between p-3.5 rounded-2xl border-2 cursor-pointer transition-all ${
               selectedMethod === 'cash'
-                ? 'border-[#0755C9] bg-blue-50/50 shadow-xs'
+                ? 'border-[#EA580C] bg-blue-50/50 shadow-xs'
                 : 'border-slate-200 hover:border-slate-300'
             }`}
           >
@@ -165,7 +165,7 @@ const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => {
               type="radio"
               checked={selectedMethod === 'cash'}
               onChange={() => setSelectedMethod('cash')}
-              className="accent-[#0755C9] w-4 h-4"
+              className="accent-[#EA580C] w-4 h-4"
             />
           </label>
         </div>
@@ -179,7 +179,7 @@ const PaymentModal = ({ isOpen, onClose, booking, onPaymentSuccess }) => {
               ? 'bg-[#60BB46] hover:bg-[#52a13b]'
               : selectedMethod === 'khalti'
               ? 'bg-[#5C2D91] hover:bg-[#4d2479]'
-              : 'bg-[#0755C9] hover:bg-blue-700'
+              : 'bg-[#EA580C] hover:bg-[#C2410C]'
           } ${processing ? 'opacity-80 cursor-wait' : ''}`}
         >
           {processing ? (

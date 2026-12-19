@@ -48,7 +48,7 @@ const VehicleCard = ({ vehicle }) => {
         <div>
           {/* Title & Favorite */}
           <div className="flex items-start justify-between gap-1">
-            <h3 className="font-bold text-slate-900 text-sm sm:text-base truncate group-hover:text-[#0755C9] transition-colors">
+            <h3 className="font-bold text-slate-900 text-sm sm:text-base truncate group-hover:text-[#EA580C] transition-colors">
               {vehicle.name}
             </h3>
             <button
@@ -78,7 +78,7 @@ const VehicleCard = ({ vehicle }) => {
         <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-end justify-between gap-2">
           <div>
             <div className="text-[10px] text-slate-400">Rental Price</div>
-            <div className="text-xs sm:text-sm font-extrabold text-[#0E1726]">
+            <div className="text-xs sm:text-sm font-extrabold text-[#0A2A43]">
               NPR {price?.toLocaleString()} <span className="text-[10px] font-semibold text-slate-500">/day</span>
             </div>
           </div>
@@ -89,7 +89,7 @@ const VehicleCard = ({ vehicle }) => {
               {rentalType === 'self_drive' ? 'Self Drive' : 'With Driver'}
             </span>
             {vehicle.hasAC && (
-              <span className="inline-flex items-center gap-0.5 text-[9px] sm:text-[10px] font-semibold bg-blue-50 text-[#0755C9] px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center gap-0.5 text-[9px] sm:text-[10px] font-semibold bg-blue-50 text-[#EA580C] px-2 py-0.5 rounded-full">
                 <Snowflake className="w-2.5 h-2.5" />
                 AC
               </span>

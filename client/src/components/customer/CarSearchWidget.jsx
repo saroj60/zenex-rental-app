@@ -279,7 +279,7 @@ export default function CarSearchWidget({ className = '' }) {
                 onClick={() => setRentalType('self_drive')}
                 className={`flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-black transition-all cursor-pointer ${
                   rentalType === 'self_drive'
-                    ? 'bg-[#0755C9] text-white shadow-xs'
+                    ? 'bg-[#EA580C] text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -292,7 +292,7 @@ export default function CarSearchWidget({ className = '' }) {
                 onClick={() => setRentalType('with_driver')}
                 className={`flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-black transition-all cursor-pointer ${
                   rentalType === 'with_driver'
-                    ? 'bg-[#0755C9] text-white shadow-xs'
+                    ? 'bg-[#EA580C] text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -337,7 +337,7 @@ export default function CarSearchWidget({ className = '' }) {
         <div className="flex items-center gap-1.5 text-xs font-bold self-start sm:self-auto">
           {checkingAvailability ? (
             <div className="flex items-center gap-1 text-slate-400 text-[11px]">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0755C9]" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#EA580C]" />
               <span>Checking live fleet...</span>
             </div>
           ) : availableCount !== null ? (
@@ -368,13 +368,13 @@ export default function CarSearchWidget({ className = '' }) {
           <div className="space-y-1 relative" ref={pickupRef}>
             <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-slate-500">
               <span className="flex items-center gap-1.5 text-slate-700">
-                <MapPin className="w-3.5 h-3.5 text-[#0755C9]" /> Pickup Location
+                <MapPin className="w-3.5 h-3.5 text-[#EA580C]" /> Pickup Location
               </span>
               <button
                 type="button"
                 onClick={handleDetectLocation}
                 disabled={detectingLocation}
-                className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#0755C9] hover:text-blue-700 disabled:opacity-50 cursor-pointer normal-case"
+                className="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#EA580C] hover:text-blue-700 disabled:opacity-50 cursor-pointer normal-case"
               >
                 {detectingLocation ? (
                   <Loader2 className="w-3 h-3 animate-spin" />
@@ -395,7 +395,7 @@ export default function CarSearchWidget({ className = '' }) {
                 onChange={handlePickupChange}
                 onFocus={() => setShowPickupMenu(true)}
                 placeholder="Type city, airport, hotel or hub..."
-                className="w-full pl-3.5 pr-8 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50/90 hover:bg-white focus:bg-white border border-slate-200 focus:border-[#0755C9] focus:ring-2 focus:ring-blue-100 rounded-xl outline-none transition-all min-h-[44px]"
+                className="w-full pl-3.5 pr-8 py-2.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50/90 hover:bg-white focus:bg-white border border-slate-200 focus:border-[#EA580C] focus:ring-2 focus:ring-blue-100 rounded-xl outline-none transition-all min-h-[44px]"
               />
               
               {pickupInput ? (
@@ -423,9 +423,9 @@ export default function CarSearchWidget({ className = '' }) {
                     <button
                       type="button"
                       onClick={() => handleSelectPickup(pickupInput)}
-                      className="w-full px-3.5 py-2 text-left text-xs font-extrabold text-[#0755C9] bg-blue-50/70 hover:bg-blue-100/70 flex items-center gap-2 border-b border-blue-100 transition-colors"
+                      className="w-full px-3.5 py-2 text-left text-xs font-extrabold text-[#EA580C] bg-blue-50/70 hover:bg-blue-100/70 flex items-center gap-2 border-b border-blue-100 transition-colors"
                     >
-                      <MapPin className="w-3.5 h-3.5 text-[#0755C9] shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />
                       <span className="truncate">Use custom address: <b>"{pickupInput}"</b></span>
                     </button>
                   )}
@@ -442,7 +442,7 @@ export default function CarSearchWidget({ className = '' }) {
                         onClick={() => handleSelectPickup(loc)}
                         className={`w-full px-3.5 py-2 text-left text-xs font-bold flex items-center justify-between transition-colors ${
                           pickupLocation === loc
-                            ? 'bg-blue-50 text-[#0755C9]'
+                            ? 'bg-blue-50 text-[#EA580C]'
                             : 'text-slate-700 hover:bg-slate-50'
                         }`}
                       >
@@ -451,7 +451,7 @@ export default function CarSearchWidget({ className = '' }) {
                           <span className="truncate">{loc}</span>
                         </span>
                         {pickupLocation === loc && (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0755C9] shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />
                         )}
                       </button>
                     ))
@@ -471,12 +471,12 @@ export default function CarSearchWidget({ className = '' }) {
               <span className="flex items-center gap-1.5 text-slate-700">
                 <MapPin className="w-3.5 h-3.5 text-amber-500" /> Drop-off Location
               </span>
-              <label className="flex items-center gap-1 text-[11px] font-bold text-[#0755C9] cursor-pointer lowercase">
+              <label className="flex items-center gap-1 text-[11px] font-bold text-[#EA580C] cursor-pointer lowercase">
                 <input
                   type="checkbox"
                   checked={sameDropoff}
                   onChange={(e) => setSameDropoff(e.target.checked)}
-                  className="rounded text-[#0755C9] focus:ring-0 w-3.5 h-3.5 cursor-pointer"
+                  className="rounded text-[#EA580C] focus:ring-0 w-3.5 h-3.5 cursor-pointer"
                 />
                 <span>same as pickup</span>
               </label>
@@ -493,7 +493,7 @@ export default function CarSearchWidget({ className = '' }) {
                 className={`w-full pl-3.5 pr-8 py-2.5 text-xs sm:text-sm font-bold text-slate-900 border rounded-xl outline-none transition-all min-h-[44px] ${
                   sameDropoff
                     ? 'opacity-65 cursor-not-allowed bg-slate-100 border-slate-200'
-                    : 'bg-slate-50/90 hover:bg-white focus:bg-white border-slate-200 focus:border-[#0755C9] focus:ring-2 focus:ring-blue-100'
+                    : 'bg-slate-50/90 hover:bg-white focus:bg-white border-slate-200 focus:border-[#EA580C] focus:ring-2 focus:ring-blue-100'
                 }`}
               />
 
@@ -521,9 +521,9 @@ export default function CarSearchWidget({ className = '' }) {
                     <button
                       type="button"
                       onClick={() => handleSelectDropoff(dropoffInput)}
-                      className="w-full px-3.5 py-2 text-left text-xs font-extrabold text-[#0755C9] bg-blue-50/70 hover:bg-blue-100/70 flex items-center gap-2 border-b border-blue-100 transition-colors"
+                      className="w-full px-3.5 py-2 text-left text-xs font-extrabold text-[#EA580C] bg-blue-50/70 hover:bg-blue-100/70 flex items-center gap-2 border-b border-blue-100 transition-colors"
                     >
-                      <MapPin className="w-3.5 h-3.5 text-[#0755C9] shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />
                       <span className="truncate">Use custom address: <b>"{dropoffInput}"</b></span>
                     </button>
                   )}
@@ -540,7 +540,7 @@ export default function CarSearchWidget({ className = '' }) {
                         onClick={() => handleSelectDropoff(loc)}
                         className={`w-full px-3.5 py-2 text-left text-xs font-bold flex items-center justify-between transition-colors ${
                           dropoffLocation === loc
-                            ? 'bg-blue-50 text-[#0755C9]'
+                            ? 'bg-blue-50 text-[#EA580C]'
                             : 'text-slate-700 hover:bg-slate-50'
                         }`}
                       >
@@ -549,7 +549,7 @@ export default function CarSearchWidget({ className = '' }) {
                           <span className="truncate">{loc}</span>
                         </span>
                         {dropoffLocation === loc && (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#0755C9] shrink-0" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />
                         )}
                       </button>
                     ))
@@ -569,7 +569,7 @@ export default function CarSearchWidget({ className = '' }) {
           {/* Pickup Date */}
           <div className="space-y-1">
             <label className="flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-slate-700 truncate">
-              <Calendar className="w-3.5 h-3.5 text-[#0755C9] shrink-0" />
+              <Calendar className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />
               <span>Pickup Date</span>
             </label>
             <input
@@ -577,21 +577,21 @@ export default function CarSearchWidget({ className = '' }) {
               min={getTodayDateString()}
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
-              className="w-full px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50/80 hover:bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none transition-all cursor-pointer min-h-[44px]"
+              className="w-full px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50/80 hover:bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none transition-all cursor-pointer min-h-[44px]"
             />
           </div>
 
           {/* Pickup Time */}
           <div className="space-y-1">
             <label className="flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-slate-700 truncate">
-              <Clock className="w-3.5 h-3.5 text-[#0755C9] shrink-0" />
+              <Clock className="w-3.5 h-3.5 text-[#EA580C] shrink-0" />
               <span>Pickup Time</span>
             </label>
             <div className="relative">
               <select
                 value={pickupTime}
                 onChange={(e) => setPickupTime(e.target.value)}
-                className="w-full pl-2.5 pr-7 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50/80 hover:bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none transition-all cursor-pointer appearance-none min-h-[44px]"
+                className="w-full pl-2.5 pr-7 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50/80 hover:bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none transition-all cursor-pointer appearance-none min-h-[44px]"
               >
                 {TIME_OPTIONS.map((t) => (
                   <option key={t} value={t}>
@@ -614,7 +614,7 @@ export default function CarSearchWidget({ className = '' }) {
               min={startDate || getTodayDateString()}
               value={endDate}
               onChange={(e) => setEndDate(e.target.value)}
-              className="w-full px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50/80 hover:bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none transition-all cursor-pointer min-h-[44px]"
+              className="w-full px-2.5 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50/80 hover:bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none transition-all cursor-pointer min-h-[44px]"
             />
           </div>
 
@@ -628,7 +628,7 @@ export default function CarSearchWidget({ className = '' }) {
               <select
                 value={returnTime}
                 onChange={(e) => setReturnTime(e.target.value)}
-                className="w-full pl-2.5 pr-7 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50/80 hover:bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none transition-all cursor-pointer appearance-none min-h-[44px]"
+                className="w-full pl-2.5 pr-7 py-2 text-xs sm:text-sm font-bold text-slate-900 bg-slate-50/80 hover:bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none transition-all cursor-pointer appearance-none min-h-[44px]"
               >
                 {TIME_OPTIONS.map((t) => (
                   <option key={t} value={t}>
@@ -647,7 +647,7 @@ export default function CarSearchWidget({ className = '' }) {
             <button
               type="submit"
               disabled={!!dateError || checkingAvailability}
-              className="sm:col-span-7 py-3.5 sm:py-4 px-6 min-h-[48px] bg-gradient-to-r from-[#0755C9] via-blue-600 to-[#0755C9] hover:from-blue-600 hover:to-[#0755C9] active:scale-[0.99] text-white font-black text-sm sm:text-base rounded-2xl shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="sm:col-span-7 py-3.5 sm:py-4 px-6 min-h-[48px] bg-gradient-to-r from-[#EA580C] via-blue-600 to-[#EA580C] hover:from-blue-600 hover:to-[#EA580C] active:scale-[0.99] text-white font-black text-sm sm:text-base rounded-2xl shadow-xl shadow-orange-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Search className="w-4 h-4 stroke-[2.5]" />
               <span>Search Available Cars</span>

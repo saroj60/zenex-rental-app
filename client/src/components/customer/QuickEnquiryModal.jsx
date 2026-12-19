@@ -101,7 +101,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
       aria-labelledby="quick-enquiry-title"
     >
       <div className="bg-white rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden my-6 max-h-[92vh] overflow-y-auto">
-        <div className="bg-[#0E1F33] text-white px-6 py-4 flex items-center justify-between">
+        <div className="bg-[#071E30] text-white px-6 py-4 flex items-center justify-between">
           <div>
             <h2 id="quick-enquiry-title" className="text-lg font-black">
               Get a Rental Quote
@@ -123,7 +123,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
             <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="text-xl font-black text-[#10243A]">Enquiry Saved!</h3>
+            <h3 className="text-xl font-black text-[#0A2A43]">Enquiry Saved!</h3>
             <p className="text-sm text-slate-600">
               Reference <strong className="font-mono">{submittedEntry.id}</strong> has been logged. For the fastest quote confirmation, send your enquiry directly on WhatsApp.
             </p>
@@ -164,7 +164,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
                   value={form.customerName}
                   onChange={(e) => update('customerName', e.target.value)}
                   placeholder="Your full name"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                 />
               </label>
 
@@ -176,7 +176,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
                   value={form.phone}
                   onChange={(e) => update('phone', e.target.value)}
                   placeholder="+977 98XXXXXXXX"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                 />
               </label>
 
@@ -187,7 +187,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
                   value={form.email}
                   onChange={(e) => update('email', e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                 />
               </label>
 
@@ -196,7 +196,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
                 <select
                   value={form.rentalType}
                   onChange={(e) => update('rentalType', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#0755C9]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#EA580C]"
                 >
                   {RENTAL_TYPES.map((rt) => (
                     <option key={rt} value={rt}>{rt}</option>
@@ -209,7 +209,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
                 <select
                   value={form.pickupLocation}
                   onChange={(e) => update('pickupLocation', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#0755C9]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#EA580C]"
                 >
                   {NEPAL_CITIES.map((city) => (
                     <option key={city} value={city}>{city}</option>
@@ -224,7 +224,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
                   value={form.destination}
                   onChange={(e) => update('destination', e.target.value)}
                   placeholder="e.g. Pokhara, Chitwan, TIA"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                 />
               </label>
 
@@ -236,7 +236,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
                   min={today}
                   value={form.pickupDate}
                   onChange={(e) => update('pickupDate', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                 />
               </label>
 
@@ -248,7 +248,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
                   min={form.pickupDate || today}
                   value={form.returnDate}
                   onChange={(e) => update('returnDate', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                 />
               </label>
 
@@ -257,7 +257,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
                 <select
                   value={form.vehicle}
                   onChange={(e) => update('vehicle', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#0755C9]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#EA580C]"
                 >
                   <option value="">Any / Recommend best vehicle</option>
                   {STATIC_VEHICLES.map((v) => (
@@ -275,7 +275,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
                   value={form.notes}
                   onChange={(e) => update('notes', e.target.value)}
                   placeholder="Flight number, luggage count, child seat, etc."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#0755C9]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-[#EA580C]"
                 />
               </label>
             </div>
@@ -283,7 +283,7 @@ export default function QuickEnquiryModal({ isOpen, onClose, defaultVehicle = ''
             <div className="flex flex-col sm:flex-row gap-2.5 pt-2">
               <button
                 type="submit"
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0755C9] hover:bg-blue-700 text-white font-black shadow-md cursor-pointer transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-black shadow-md cursor-pointer transition-colors"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit Enquiry</span>

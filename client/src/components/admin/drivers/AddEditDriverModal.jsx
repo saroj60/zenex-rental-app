@@ -249,7 +249,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
             onClick={() => setActiveTab('personal')}
             className={`pb-2.5 px-3 font-bold border-b-2 transition-all flex items-center gap-1.5 ${
               activeTab === 'personal'
-                ? 'border-[#0755C9] text-[#0755C9]'
+                ? 'border-[#EA580C] text-[#EA580C]'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -262,7 +262,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
             onClick={() => setActiveTab('licence')}
             className={`pb-2.5 px-3 font-bold border-b-2 transition-all flex items-center gap-1.5 ${
               activeTab === 'licence'
-                ? 'border-[#0755C9] text-[#0755C9]'
+                ? 'border-[#EA580C] text-[#EA580C]'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -275,7 +275,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
             onClick={() => setActiveTab('employment')}
             className={`pb-2.5 px-3 font-bold border-b-2 transition-all flex items-center gap-1.5 ${
               activeTab === 'employment'
-                ? 'border-[#0755C9] text-[#0755C9]'
+                ? 'border-[#EA580C] text-[#EA580C]'
                 : 'border-transparent text-slate-500 hover:text-slate-900'
             }`}
           >
@@ -345,7 +345,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="e.g. Ram Bahadur Thapa"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -360,7 +360,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder="+977 98XXXXXXXX"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold font-mono text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold font-mono text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -374,7 +374,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="driver@nepalonwheel.com"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -388,7 +388,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                       name="dob"
                       value={formData.dob}
                       onChange={handleChange}
-                      className="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                      className="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                     />
                   </div>
                   <div>
@@ -399,7 +399,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                       name="gender"
                       value={formData.gender}
                       onChange={handleChange}
-                      className="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                      className="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                     >
                       <option value="Male">Male</option>
                       <option value="Female">Female</option>
@@ -416,7 +416,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     name="province"
                     value={formData.province}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   >
                     {NEPAL_PROVINCES.map((p) => (
                       <option key={p} value={p}>
@@ -434,7 +434,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     name="district"
                     value={formData.district}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   >
                     {NEPAL_DISTRICTS.map((d) => (
                       <option key={d} value={d}>
@@ -454,7 +454,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     value={formData.permanentAddress}
                     onChange={handleChange}
                     placeholder="e.g. Besisahar-3, Lamjung"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -468,7 +468,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     value={formData.currentAddress}
                     onChange={handleChange}
                     placeholder="e.g. Kalanki, Kathmandu"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
               </div>
@@ -523,7 +523,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     value={formData.licenseNumber}
                     onChange={handleChange}
                     placeholder="01-05-99887711"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold font-mono text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold font-mono text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -538,7 +538,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     value={formData.issuingAuthority}
                     onChange={handleChange}
                     placeholder="e.g. Ekantakuna, Lalitpur"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -551,7 +551,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     name="licenseIssueDate"
                     value={formData.licenseIssueDate}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -565,7 +565,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     name="licenseExpiry"
                     value={formData.licenseExpiry}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
               </div>
@@ -583,7 +583,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                         key={cat}
                         className={`flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all ${
                           checked
-                            ? 'bg-blue-50/60 border-blue-200 text-[#0755C9] font-bold'
+                            ? 'bg-blue-50/60 border-blue-200 text-[#EA580C] font-bold'
                             : 'bg-slate-50 border-slate-200 text-slate-600'
                         }`}
                       >
@@ -591,7 +591,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleCategory(cat)}
-                          className="rounded text-[#0755C9] focus:ring-[#0755C9]"
+                          className="rounded text-[#EA580C] focus:ring-[#EA580C]"
                         />
                         <span>{cat}</span>
                       </label>
@@ -609,7 +609,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                   name="licenseVerificationStatus"
                   value={formData.licenseVerificationStatus}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                 >
                   <option value="verified">Verified (Approved)</option>
                   <option value="pending">Pending Admin Check</option>
@@ -695,7 +695,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     value={formData.employeeId}
                     onChange={handleChange}
                     placeholder="Auto-generated if left empty"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -708,7 +708,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     name="joiningDate"
                     value={formData.joiningDate}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -720,7 +720,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     name="employmentType"
                     value={formData.employmentType}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   >
                     <option value="Full Time">Full Time</option>
                     <option value="Contract">Contract</option>
@@ -737,7 +737,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     name="status"
                     value={formData.status}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   >
                     <option value="available">Available (Ready for Trips)</option>
                     <option value="unavailable">Unavailable</option>
@@ -753,7 +753,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     name="payType"
                     value={formData.payType}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   >
                     <option value="Monthly Salary">Monthly Salary</option>
                     <option value="Daily Allowance">Daily Allowance</option>
@@ -771,7 +771,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     name="payAmount"
                     value={formData.payAmount}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold font-mono text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold font-mono text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -785,7 +785,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     name="experienceYears"
                     value={formData.experienceYears}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
 
@@ -799,7 +799,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                     value={formData.languages}
                     onChange={handleChange}
                     placeholder="Nepali, English, Hindi"
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                   />
                 </div>
               </div>
@@ -814,7 +814,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
                   value={formData.notes}
                   onChange={handleChange}
                   placeholder="e.g. Route expertise, safety record, language proficiency"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#0755C9]"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:ring-1 focus:ring-[#EA580C]"
                 />
               </div>
             </div>
@@ -854,7 +854,7 @@ const AddEditDriverModal = ({ driver, onClose, onSuccess }) => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-5 py-2 bg-[#0755C9] hover:bg-[#053e94] text-white rounded-xl text-xs font-black shadow-md shadow-blue-500/20 disabled:opacity-50 transition-colors"
+                className="px-5 py-2 bg-[#EA580C] hover:bg-[#053e94] text-white rounded-xl text-xs font-black shadow-md shadow-blue-500/20 disabled:opacity-50 transition-colors"
               >
                 {submitting ? 'Saving...' : isEditing ? 'Update Driver' : 'Register Driver'}
               </button>

@@ -106,7 +106,7 @@ export default function RefundModal({ isOpen, onClose, payment, onSuccess }) {
             </div>
             <div className="flex justify-between items-center text-slate-500">
               <span>Payment Gateway / Method:</span>
-              <span className="font-bold uppercase text-[#0755C9]">{payment.paymentMethod}</span>
+              <span className="font-bold uppercase text-[#EA580C]">{payment.paymentMethod}</span>
             </div>
             <div className="flex justify-between items-center pt-2 border-t border-slate-200 font-bold">
               <span className="text-slate-700">Maximum Eligible Refund:</span>
@@ -137,7 +137,7 @@ export default function RefundModal({ isOpen, onClose, payment, onSuccess }) {
               <button
                 type="button"
                 onClick={() => setRefundAmount(maxRefundable)}
-                className="text-[11px] font-bold text-[#0755C9] hover:underline"
+                className="text-[11px] font-bold text-[#EA580C] hover:underline"
               >
                 Full Refund (100%)
               </button>
@@ -145,7 +145,7 @@ export default function RefundModal({ isOpen, onClose, payment, onSuccess }) {
               <button
                 type="button"
                 onClick={() => setRefundAmount(Math.round(maxRefundable * 0.5))}
-                className="text-[11px] font-bold text-[#0755C9] hover:underline"
+                className="text-[11px] font-bold text-[#EA580C] hover:underline"
               >
                 50% Cancellation Fee Applied
               </button>
@@ -160,7 +160,7 @@ export default function RefundModal({ isOpen, onClose, payment, onSuccess }) {
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+              className="w-full px-3 py-2 text-xs font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
             >
               <option value="Customer cancellation within free refund policy">Customer cancellation within free refund policy</option>
               <option value="Vehicle technical issue / unavailable fleet">Vehicle technical issue / unavailable fleet</option>
@@ -180,7 +180,7 @@ export default function RefundModal({ isOpen, onClose, payment, onSuccess }) {
               type="text"
               value={refundReference}
               onChange={(e) => setRefundReference(e.target.value)}
-              className="w-full px-3 py-2 text-xs font-mono font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none"
+              className="w-full px-3 py-2 text-xs font-mono font-bold border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none"
             />
           </div>
 
@@ -194,7 +194,7 @@ export default function RefundModal({ isOpen, onClose, payment, onSuccess }) {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Provide reason for approval or bank account details..."
-              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#0755C9]/20 focus:border-[#0755C9] outline-none resize-none"
+              className="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#EA580C]/20 focus:border-[#EA580C] outline-none resize-none"
             />
           </div>
 
