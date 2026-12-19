@@ -25,7 +25,7 @@ export default function CustomerFooter() {
           {/* Brand Info (2 Columns) */}
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="inline-block">
-              <NepalLogo size="md" />
+              <NepalLogo variant="white" size="md" />
             </Link>
 
             <p className="text-xs sm:text-sm text-slate-400 font-medium leading-relaxed max-w-sm">
