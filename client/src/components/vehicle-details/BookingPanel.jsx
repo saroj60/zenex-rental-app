@@ -18,6 +18,9 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useBooking } from '../../context/BookingContext';
 import api from '../../services/api';
+import WhatsAppIcon from '../common/WhatsAppIcon';
+import { buildWhatsAppBookingUrl } from '../../utils/whatsappBooking';
+import { trackWhatsAppClick } from '../../utils/analytics';
 
 const NEPAL_LOCATIONS = [
   'Kathmandu Central Depot',
@@ -189,7 +192,23 @@ export default function BookingPanel({
 
   const handleProceedBooking = () => {
     if (dateError || !availability.isAvailable) return;
-    if (onBookNow) onBookNow();
+    const url = buildWhatsAppBookingUrl({
+      vehicleName: vehicle?.name,
+      rentalType,
+      pickupLocation,
+      dropoffLocation,
+      startDate,
+      endDate,
+      pickupTime,
+      returnTime,
+      durationDays,
+      dailyRate,
+      routeLabel: '',
+      intercityFee: 0,
+      totalPrice: estimatedTotal,
+    });
+    trackWhatsAppClick('vehicle_booking_panel', vehicle?.name || '');
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   // Fallback estimates if backend is calculating
@@ -465,15 +484,15 @@ export default function BookingPanel({
         </div>
       </div>
 
-      {/* 7. Book This Car CTA Button */}
+      {/* 7. WhatsApp Enquiry CTA Button */}
       <button
         type="button"
         disabled={!availability.isAvailable || !!dateError}
         onClick={handleProceedBooking}
-        className="w-full py-4 rounded-2xl bg-[#0755C9] hover:bg-blue-700 text-white font-black text-sm shadow-xl shadow-blue-600/30 flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-xl shadow-emerald-600/30 flex items-center justify-center gap-2 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        <span>Book This Car Now</span>
-        <ArrowRight className="w-4 h-4" />
+        <WhatsAppIcon className="w-5 h-5" />
+        <span>Send Enquiry via WhatsApp</span>
       </button>
 
       <div className="flex items-center justify-center gap-2 text-[11px] font-semibold text-slate-400 text-center">
