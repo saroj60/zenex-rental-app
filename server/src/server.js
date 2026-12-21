@@ -66,7 +66,20 @@ if (fs.existsSync(indexHtmlPath)) {
     res.type('html').send(injectSeoIntoHtml(indexHtmlTemplate, req.path));
   });
 
-  app.use(express.static(clientDistPath, { index: false }));
+  app.use(
+    express.static(clientDistPath, {
+      index: false,
+      maxAge: '7d',
+      etag: true,
+      setHeaders: (res, filePath) => {
+        if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        } else if (/\.(html|xml|txt)$/i.test(filePath)) {
+          res.setHeader('Cache-Control', 'public, max-age=300');
+        }
+      },
+    })
+  );
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
       return next();

@@ -14,14 +14,14 @@ const RENTAL_CATEGORIES = [
   {
     title: 'Self Drive Cars',
     description: 'Flexible hatchbacks, sedans, and EVs for independent city and valley driving.',
-    to: '/cars?rentalType=self_drive',
+    to: '/self-drive-car-rental-nepal',
     icon: KeyRound,
     badge: 'Popular',
   },
   {
     title: 'SUV & 4WD Jeep',
     description: 'High-clearance Scorpios, Cretas, and Fortuners built for hills and Mustang routes.',
-    to: '/cars?category=suv',
+    to: '/jeep-rental-nepal',
     icon: Mountain,
     badge: '4x4 Ready',
   },
@@ -42,7 +42,7 @@ const RENTAL_CATEGORIES = [
   {
     title: 'Airport Transfers',
     description: '24/7 private pickup and drop-off at Tribhuvan International Airport (TIA).',
-    to: '/occasions/airport-transfer',
+    to: '/airport-transfer-kathmandu',
     icon: PlaneLanding,
     badge: '24/7 TIA',
   },

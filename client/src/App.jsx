@@ -22,6 +22,7 @@ const CityRentalPage = lazy(() => import('./pages/CityRentalPage'));
 const OccasionBlogPage = lazy(() => import('./pages/OccasionBlogPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage'));
+const ServiceLandingPage = lazy(() => import('./pages/ServiceLandingPage'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const AboutUsPage = lazy(() => import('./pages/PublicInfoPages').then((m) => ({ default: m.AboutUsPage })));
 const HowItWorksPage = lazy(() => import('./pages/PublicInfoPages').then((m) => ({ default: m.HowItWorksPage })));
@@ -175,6 +176,9 @@ function AppContent() {
               <Route path="/occasions/:occasionId" element={<OccasionBlogPage />} />
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />
+              <Route path="/jeep-rental-nepal" element={<ServiceLandingPage serviceKey="jeep-rental-nepal" />} />
+              <Route path="/self-drive-car-rental-nepal" element={<ServiceLandingPage serviceKey="self-drive-car-rental-nepal" />} />
+              <Route path="/airport-transfer-kathmandu" element={<ServiceLandingPage serviceKey="airport-transfer-kathmandu" />} />
               <Route path="/car-rental/:citySlug" element={<CityRentalPage />} />
               {Object.keys(SEO_CITY_SLUGS).map((slug) => (
                 <Route

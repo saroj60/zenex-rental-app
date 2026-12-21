@@ -24,10 +24,10 @@ export default function HomeScreen() {
   return (
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col w-full selection:bg-[#EA580C] selection:text-white">
       <SeoHead
-        title="Car Rental in Nepal | Self Drive, SUV & With Driver — Nepal On Wheel"
-        description="Book reliable car rental in Nepal with Nepal On Wheel. Self drive car rental, jeep & SUV rental, car rental with driver, and Kathmandu airport transfer at transparent NPR rates."
+        title="Car Rental in Nepal | Self Drive Cars & Jeep Rental – Nepal On Wheel"
+        description="Explore Nepal with Nepal On Wheel. Book self-drive cars, SUVs, 4WD jeeps and chauffeur-driven vehicles at competitive rental prices. Find your perfect ride today."
         canonicalPath="/"
-        keywords="Car Rental in Nepal, Car Rental in Kathmandu, Self Drive Car Rental Nepal, Jeep Rental Nepal, SUV Rental Nepal, Car Rental with Driver Nepal, Airport Transfer Kathmandu"
+        keywords="Car Rental in Nepal, Self Drive Car Rental Nepal, Car Rental Kathmandu, Jeep Rental Nepal, SUV Rental Nepal, Car Rental Pokhara, Airport Transfer Kathmandu"
       />
       {/* 1. Hero Section & Car Search Widget */}
       <HeroSection />

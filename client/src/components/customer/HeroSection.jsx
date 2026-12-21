@@ -97,11 +97,14 @@ export default function HeroSection() {
           className="flex h-full w-full transition-transform duration-700 ease-out"
           style={{ transform: `translateX(-${activeSlide * 100}%)` }}
         >
-          {HERO_CARS.map((car) => (
+          {HERO_CARS.map((car, idx) => (
             <div key={car.name} className="relative w-full h-full shrink-0">
               <img
                 src={car.image}
-                alt={car.name}
+                alt={`${car.name} rental in Nepal`}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                fetchPriority={idx === 0 ? 'high' : 'low'}
                 className="w-full h-full object-cover object-center"
                 onError={(e) => {
                   e.target.src = '/cars/fortuner.jpg';

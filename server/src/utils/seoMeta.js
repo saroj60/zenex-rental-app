@@ -31,9 +31,9 @@ const CITY_NAMES = {
 
 const STATIC_ROUTES = {
   '/': {
-    title: 'Car Rental in Nepal | Self Drive, SUV & With Driver — Nepal On Wheel',
+    title: 'Car Rental in Nepal | Self Drive Cars & Jeep Rental – Nepal On Wheel',
     description:
-      'Book reliable car rental in Nepal with Nepal On Wheel. Self drive car rental, jeep & SUV rental, car rental with driver, and Kathmandu airport transfer at transparent NPR rates.',
+      'Explore Nepal with Nepal On Wheel. Book self-drive cars, SUVs, 4WD jeeps and chauffeur-driven vehicles at competitive rental prices. Find your perfect ride today.',
     canonical: '/',
     robots: 'index, follow',
   },
@@ -98,6 +98,27 @@ const STATIC_ROUTES = {
     description:
       'Practical guides on car rental in Nepal, self-drive requirements, Kathmandu to Pokhara road trips, 4WD jeep mountain tours, airport pickup tips, and vehicle selection.',
     canonical: '/blog',
+    robots: 'index, follow',
+  },
+  '/jeep-rental-nepal': {
+    title: 'Jeep Rental in Nepal | 4WD Scorpio & Fortuner Hire – Nepal On Wheel',
+    description:
+      'Hire reliable 4WD jeeps and SUVs in Nepal for Mustang, Jomsom, Nagarkot, and mountain highway tours. Book Scorpio 4x4 or Toyota Fortuner with driver via WhatsApp.',
+    canonical: '/jeep-rental-nepal',
+    robots: 'index, follow',
+  },
+  '/self-drive-car-rental-nepal': {
+    title: 'Self Drive Car Rental in Nepal | Hatchbacks, EVs & SUVs – Nepal On Wheel',
+    description:
+      'Rent a self-drive car in Nepal with flexible daily, weekly, and monthly options. Choose clean hatchbacks, EVs, and SUVs across Kathmandu, Lalitpur, Bhaktapur, and more.',
+    canonical: '/self-drive-car-rental-nepal',
+    robots: 'index, follow',
+  },
+  '/airport-transfer-kathmandu': {
+    title: 'Airport Transfer Kathmandu (TIA) | 24/7 Pickup & Drop – Nepal On Wheel',
+    description:
+      'Pre-book private Kathmandu airport transfer at Tribhuvan International Airport (TIA). Reliable 24/7 pickup and drop-off to Thamel, Lazimpat, Patan, Bhaktapur, and Pokhara.',
+    canonical: '/airport-transfer-kathmandu',
     robots: 'index, follow',
   },
 };
