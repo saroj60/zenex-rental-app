@@ -152,10 +152,10 @@ export default function HeroSection() {
         {/* 2. Hero Heading & Shortened Description */}
         <div className="text-center max-w-4xl mx-auto space-y-2 sm:space-y-3 mb-4 sm:mb-6 px-1">
           {/* Max 2 Lines Heading */}
-          <h1 className="text-[26px] xs:text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.18] max-w-2xl mx-auto">
-            Explore Nepal{' '}
-            <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-200 bg-clip-text text-transparent">
-              Your Way.
+          <h1 className="text-[26px] xs:text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.18] max-w-3xl mx-auto">
+            Explore Nepal on{' '}
+            <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-orange-200 bg-clip-text text-transparent">
+              Your Own Terms.
             </span>
           </h1>
 

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import SeoHead from '../components/common/SeoHead';
 import HeroSection from '../components/customer/HeroSection';
+import RentalCategoriesSection from '../components/customer/RentalCategoriesSection';
 import PopularVehiclesSection from '../components/customer/PopularVehiclesSection';
 import IntercityRoutesSection from '../components/customer/IntercityRoutesSection';
 import CityGallerySection from '../components/customer/CityGallerySection';
@@ -10,6 +11,7 @@ import ExploreNepalSection from '../components/customer/ExploreNepalSection';
 import HowItWorksSection from '../components/customer/HowItWorksSection';
 import SpecialOffersSection from '../components/customer/SpecialOffersSection';
 import CustomerReviewsSection from '../components/customer/CustomerReviewsSection';
+import HomeFaqSection from '../components/customer/HomeFaqSection';
 import NewsletterContactSection from '../components/customer/NewsletterContactSection';
 import CustomerFooter from '../components/customer/CustomerFooter';
 
@@ -29,6 +31,9 @@ export default function HomeScreen() {
       />
       {/* 1. Hero Section & Car Search Widget */}
       <HeroSection />
+
+      {/* 1b. Rental Categories */}
+      <RentalCategoriesSection />
 
       {/* 2. Popular Vehicles Grid (Filtered from DB) */}
       <PopularVehiclesSection />
@@ -56,6 +61,9 @@ export default function HomeScreen() {
 
       {/* 7. Verified Customer Reviews & Testimonials */}
       <CustomerReviewsSection />
+
+      {/* 7b. Frequently Asked Questions */}
+      <HomeFaqSection />
 
       {/* 8. Newsletter Subscription & 24/7 Helpline */}
       <NewsletterContactSection />
