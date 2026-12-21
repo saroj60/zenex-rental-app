@@ -61,6 +61,15 @@ const indexHtmlPath = path.join(clientDistPath, 'index.html');
 if (fs.existsSync(indexHtmlPath)) {
   const indexHtmlTemplate = fs.readFileSync(indexHtmlPath, 'utf8');
 
+  // Canonical host redirect: www.nepalonwheel.com -> nepalonwheel.com (301)
+  app.use((req, res, next) => {
+    const host = (req.headers.host || '').toLowerCase();
+    if (host === 'www.nepalonwheel.com') {
+      return res.redirect(301, `https://nepalonwheel.com${req.originalUrl}`);
+    }
+    return next();
+  });
+
   // Proper 301 redirects for /car-rental-in-* aliases to canonical URLs
   app.get('/car-rental-in-nepal', (req, res) => res.redirect(301, '/'));
   app.get('/car-rental-in-:citySlug', (req, res) =>
@@ -75,6 +84,7 @@ if (fs.existsSync(indexHtmlPath)) {
   app.use(
     express.static(clientDistPath, {
       index: false,
+      redirect: false,
       maxAge: '7d',
       etag: true,
       setHeaders: (res, filePath) => {
