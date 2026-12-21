@@ -164,4 +164,59 @@ export const SERVICE_LANDING_PAGES = {
       { label: 'Contact 24/7 Dispatch', to: '/contact' },
     ],
   },
+  'suv-rental-nepal': {
+    slug: 'suv-rental-nepal',
+    path: '/suv-rental-nepal',
+    badge: 'Family, Highway & Comfort SUVs',
+    title: 'SUV Rental in Nepal',
+    seoTitle: 'SUV Rental in Nepal | Hyundai Creta, Fortuner & EV SUVs – Nepal On Wheel',
+    metaDescription:
+      'Rent spacious SUVs in Nepal for family trips, corporate travel, and highway tours. Choose Hyundai Creta, Kia Seltos, Toyota Fortuner, or BYD Atto 3 EV.',
+    keywords: 'SUV Rental Nepal, Rent SUV Kathmandu, Hyundai Creta Rental Nepal, Family Car Rental Nepal, EV SUV Nepal',
+    heroSubtitle:
+      'Comfortable, high-clearance SUVs and electric crossovers suited for Nepal highways, family road trips, and intercity travel with self-drive or driver options.',
+    heroImage: '/cars/creta.png',
+    heroImageAlt: 'Hyundai Creta SUV available for rental in Nepal',
+    filterMode: 'with_driver',
+    categoryFilter: 'suv',
+    highlights: [
+      {
+        title: 'Comfort & Ground Clearance',
+        detail: 'Built to handle uneven highway sections, hill climbs, and long intercity journeys smoothly.',
+      },
+      {
+        title: 'Room for Families & Luggage',
+        detail: 'Spacious 5-seater and 7-seater cabins with air conditioning and generous boot space.',
+      },
+      {
+        title: 'Petrol, Diesel & Electric SUVs',
+        detail: 'Pick proven highway SUVs like Hyundai Creta and Fortuner, or quiet EVs like BYD Atto 3 and Deepal S07.',
+      },
+    ],
+    routes: [
+      'Kathmandu → Pokhara (Prithvi Highway)',
+      'Kathmandu → Chitwan & Lumbini',
+      'Kathmandu Valley corporate & family trips',
+      'Nagarkot, Dhulikhel & hillside weekend getaways',
+    ],
+    faqs: [
+      {
+        q: 'Which SUV is best for family road trips in Nepal?',
+        a: 'Midsize SUVs such as the Hyundai Creta, Kia Seltos, and Skoda Kushaq are popular for paved highways, while the Mahindra Scorpio and Toyota Fortuner offer extra capacity and 4WD capability.',
+      },
+      {
+        q: 'Are electric SUVs available to rent in Nepal?',
+        a: 'Yes, electric SUVs including the BYD Atto 3, Deepal S07, and Tata Nexon.ev are available subject to route and availability.',
+      },
+      {
+        q: 'How can I request an SUV rental quote?',
+        a: 'Tap WhatsApp on any SUV below or message +977 9815769007 with your travel dates, passenger count, and route.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'SUV vs Sedan Guide', to: '/blog/suv-vs-sedan-which-vehicle-to-rent-in-nepal' },
+      { label: 'Jeep Rental in Nepal', to: '/jeep-rental-nepal' },
+      { label: 'Explore Full Fleet', to: '/cars' },
+    ],
+  },
 };

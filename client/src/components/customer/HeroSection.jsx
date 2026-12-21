@@ -155,10 +155,10 @@ export default function HeroSection() {
         {/* 2. Hero Heading & Shortened Description */}
         <div className="text-center max-w-4xl mx-auto space-y-2 sm:space-y-3 mb-4 sm:mb-6 px-1">
           {/* Max 2 Lines Heading */}
-          <h1 className="text-[26px] xs:text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.18] max-w-3xl mx-auto">
-            Explore Nepal on{' '}
+          <h1 className="text-[24px] xs:text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.18] max-w-4xl mx-auto">
+            Car Rental in Nepal –{' '}
             <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-orange-200 bg-clip-text text-transparent">
-              Your Own Terms.
+              Explore Nepal on Your Own Terms
             </span>
           </h1>
 

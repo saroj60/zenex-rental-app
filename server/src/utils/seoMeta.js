@@ -33,7 +33,7 @@ const STATIC_ROUTES = {
   '/': {
     title: 'Car Rental in Nepal | Self Drive Cars & Jeep Rental – Nepal On Wheel',
     description:
-      'Explore Nepal with Nepal On Wheel. Book self-drive cars, SUVs, 4WD jeeps and chauffeur-driven vehicles at competitive rental prices. Find your perfect ride today.',
+      'Looking for car rental in Nepal? Explore self-drive cars, SUVs, 4WD jeeps and chauffeur-driven vehicles with Nepal On Wheel. Book your ride today!',
     canonical: '/',
     robots: 'index, follow',
   },
@@ -105,6 +105,13 @@ const STATIC_ROUTES = {
     description:
       'Hire reliable 4WD jeeps and SUVs in Nepal for Mustang, Jomsom, Nagarkot, and mountain highway tours. Book Scorpio 4x4 or Toyota Fortuner with driver via WhatsApp.',
     canonical: '/jeep-rental-nepal',
+    robots: 'index, follow',
+  },
+  '/suv-rental-nepal': {
+    title: 'SUV Rental in Nepal | Hyundai Creta, Fortuner & EV SUVs – Nepal On Wheel',
+    description:
+      'Rent spacious SUVs in Nepal for family trips, corporate travel, and highway tours. Choose Hyundai Creta, Kia Seltos, Toyota Fortuner, or BYD Atto 3 EV.',
+    canonical: '/suv-rental-nepal',
     robots: 'index, follow',
   },
   '/self-drive-car-rental-nepal': {

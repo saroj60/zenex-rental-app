@@ -25,7 +25,7 @@ export default function HomeScreen() {
     <div className="min-h-screen bg-[#F5F8FC] flex flex-col w-full selection:bg-[#EA580C] selection:text-white">
       <SeoHead
         title="Car Rental in Nepal | Self Drive Cars & Jeep Rental – Nepal On Wheel"
-        description="Explore Nepal with Nepal On Wheel. Book self-drive cars, SUVs, 4WD jeeps and chauffeur-driven vehicles at competitive rental prices. Find your perfect ride today."
+        description="Looking for car rental in Nepal? Explore self-drive cars, SUVs, 4WD jeeps and chauffeur-driven vehicles with Nepal On Wheel. Book your ride today!"
         canonicalPath="/"
         keywords="Car Rental in Nepal, Self Drive Car Rental Nepal, Car Rental Kathmandu, Jeep Rental Nepal, SUV Rental Nepal, Car Rental Pokhara, Airport Transfer Kathmandu"
       />

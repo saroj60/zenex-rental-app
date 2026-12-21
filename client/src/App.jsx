@@ -177,6 +177,7 @@ function AppContent() {
               <Route path="/blog" element={<BlogPage />} />
               <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="/jeep-rental-nepal" element={<ServiceLandingPage serviceKey="jeep-rental-nepal" />} />
+              <Route path="/suv-rental-nepal" element={<ServiceLandingPage serviceKey="suv-rental-nepal" />} />
               <Route path="/self-drive-car-rental-nepal" element={<ServiceLandingPage serviceKey="self-drive-car-rental-nepal" />} />
               <Route path="/airport-transfer-kathmandu" element={<ServiceLandingPage serviceKey="airport-transfer-kathmandu" />} />
               <Route path="/car-rental/:citySlug" element={<CityRentalPage />} />

@@ -61,6 +61,12 @@ const indexHtmlPath = path.join(clientDistPath, 'index.html');
 if (fs.existsSync(indexHtmlPath)) {
   const indexHtmlTemplate = fs.readFileSync(indexHtmlPath, 'utf8');
 
+  // Proper 301 redirects for /car-rental-in-* aliases to canonical URLs
+  app.get('/car-rental-in-nepal', (req, res) => res.redirect(301, '/'));
+  app.get('/car-rental-in-:citySlug', (req, res) =>
+    res.redirect(301, `/car-rental-${req.params.citySlug.toLowerCase()}`)
+  );
+
   // Serve root with SEO meta injection before express.static serves raw index.html
   app.get('/', (req, res) => {
     res.type('html').send(injectSeoIntoHtml(indexHtmlTemplate, req.path));
