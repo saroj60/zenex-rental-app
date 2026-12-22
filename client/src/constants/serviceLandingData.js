@@ -219,4 +219,60 @@ export const SERVICE_LANDING_PAGES = {
       { label: 'Explore Full Fleet', to: '/cars' },
     ],
   },
+  'tourist-vehicle-rental-nepal': {
+    slug: 'tourist-vehicle-rental-nepal',
+    path: '/tourist-vehicle-rental-nepal',
+    badge: 'Private Sightseeing & Overland Tours',
+    title: 'Tourist Vehicle Rental Nepal',
+    seoTitle: 'Tourist Vehicle Rental Nepal | Private Cars, Jeeps & Vans – Nepal On Wheel',
+    metaDescription:
+      'Hire private tourist vehicles in Nepal with experienced drivers. Book clean cars, SUVs, 4WD jeeps, and Toyota Hiace vans for Kathmandu, Pokhara, Chitwan, Lumbini, and Mustang.',
+    keywords: 'Tourist Vehicle Rental Nepal, Private Car Hire Nepal Tourists, Toyota Hiace Rental Nepal, Nepal Sightseeing Car With Driver',
+    heroSubtitle:
+      'Comfortable, air-conditioned private vehicles with licensed local drivers for sightseeing, multi-day Nepal tours, pilgrimage circuits, and group travel.',
+    heroImage: '/cars/hiace.jpg',
+    heroImageAlt: 'Toyota Hiace tourist van available for group tours in Nepal',
+    filterMode: 'with_driver',
+    categoryFilter: 'all',
+    highlights: [
+      {
+        title: 'Cars, Jeeps & Hiace Vans',
+        detail: 'Solo travelers, couples, families, and groups of up to 14 passengers matched with the right vehicle.',
+      },
+      {
+        title: 'Multi-Day Tour Support',
+        detail: 'Custom itineraries covering Kathmandu Valley, Pokhara, Chitwan, Lumbini, Nagarkot, and Mustang.',
+      },
+      {
+        title: 'Simple WhatsApp Booking',
+        detail: 'Confirm vehicle availability, pickup time, and clear NPR quote directly with +977 9815769007.',
+      },
+    ],
+    routes: [
+      'Kathmandu Valley UNESCO heritage sightseeing',
+      'Kathmandu → Pokhara → Chitwan golden triangle tour',
+      'Kathmandu → Lumbini pilgrimage & family trip',
+      'Pokhara → Mustang (Jomsom) 4WD overland journey',
+    ],
+    faqs: [
+      {
+        q: 'Which vehicles are best for tourist groups visiting Nepal?',
+        a: 'Sedans and hatchbacks suit 1–3 passengers, SUVs like Hyundai Creta and Scorpio suit 4–6 passengers, and the Toyota Hiace van suits larger families and trekking groups.',
+      },
+      {
+        q: 'Do tourist vehicle rentals include a driver?',
+        a: 'Yes. All tourist sightseeing and overland tour vehicles can be booked with an experienced local driver so you can travel comfortably without navigating traffic or mountain roads.',
+      },
+      {
+        q: 'Can I book both airport pickup and a multi-day tour together?',
+        a: 'Yes. Share your flight arrival details and itinerary on WhatsApp (+977 9815769007) to arrange your TIA airport pickup and onward travel in one booking.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Airport Transfer Kathmandu', to: '/airport-transfer-kathmandu' },
+      { label: 'Jeep Rental in Nepal', to: '/jeep-rental-nepal' },
+      { label: 'Car Rental in Pokhara', to: '/car-rental-pokhara' },
+      { label: 'Car Rental in Chitwan', to: '/car-rental-chitwan' },
+    ],
+  },
 };

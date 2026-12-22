@@ -128,6 +128,13 @@ const STATIC_ROUTES = {
     canonical: '/airport-transfer-kathmandu',
     robots: 'index, follow',
   },
+  '/tourist-vehicle-rental-nepal': {
+    title: 'Tourist Vehicle Rental Nepal | Private Cars, Jeeps & Vans – Nepal On Wheel',
+    description:
+      'Hire private tourist vehicles in Nepal with experienced drivers. Book clean cars, SUVs, 4WD jeeps, and Toyota Hiace vans for Kathmandu, Pokhara, Chitwan, Lumbini, and Mustang.',
+    canonical: '/tourist-vehicle-rental-nepal',
+    robots: 'index, follow',
+  },
 };
 
 const ALIAS_CANONICALS = {

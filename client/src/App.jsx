@@ -180,6 +180,7 @@ function AppContent() {
               <Route path="/suv-rental-nepal" element={<ServiceLandingPage serviceKey="suv-rental-nepal" />} />
               <Route path="/self-drive-car-rental-nepal" element={<ServiceLandingPage serviceKey="self-drive-car-rental-nepal" />} />
               <Route path="/airport-transfer-kathmandu" element={<ServiceLandingPage serviceKey="airport-transfer-kathmandu" />} />
+              <Route path="/tourist-vehicle-rental-nepal" element={<ServiceLandingPage serviceKey="tourist-vehicle-rental-nepal" />} />
               <Route path="/car-rental/:citySlug" element={<CityRentalPage />} />
               {Object.keys(SEO_CITY_SLUGS).map((slug) => (
                 <Route
