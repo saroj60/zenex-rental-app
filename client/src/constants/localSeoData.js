@@ -141,6 +141,62 @@ export const LOCAL_CITY_CONTENT = {
       },
     ],
   },
+  mustang: {
+    seoTitle: 'Rent a Car & 4WD Jeep in Mustang (Jomsom), Nepal — Nepal On Wheel',
+    seoDescription:
+      'Book 4WD jeep and SUV rental for Mustang (Jomsom) and Muktinath in Nepal. Experienced mountain drivers, Mahindra Scorpio 4x4 & Toyota Fortuner from Pokhara or Kathmandu.',
+    keywords:
+      'Rent a car Mustang, Jeep rental Mustang, Pokhara to Jomsom 4WD jeep, Muktinath jeep rental, Mustang car rental Nepal',
+    intro:
+      'Travel across Mustang, Jomsom, Kagbeni, and Muktinath in rugged 4WD jeeps and high-clearance SUVs built for steep mountain roads, river crossings, and high-altitude terrain.',
+    pickupZones: ['Jomsom Airport', 'Marpha', 'Kagbeni', 'Pokhara (for Mustang departures)', 'Kathmandu (overland departures)'],
+    popularRoutes: [
+      'Pokhara → Beni → Jomsom (Lower Mustang 4WD route)',
+      'Jomsom → Muktinath Temple round trip',
+      'Jomsom → Kagbeni & Upper Mustang gateway',
+      'Kathmandu → Pokhara → Mustang multi-day overland tour',
+    ],
+    localTip:
+      'Road conditions to Jomsom and Muktinath change sharply during monsoon (June–August) and winter snowfall. A 4WD Scorpio or Toyota Fortuner with an experienced mountain driver is strongly recommended over standard hatchbacks or sedans.',
+    faqs: [
+      {
+        q: 'Which vehicle is best to rent for Mustang and Muktinath?',
+        a: '4WD vehicles such as the Mahindra Scorpio Classic S11, Mahindra Scorpio Pik-Up 4x4, or Toyota Fortuner are best suited for rough Mustang mountain roads.',
+      },
+      {
+        q: 'Can I book a jeep from Pokhara or Kathmandu to Mustang?',
+        a: 'Yes. Chauffeur-driven 4WD jeep rentals can be arranged from Pokhara or Kathmandu directly to Jomsom and Muktinath with clear route-based NPR quotes via WhatsApp (+977 9815769007).',
+      },
+    ],
+  },
+  dharan: {
+    seoTitle: 'Car Rental in Dharan, Nepal | Self Drive & With Driver — Nepal On Wheel',
+    seoDescription:
+      'Affordable car rental in Dharan, Nepal. Book AC cars, SUVs, and chauffeur-driven rides for Dharan city, Bhedetar, Itahari, Biratnagar Airport, and eastern Nepal routes.',
+    keywords:
+      'Dharan car rental, Car rental in Dharan Nepal, Bhedetar car hire, Dharan to Biratnagar Airport car',
+    intro:
+      'Book clean, air-conditioned cars, SUVs, and vans in Dharan for local trips, hill drives up to Bhedetar, Biratnagar Airport transfers, and highway journeys across eastern Nepal.',
+    pickupZones: ['Bhanuchowk', 'Putali Line', 'Ghopa (BPKIHS area)', 'Chataraline', 'Tinkune'],
+    popularRoutes: [
+      'Dharan → Bhedetar & Namaste Jharna sightseeing',
+      'Dharan → Biratnagar Airport transfer',
+      'Dharan → Itahari, Damak & Birtamode',
+      'Dharan → Ilam & Kanyam tea garden road trips',
+    ],
+    localTip:
+      'For the winding climb from Dharan to Bhedetar or longer trips toward Ilam, an SUV or well-maintained car with a local driver gives the smoothest and safest ride.',
+    faqs: [
+      {
+        q: 'Can I book a car from Dharan to Biratnagar Airport?',
+        a: 'Yes, private AC cars, SUVs, and vans are available for reliable pickup and drop-off between Dharan and Biratnagar Airport.',
+      },
+      {
+        q: 'Are SUVs available for Dharan to Bhedetar or Ilam trips?',
+        a: 'Yes. Book SUVs or hatchbacks for day trips to Bhedetar or multi-day eastern Nepal tours toward Ilam and Kanyam via WhatsApp (+977 9815769007).',
+      },
+    ],
+  },
 };
 
 export function getLocalCityContent(slug) {
