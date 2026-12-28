@@ -37,6 +37,19 @@ export const query = async (sql, params = []) => {
   return rows;
 };
 
+export const isDbUnavailableError = (err) =>
+  Boolean(
+    err &&
+      [
+        'ER_ACCESS_DENIED_ERROR',
+        'ER_BAD_DB_ERROR',
+        'ER_NO_SUCH_TABLE',
+        'ECONNREFUSED',
+        'ETIMEDOUT',
+        'ENOTFOUND',
+      ].includes(err.code)
+  );
+
 const SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS users (
     id VARCHAR(36) PRIMARY KEY,

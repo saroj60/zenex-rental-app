@@ -1,4 +1,4 @@
-import { query, generateId, safeJson } from '../config/db.js';
+import { query, generateId, safeJson, isDbUnavailableError } from '../config/db.js';
 
 export const formatVehicle = (row) => {
   if (!row) return null;
@@ -98,6 +98,9 @@ export const getVehicles = async (req, res, next) => {
 
     res.status(200).json({ success: true, count: list.length, data: list });
   } catch (error) {
+    if (isDbUnavailableError(error)) {
+      return res.status(200).json({ success: true, dbConnected: false, count: 0, data: [] });
+    }
     next(error);
   }
 };
@@ -258,6 +261,9 @@ export const getFeaturedVehicles = async (req, res, next) => {
     const rows = await query('SELECT * FROM vehicles WHERE isFeatured = 1 ORDER BY rating DESC LIMIT 6');
     res.status(200).json({ success: true, data: rows.map(formatVehicle) });
   } catch (error) {
+    if (isDbUnavailableError(error)) {
+      return res.status(200).json({ success: true, dbConnected: false, data: [] });
+    }
     next(error);
   }
 };
@@ -267,6 +273,9 @@ export const checkAvailability = async (req, res, next) => {
     const rows = await query("SELECT COUNT(*) AS cnt FROM vehicles WHERE status = 'available'");
     res.status(200).json({ success: true, availableCount: rows[0]?.cnt || 0 });
   } catch (error) {
+    if (isDbUnavailableError(error)) {
+      return res.status(200).json({ success: true, dbConnected: false, availableCount: null });
+    }
     next(error);
   }
 };
@@ -358,6 +367,9 @@ export const getOccasionsWithCounts = async (req, res, next) => {
     }));
     res.status(200).json({ success: true, data });
   } catch (error) {
+    if (isDbUnavailableError(error)) {
+      return res.status(200).json({ success: true, dbConnected: false, data: [] });
+    }
     next(error);
   }
 };

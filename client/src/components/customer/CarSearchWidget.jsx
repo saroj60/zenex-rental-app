@@ -140,8 +140,12 @@ export default function CarSearchWidget({ className = '' }) {
             rentalType,
           },
         });
-        if (!isCancelled && res.data?.data) {
-          setAvailableCount(res.data.data.length);
+        if (!isCancelled) {
+          if (res.data?.dbConnected === false) {
+            setAvailableCount(null);
+          } else if (res.data?.data) {
+            setAvailableCount(res.data.data.length);
+          }
         }
       } catch (err) {
         // Fallback to general vehicles count

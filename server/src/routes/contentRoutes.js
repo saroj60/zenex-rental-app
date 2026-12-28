@@ -2,7 +2,7 @@ import express from 'express';
 import path from 'path';
 import fs from 'fs';
 import multer from 'multer';
-import { query, generateId } from '../config/db.js';
+import { query, generateId, isDbUnavailableError } from '../config/db.js';
 import { calculatePriceEstimate } from '../controllers/vehicleController.js';
 
 const router = express.Router();
@@ -83,6 +83,9 @@ router.get('/reviews', async (req, res, next) => {
     const reviews = await query('SELECT * FROM reviews ORDER BY createdAt DESC LIMIT 10');
     res.status(200).json({ success: true, count: reviews.length, data: reviews });
   } catch (error) {
+    if (isDbUnavailableError(error)) {
+      return res.status(200).json({ success: true, dbConnected: false, count: 0, data: [] });
+    }
     next(error);
   }
 });
@@ -92,6 +95,9 @@ router.get('/reviews/approved', async (req, res, next) => {
     const reviews = await query('SELECT * FROM reviews ORDER BY createdAt DESC LIMIT 10');
     res.status(200).json({ success: true, count: reviews.length, data: reviews });
   } catch (error) {
+    if (isDbUnavailableError(error)) {
+      return res.status(200).json({ success: true, dbConnected: false, count: 0, data: [] });
+    }
     next(error);
   }
 });
