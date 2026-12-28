@@ -23,6 +23,20 @@ export const errorHandler = (err, req, res, next) => {
     return res.status(404).json({ success: false, message });
   }
 
+  // MySQL connection / auth errors — return 503 without leaking credentials or host details
+  if (
+    err.code === 'ER_ACCESS_DENIED_ERROR' ||
+    err.code === 'ER_BAD_DB_ERROR' ||
+    err.code === 'ECONNREFUSED' ||
+    err.code === 'ETIMEDOUT' ||
+    err.code === 'ENOTFOUND'
+  ) {
+    return res.status(503).json({
+      success: false,
+      message: 'Service temporarily unavailable. Database connection is not configured.',
+    });
+  }
+
   res.status(error.statusCode || 500).json({
     success: false,
     message: error.message || 'Server Error',
